@@ -1,0 +1,806 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rajavindhu Invoice</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; }
+        .company-name, .section-title, h1, h2, h3, h4, h5 { font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+        .table th { color: #0a2a19; }
+        .topbar .btn-warning { background: #c9a33a; border-color: #c9a33a; color: #102014; font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; font-weight: 600; }
+        .topbar .btn-warning:hover { background: #e6c86a; border-color: #e6c86a; }
+        .topbar input, .topbar .form-control { background: #071e12; color: #f6eedb; border: 1px solid rgba(201,163,58,.45); }
+        .topbar input::placeholder { color: #82765f; }
+        .text-success { color: #0a2a19 !important; }
+        .badge.bg-success { background: #0a2a19 !important; color: #e6c86a !important; }
+        body {
+            background: #061b10;
+            font-size: 13px;
+        }
+        .topbar {
+            background: #03140b;
+            color: #e6c86a;
+            padding: 12px;
+        }
+        .invoice {
+            background: #fff;
+            border: 1px solid #c9a33a;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 1100px;
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0a2a19;
+        }
+
+        .section-title {
+            background: #0a2a19;
+            color: #e6c86a;
+            padding: 8px;
+            font-weight: bold;
+        }
+
+        .table th {
+            background: #f3e8c4;
+            text-align: center;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .footer {
+            border-top: 2px solid #0a2a19;
+            margin-top: 20px;
+            padding-top: 10px;
+            font-size: 12px;
+        }
+        .invoice-watermark {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.10;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+            .invoice-watermark img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+        @media print {
+
+            body {
+                background: #fff;
+            }
+
+            .invoice {
+                border: none;
+                margin: 0;
+                width: 100%;
+            }
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        //sessionStorage.setItem("Web_BillNo", "ONLINE/26-27/6");
+
+        var app = angular.module('InvoiceApp', []);
+        function makeid() {
+            var text = "";
+            var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (var i = 0; i < 25; i++) text += possible.charAt(Math.floor(Math.random() * possible.length));
+            return text;
+        }
+        function makeUniqNo(max) {
+            var text = "";
+            var possible = "0123456789";
+
+            for (var i = 0; i < max; i++)
+                text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+            return text;
+        }
+        function isUndefinedOrNull(val) {
+            if (angular.isUndefined(val) || val === null) return '';
+            else return val;
+        }
+        app.directive('ngFiles', ['$parse', function ($parse) {
+            function fn_link(scope, element, attrs) {
+                var onChange = $parse(attrs.ngFiles);
+                element.on('change', function (event) {
+                    onChange(scope, {
+                        $files: event.target.files
+                    });
+                });
+            }
+            return {
+                link: fn_link
+            };
+        }]);
+        app.filter('sumByKey', function () {
+            return function (data, key) {
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+
+                var sum = 0;
+                for (var i = data.length - 1; i >= 0; i--) {
+                    sum += data[i][key];
+                }
+
+                return sum;
+            };
+        });
+        app.filter('PageSumByKey', function () {
+            return function (data, key, currentPage, ItemsperPage) {
+
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+                var pagestart = (currentPage - 1) * ItemsperPage + 1;
+                var pageend = ((currentPage - 1)) * ItemsperPage + ItemsperPage;
+                var sum = 0;
+
+                angular.forEach(data, function (items) {
+                    if (pagestart <= items.$id && pageend >= items.$id) {
+                        sum += items[key];
+                    }
+                });
+                return sum;
+            };
+        });
+        app.filter('unique', function () {
+            return function (collection, keyname) {
+                var output = [],
+                    keys = [];
+                angular.forEach(collection, function (item) {
+                    var key = item[keyname];
+                    if (keys.indexOf(key) === -1) {
+                        keys.push(key);
+                        output.push(item);
+                    }
+                });
+                return output;
+            };
+        });
+        app.filter('singleDecimal', function ($filter) {
+            return function (input) {
+                if (isNaN(input)) return input;
+                return Math.round(input * 10) / 10;
+            };
+        });
+        app.filter('setDecimal', function ($filter) {
+            return function (input, places) {
+                if (isNaN(input)) return input;
+                // If we want 1 decimal place, we want to mult/div by 10
+                // If we want 2 decimal places, we want to mult/div by 100, etc
+                // So use the following to create that factor
+                var factor = "1" + Array(+(places > 0 && places + 1)).join("0");
+                return Math.round(input * factor) / factor;
+            };
+        });
+        app.controller('InvoiceCtrl', function ($scope, $http) {
+
+            function amountInWords(amount) {
+
+                var words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
+                    'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen',
+                    'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen',
+                    'Nineteen'];
+
+                var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty',
+                    'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+                function convert(num) {
+
+                    if (num < 20)
+                        return words[num];
+
+                    if (num < 100)
+                        return tens[Math.floor(num / 10)] + (num % 10 ? ' ' + words[num % 10] : '');
+
+                    if (num < 1000)
+                        return words[Math.floor(num / 100)] + ' Hundred' +
+                            (num % 100 ? ' ' + convert(num % 100) : '');
+
+                    if (num < 100000)
+                        return convert(Math.floor(num / 1000)) + ' Thousand' +
+                            (num % 1000 ? ' ' + convert(num % 1000) : '');
+
+                    if (num < 10000000)
+                        return convert(Math.floor(num / 100000)) + ' Lakh' +
+                            (num % 100000 ? ' ' + convert(num % 100000) : '');
+
+                    return convert(Math.floor(num / 10000000)) + ' Crore' +
+                        (num % 10000000 ? ' ' + convert(num % 10000000) : '');
+                }
+
+                amount = parseFloat(amount);
+
+                var rupees = Math.floor(amount);
+                var paise = Math.round((amount - rupees) * 100);
+
+                var result = "Indian Rupees " + convert(rupees);
+
+                if (paise > 0)
+                    result += " and " + convert(paise) + " Paise";
+
+                result += " Only";
+
+                return result;
+            }
+            $scope.fSignUp = function () {
+                $http({
+                    method: "POST",
+                    url: "../api/Retail/RVRepurchase",
+                    params: {
+                        Action: $scope.Action,
+                        IDNo: $scope.IDNo,
+                        Name: $scope.Name,
+                        Address: $scope.Address,
+                        Mobile: $scope.Mobile,
+                        Email: $scope.Email,
+                        PinCode: $scope.PinCode,
+                        SKU: $scope.SKU,
+                        Qty: $scope.Qty,
+                        TId: $scope.TId,
+                        MOP: $scope.MOP,
+                        PayAmount: $scope.PayAmount,
+                        TransactionId: $scope.TransactionId,
+                        PayId: $scope.PayId,
+                        UniqueId: $scope.UniqueId
+                    }
+                }).then(function mySuccess(response) {
+                    $scope.loader = false;
+
+                    if ($scope.Action == 'Invoice Note') {
+                        $scope.Summary = response.data.Table;
+                        $scope.PrdList = response.data.Table1;
+                        $scope.PayList = response.data.Table2;
+
+                        $scope.GrandTotal = $scope.Summary[0].TotValue;
+                        $scope.AmountInWords = amountInWords($scope.GrandTotal);
+                    }
+
+
+
+                }, function myError(response) {
+                    $scope.PrdDet = response.statusText;
+                });
+
+            }
+
+
+
+            $scope.fLoad = function () {
+
+                $scope.Action="Invoice Note";
+                $scope.IDNo=sessionStorage.getItem("Web_BillNo");
+                $scope.Name="0";
+                $scope.Address="0";
+                $scope.Mobile="0";
+                $scope.Email="0";
+                $scope.PinCode="0";
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.UniqueId="0";
+
+
+
+                $scope.fSignUp();
+
+
+            }
+
+
+
+
+            $scope.fLoad();
+
+            $scope.fOrderNow = function () {
+                window.location = "SaleForm.html";
+            }
+        });
+
+
+
+
+    </script>
+</head>
+
+<body>
+    <section ng-app="InvoiceApp">
+        <section ng-controller="InvoiceCtrl">
+            <div class="topbar">
+
+                <div class="container-fluid">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-lg-2">
+                            <div class="logo">
+                                <img src="Images/logo.jpg" />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <input class="form-control searchbox"
+                                   placeholder="Search Products">
+                        </div>
+
+                        <div class="col-lg-2 text-end">
+
+                            <button class="btn btn-warning" ng-click="fOrderNow()">
+
+                               Order Now
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="invoice">
+                <div class="invoice-watermark">
+                    <img src="Images/WaterMark.jpeg" alt="Rajavindhu">
+                </div>
+                <!-- Header -->
+
+                <div class="row">
+
+                    <div class="col-md-8">
+
+                        <h2 class="company-name">
+                            RAJAVINDHU
+                        </h2>
+
+                        <p class="mb-0">
+                            GSTIN : 36ABCDE1234F1Z5
+                        </p>
+
+                        <p class="mb-0">
+                            Visakhapatnam, Andhra Pradesh
+                        </p>
+
+                        <p class="mb-0">
+                            Phone : +91 9876543210
+                        </p>
+
+                        <p class="mb-0">
+                            Email : support@rajavindhu.com
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-4 text-end">
+
+                        <h4 class="text-success">
+                            TAX INVOICE
+                        </h4>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+                                <th>Invoice No</th>
+                                <td>{{Summary[0].Billno}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Date</th>
+                                <td>{{Summary[0].InvoiceDate}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Order No</th>
+                                <td>{{Summary[0].OrdNo}}</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <!-- Customer -->
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="section-title">
+                            Customer Details
+                        </div>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+                                <th>Name</th>
+                                <td>{{Summary[0].Name}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Mobile</th>
+                                <td>{{Summary[0].Mobile}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Email</th>
+                                <td>{{Summary[0].Email}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Address</th>
+                                <td>{{Summary[0].Address1}} {{Summary[0].Address2}}</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="section-title">
+                            Invoice Summary
+                        </div>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+                                <th>Total Items</th>
+                                <td>{{Summary[0].TotItm}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Total Qty</th>
+                                <td>{{Summary[0].TotQty}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    <span class="badge bg-success">
+                                        Paid
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Payment</th>
+                                <td>{{Summary[0].MOPDet}}</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Product Grid -->
+
+                <div class="section-title mt-3">
+                    Product Details
+                </div>
+
+                <table class="table table-bordered table-sm">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sl</th>
+
+                            <th>Product Code</th>
+
+                            <th>Product Name</th>
+
+                            <th>MRP</th>
+
+                            <th>DP</th>
+
+                            <th>GST%</th>
+
+                            <th>GST Amt</th>
+
+                            <th>Qty</th>
+
+                            <th>Total</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr ng-repeat="r in PrdList">
+
+                            <td>{{$index+1}}</td>
+
+                            <td>{{r.SKU}}</td>
+
+                            <td>{{r.PName}}</td>
+
+                            <td class="text-end">{{r.MRP}}</td>
+
+                            <td class="text-end">{{r.DP}}</td>
+
+                            <td>{{r.GST}}%</td>
+
+                            <td class="text-end">{{r.IGSTAmt}}</td>
+
+                            <td>{{r.qty}}</td>
+
+                            <td class="text-end">{{r.TotValue}}</td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr>
+
+                            <th colspan="7" class="text-end">
+                                Grand Total
+                            </th>
+
+                            <th>
+                                {{Summary[0].TotQty}}
+                            </th>
+
+                            <th class="text-end">
+                                ₹{{Summary[0].TotValue}}
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+                <!-- Payment -->
+
+                <div class="section-title">
+                    Payment Details
+                </div>
+
+                <table class="table table-bordered table-sm">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sl</th>
+
+                            <th>Mode</th>
+
+                            <th>Transaction ID</th>
+
+                            <th>Date</th>
+
+                            <th>Amount</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr ng-repeat="m in PayList">
+
+                            <td>{{$index+1}}</td>
+
+                            <td>{{m.Mop}}</td>
+
+                            <td>{{m.DDNo}}</td>
+
+                            <td>{{m.MopDate}}</td>
+
+                            <td class="text-end">{{m.Amount}}</td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr>
+
+                            <th colspan="4" class="text-end">
+                                Total Paid
+                            </th>
+
+                            <th class="text-end">
+                                ₹{{Summary[0].MOPValue}}
+                            </th>
+
+                            <th>
+                                Completed
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+                <!-- Amount -->
+
+                <div class="row mt-4">
+
+                    <div class="col-md-7">
+
+                        <div class="section-title">
+                            Amount in Words
+                        </div>
+
+                        <div class="border p-3">
+
+                            <b>
+                                {{AmountInWords}}
+                            </b>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-5">
+
+                        <div class="section-title">
+                            Total Summary
+                        </div>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+
+                                <th>Taxable Amount</th>
+
+                                <td class="text-end">
+                                    ₹{{Summary[0].TotNet}}
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>GST</th>
+
+                                <td class="text-end">
+                                    ₹{{Summary[0].TotIGST}}
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Grand Total</th>
+
+                                <td class="text-end fw-bold">
+                                    ₹{{Summary[0].TotValue}}
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Notes -->
+
+                <div class="section-title mt-3">
+                    Invoice Notes
+                </div>
+
+                <div class="border p-3">
+
+                    <ul class="mb-0">
+
+                        <li>Please verify all products before accepting delivery.</li>
+
+                        <li>Damaged items should be reported within 24 hours.</li>
+
+                        <li>Store food products as per package instructions.</li>
+
+                        <li>Goods once sold are subject to the company's Return & Refund Policy.</li>
+
+                        <li>Please keep this invoice for future reference.</li>
+
+                        <li>This is a computer-generated invoice and does not require a signature.</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Signature -->
+
+                <div class="row mt-5">
+
+                    <div class="col-md-6 text-center">
+
+                        __________________________
+
+                        <br>
+
+                        Customer Signature
+
+                    </div>
+
+                    <div class="col-md-6 text-center">
+
+                        __________________________
+
+                        <br>
+
+                        Authorized Signatory
+
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+
+                <div class="footer text-center">
+
+                    <h5 class="text-success">
+                        Thank You for Shopping with Rajavindhu
+                    </h5>
+
+                    <p class="mb-0">
+                        Quality Food Products | Trusted Service | Customer Satisfaction
+                    </p>
+
+                    <p class="mb-0">
+                        www.rajavindhu.com | support@rajavindhu.com | +91-9876543210
+                    </p>
+
+                    <p class="mt-2">
+                        <b>This is a computer-generated invoice.</b>
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+    </section>
+</body>
+
+</html>

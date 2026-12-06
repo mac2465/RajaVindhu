@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="en" ng-app="AdminApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rajavindhu - Admin Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js">
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="app.js"></script>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--rv-green-2), var(--rv-green) 55%, var(--rv-green-deep));
+            font-family: var(--rv-serif);
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--rv-surface);
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-logo {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #556B2F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            color: var(--rv-on-gold);
+            font-size: 38px;
+        }
+
+        .brand h2 {
+            margin-top: 15px;
+            color: var(--rv-gold-2);
+            font-weight: 700;
+        }
+
+        .brand p {
+            color: var(--rv-muted);
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--rv-cream);
+        }
+
+        .input-group-text {
+            background: var(--rv-surface);
+            border-right: 0;
+            color: var(--rv-gold-2);
+        }
+
+        .form-control {
+            height: 48px;
+            border-left: 0;
+        }
+
+            .form-control:focus {
+                box-shadow: none;
+                border-color: var(--rv-gold);
+            }
+
+        .login-btn {
+            height: 50px;
+            background: var(--rv-gold);
+            border: none;
+            color: var(--rv-on-gold);
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+            .login-btn:hover {
+                background: var(--rv-green-2);
+                color: var(--rv-cream);
+            }
+
+        .forgot-link {
+            color: var(--rv-gold-2);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+            .forgot-link:hover {
+                text-decoration: underline;
+            }
+
+        .footer-text {
+            text-align: center;
+            color: var(--rv-muted);
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .error-message {
+            background: rgba(224,122,106,.12);
+            color: var(--rv-danger);
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/css/rajavindhu-theme.css">
+</head>
+
+<body>
+
+    <section ng-controller="AdminLoginController">
+        <div class="login-wrapper">
+
+            <div class="login-card">
+
+                <!-- Brand -->
+                <div class="brand">
+
+                    <div>
+                        <img src="../Images/logo.jpg" />
+                    </div>
+
+
+
+                    <p>Admin Portal</p>
+
+                </div>
+
+
+                <!-- Error -->
+                <div class="error-message"
+                     ng-if="loginError">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    {{loginError}}
+
+                </div>
+
+
+                <!-- Login Form -->
+                <form name="loginForm"
+                      ng-submit="fAdminLogin()"
+                      novalidate>
+
+                    <!-- Username -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Username
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Enter username"
+                                   ng-model="txtUsername"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+
+                            <input type="{{showPassword ? 'text' : 'password'}}"
+                                   class="form-control"
+                                   placeholder="Enter password"
+                                   ng-model="txtPassword"
+                                   required>
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    ng-click="showPassword = !showPassword">
+
+                                <i class="fa"
+                                   ng-class="showPassword ? 'fa-eye-slash' : 'fa-eye'">
+                                </i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Remember -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <div class="form-check">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   ng-model="rememberMe"
+                                   id="rememberMe">
+
+                            <label class="form-check-label"
+                                   for="rememberMe">
+
+                                Remember Me
+
+                            </label>
+
+                        </div>
+
+                        <a href="#"
+                           class="forgot-link"
+                           ng-click="fForgotPassword()">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Login -->
+                    <button type="submit"
+                            class="btn login-btn w-100"
+                            ng-disabled="loginForm.$invalid || loading">
+
+                        <span ng-if="!loading">
+
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+
+                        </span>
+
+                        <span ng-if="loading">
+
+                            <span class="spinner-border spinner-border-sm"></span>
+                            Please wait...
+
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="footer-text">
+
+                    © {{currentYear}} Rajavindhu.
+                    All Rights Reserved.
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+</body>
+
+</html>

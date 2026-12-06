@@ -1,0 +1,1345 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>::RajaVindhu::</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            background: var(--rv-green);
+            font-family: var(--rv-serif);
+        }
+
+        .topbar {
+            background: var(--rv-green-deep);
+            color: var(--rv-cream);
+            padding: 12px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .searchbox {
+            border-radius: 5px;
+        }
+
+        .form-qty {
+            width: 33%;
+            padding-left: 33px;
+        }
+
+        .product-card {
+            background: var(--rv-surface);
+            border-radius: 10px;
+            padding: 15px;
+            height: 100%;
+            transition: .3s;
+            box-shadow: 0 2px 6px rgba(0,0,0,.1);
+        }
+
+            .product-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 20px rgba(0,0,0,.15);
+            }
+
+            .product-card img {
+                height: 220px;
+                width: 100%;
+                object-fit: contain;
+            }
+
+        .price {
+            font-size: 28px;
+            color: var(--rv-gold-2);
+            font-weight: bold;
+        }
+
+        .btn-cart {
+            background: var(--rv-gold);
+            border: none;
+            width: 100%;
+        }
+
+            .btn-cart:hover {
+                background: var(--rv-gold);
+            }
+
+        .summary {
+            background: var(--rv-surface);
+            padding: 20px;
+            border-radius: 10px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .checkout {
+            display: none;
+            background: var(--rv-surface);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .payment {
+            display: none;
+            background: var(--rv-surface);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .login-btn {
+            border: 1px solid var(--rv-line);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+
+            .login-btn i {
+                margin-right: 5px;
+            }
+    
+        .checkout .btn-success:hover { background: var(--rv-gold) !important; color: var(--rv-on-gold) !important; }
+    </style>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        var app = angular.module('CustRegistrationApp', []);
+        function makeid() {
+            var text = "";
+            var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (var i = 0; i < 25; i++) text += possible.charAt(Math.floor(Math.random() * possible.length));
+            return text;
+        }
+        function makeUniqNo(max) {
+            var text = "";
+            var possible = "0123456789";
+
+            for (var i = 0; i < max; i++)
+                text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+            return text;
+        }
+        function isUndefinedOrNull(val) {
+            if (angular.isUndefined(val) || val === null) return '';
+            else return val;
+        }
+        app.directive('ngFiles', ['$parse', function ($parse) {
+            function fn_link(scope, element, attrs) {
+                var onChange = $parse(attrs.ngFiles);
+                element.on('change', function (event) {
+                    onChange(scope, {
+                        $files: event.target.files
+                    });
+                });
+            }
+            return {
+                link: fn_link
+            };
+        }]);
+        app.filter('sumByKey', function () {
+            return function (data, key) {
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+
+                var sum = 0;
+                for (var i = data.length - 1; i >= 0; i--) {
+                    sum += data[i][key];
+                }
+
+                return sum;
+            };
+        });
+        app.filter('PageSumByKey', function () {
+            return function (data, key, currentPage, ItemsperPage) {
+
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+                var pagestart = (currentPage - 1) * ItemsperPage + 1;
+                var pageend = ((currentPage - 1)) * ItemsperPage + ItemsperPage;
+                var sum = 0;
+
+                angular.forEach(data, function (items) {
+                    if (pagestart <= items.$id && pageend >= items.$id) {
+                        sum += items[key];
+                    }
+                });
+                return sum;
+            };
+        });
+        app.filter('unique', function () {
+            return function (collection, keyname) {
+                var output = [],
+                    keys = [];
+                angular.forEach(collection, function (item) {
+                    var key = item[keyname];
+                    if (keys.indexOf(key) === -1) {
+                        keys.push(key);
+                        output.push(item);
+                    }
+                });
+                return output;
+            };
+        });
+        app.filter('singleDecimal', function ($filter) {
+            return function (input) {
+                if (isNaN(input)) return input;
+                return Math.round(input * 10) / 10;
+            };
+        });
+        app.filter('setDecimal', function ($filter) {
+            return function (input, places) {
+                if (isNaN(input)) return input;
+                // If we want 1 decimal place, we want to mult/div by 10
+                // If we want 2 decimal places, we want to mult/div by 100, etc
+                // So use the following to create that factor
+                var factor = "1" + Array(+(places > 0 && places + 1)).join("0");
+                return Math.round(input * factor) / factor;
+            };
+        });
+        app.controller('CustRegistrationCtrl', function ($scope, $http) {
+
+            //if (isUndefinedOrNull(sessionStorage.getItem("Open_SessNo")) == '') {
+            //    window.location = 'Index.html';
+            //}
+            $scope.isReadonly = false;
+            $scope.fSignUp = function () {
+                $scope.SessId = makeid();
+                $scope.UniqId = makeUniqNo(33);
+                $scope.loader = true;
+                //$.getJSON("https://api.ipify.org?format=json",
+                //function (data) {
+                //    $scope.IpAdd = data.ip;
+                var req = {
+                    method: 'POST',
+                    url: "../api/Retail/GetIPAddress"
+                };
+                $http(req)
+                    .then(function (Response) {
+                        console.log(Response);
+                        $scope.IpAdd = Response.data;
+                        $http({
+                            method: "POST",
+                            url: "../api/Retail/RVRepurchase",
+                            params: {
+                                Action:$scope.Action,
+                                IDNo:$scope.IDNo,
+                                Name:$scope.Name,
+                                Address:$scope.Address,
+                                Mobile:$scope.Mobile,
+                                Email:$scope.Email,
+                                PinCode:$scope.PinCode,
+                                SKU:$scope.SKU,
+                                Qty:$scope.Qty,
+                                TId:$scope.TId,
+                                MOP:$scope.MOP,
+                                PayAmount:$scope.PayAmount,
+                                TransactionId:$scope.TransactionId,
+                                PayId:$scope.PayId,
+                                UniqueId:$scope.UniqueId
+                            }
+                        }).then(function mySuccess(response) {
+                            $scope.loader = false;
+                            if ($scope.Action == 'NewRepurchase') {
+                                $scope.Res = response.data.Table;
+                                console.log($scope.Res[0].UniqueId);
+                            }
+                            if ($scope.Action == 'Add Item') {
+                                $scope.Res = response.data.Table;
+                                $scope.ItemList = response.data.Table1;
+                                $scope.PaymentList = response.data.Table2;
+                                $scope.SummList = response.data.Table3;
+                                $scope.TotQty = $scope.SummList[0].TotQty;
+                                $scope.TotValue = $scope.SummList[0].TotValue;
+                                $scope.fClear();
+                                document.getElementById("checkout").style.display = "block";
+
+                            }
+                            if ($scope.Action == 'Delete Item') {
+                                $scope.TotQty = 0;
+                                $scope.TotValue = 0;
+                                $scope.Res = response.data.Table;
+                                $scope.ItemList = response.data.Table1;
+                                $scope.PaymentList = response.data.Table2;
+                                $scope.SummList = response.data.Table3;
+                                if($scope.ItemList)
+                                {
+                                    $scope.TotQty = $scope.SummList[0].TotQty;
+                                    $scope.TotValue = $scope.SummList[0].TotValue;
+                                    $scope.fClear();
+                                    document.getElementById("checkout").style.display = "block";
+                                }
+                                else
+                                {
+                                    $scope.fLoad();
+                                }
+
+                            }
+                            if ($scope.Action == 'Add Address') {
+                                $scope.Res = response.data.Table;
+
+                                if ($scope.Res[0].Res == 'Failed') {
+                                    alert($scope.Res[0].Err);
+                                }
+                                else{
+                                    $scope.fClear();
+                                    document.getElementById("payment").style.display = "block";
+                                }
+                            }
+                            if ($scope.Action == 'LoadMaster') {
+                                $scope.Res = response.data.Table;
+                                $scope.PrdList = response.data.Table1;
+                                console.log($scope.Res[0].UniqueId);
+                                $scope.UniqueId=$scope.Res[0].UniqueId;
+                            }
+                            if ($scope.Action == 'Get Details') {
+                                $scope.Res = response.data.Table;
+                                $scope.txtName=$scope.Res[0].Name;
+                                $scope.txtAddress=$scope.Res[0].Address;
+                                $scope.txtMobile=$scope.Res[0].Mobile;
+                                $scope.txtEmail=$scope.Res[0].Email;
+                                $scope.txtPin=$scope.Res[0].PinCode;
+                                $scope.Exist=$scope.Res[0].Exist;
+
+                                $scope.isReadonly = false;
+                                if($scope.Exist=='1')
+                                {
+                                    $scope.isReadonly = true;
+                                }
+                            }
+                            if ($scope.Action == 'Add Payment') {
+                                $scope.Res = response.data.Table1;
+                                console.log($scope.Res);
+                                if ($scope.Res[0].Res == 'Failed') {
+                                    alert($scope.Res[0].Err);
+                                }
+                                else {
+                                    alert($scope.Res[0].Err);
+                                    sessionStorage.setItem("Web_BillNo", $scope.Res[0].BillNo);
+                                    window.location="InvoiceNote.html";
+                                }
+                            }
+
+
+                        }, function myError(response) {
+                            $scope.PrdDet = response.statusText;
+                        });
+                    });
+            }
+
+            $scope.fClear = function()
+            {
+                document.getElementById("products").style.display = "none";
+                document.getElementById("checkout").style.display = "none";
+                document.getElementById("payment").style.display = "none";
+                document.getElementById("upipay").style.display = "none";
+                document.getElementById("cardpay").style.display = "none";
+                document.getElementById("bankpay").style.display = "none";
+            }
+            document.getElementById("btnCOD").style.display = "block";
+            document.getElementById("btnONLINE").style.display = "none";
+            $scope.fOnlinePay = function(mop)
+            {
+                document.getElementById("btnCOD").style.display = "none";
+                document.getElementById("btnONLINE").style.display = "none";
+                if(mop=='COD')
+                {
+                    document.getElementById("btnCOD").style.display = "block";
+                }
+                if(mop=='ONLINE')
+                {
+                    document.getElementById("btnONLINE").style.display = "block";
+                }
+            }
+
+            $scope.fLoad = function () {
+
+                $scope.fClear();
+                document.getElementById("products").style.display = "block";
+
+
+                $scope.Action="LoadMaster";
+                $scope.IDNo="0";
+                $scope.Name="0";
+                $scope.Address="0";
+                $scope.Mobile="0";
+                $scope.Email="0";
+                $scope.PinCode="0";
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.UniqueId="0";
+
+
+
+                $scope.fSignUp();
+
+
+            }
+            $scope.fGetDet = function (Mobile) {
+
+
+                //document.getElementById("products").style.display = "block";
+
+
+                $scope.Action="Get Details";
+                $scope.IDNo="0";
+                $scope.Name="0";
+                $scope.Address="0";
+                $scope.Mobile=Mobile;
+                $scope.Email="0";
+                $scope.PinCode="0";
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+
+
+                $scope.fSignUp();
+
+
+            }
+
+
+            function formatDate(date) {
+                let year = date.getFullYear();
+                let month = String(date.getMonth() + 1).padStart(2, "0"); // Ensure two digits
+                let day = String(date.getDate()).padStart(2, "0");
+
+                return `${year}-${month}-${day}`;
+            }
+
+            $scope.fLoad();
+
+            $scope.divTerms = false;
+            $scope.fTerms = function()
+            {
+                window.scrollTo(0, 0);
+                $scope.divTerms = !$scope.divTerms;
+            }
+            $scope.fCloseTerms = function()
+            {
+                $scope.divTerms = false;
+            }
+
+            $scope.getSelectedText = function() {
+                var ddl = document.getElementById("txtPlan");
+                $scope.selectedPlan = ddl.options[ddl.selectedIndex].text;
+
+            }
+
+            $scope.fAddItem = function(PID,Qty)
+            {
+
+                $scope.Action="Add Item";
+                $scope.IDNo="0";
+                $scope.Name="0";
+                $scope.Address="0";
+                $scope.Mobile="0";
+                $scope.Email="0";
+                $scope.PinCode="0";
+                $scope.SKU=PID;
+                $scope.Qty=Qty;
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.fSignUp();
+            }
+            $scope.fDeleteItem = function(TId)
+            {
+
+                $scope.Action="Delete Item";
+                $scope.IDNo="0";
+                $scope.Name="0";
+                $scope.Address="0";
+                $scope.Mobile="0";
+                $scope.Email="0";
+                $scope.PinCode="0";
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId=TId;
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.fSignUp();
+            }
+            $scope.fAddOrder = function()
+            {
+                if(isUndefinedOrNull($scope.txtName)=='')
+                {
+                    alert("Enter Name");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtMobile)=='')
+                {
+                    alert("Enter Mobile");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtEmail)=='')
+                {
+                    alert("Enter Email");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtPin)=='')
+                {
+                    alert("Enter PinCode");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtAddress)=='')
+                {
+                    alert("Enter Address");
+                    return false;
+                }
+                $scope.Action="Add Order";
+                $scope.IDNo="0";
+                $scope.Name=$scope.txtName;
+                $scope.Address=$scope.txtAddress;
+                $scope.Mobile=$scope.txtMobile;
+                $scope.Email=$scope.txtEmail;
+                $scope.PinCode=$scope.txtPin;
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.fSignUp();
+            }
+
+            $scope.fConfirmPayment = function()
+            {
+                if(isUndefinedOrNull($scope.txtName)=='')
+                {
+                    alert("Enter Name");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtMobile)=='')
+                {
+                    alert("Enter Mobile");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtEmail)=='')
+                {
+                    alert("Enter Email");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtPin)=='')
+                {
+                    alert("Enter PinCode");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtAddress)=='')
+                {
+                    alert("Enter Address");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtMOP)=='')
+                {
+                    alert("Select Payment Options");
+                    return false;
+                }
+                //if(isUndefinedOrNull($scope.txtRemarks)=='')
+                //{
+                //    alert("Enter Remarks");
+                //    return false;
+                //}
+
+                $scope.Action="Add Payment";
+                $scope.IDNo="0";
+                $scope.Name=$scope.txtName;
+                $scope.Address=$scope.txtAddress;
+                $scope.Mobile=$scope.txtMobile;
+                $scope.Email=$scope.txtEmail;
+                $scope.PinCode=$scope.txtPin;
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP=$scope.txtMOP;
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.fSignUp();
+            }
+
+
+
+            $scope.fContinue = function()
+            {
+                $scope.fClear();
+                document.getElementById("products").style.display = "block";
+            }
+            $scope.fCheckOut = function()
+            {
+                $scope.fClear();
+                document.getElementById("checkout").style.display = "block";
+            }
+            $scope.fAddAddress = function()
+            {
+                if(isUndefinedOrNull($scope.txtName)=='')
+                {
+                    alert("Enter Name");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtMobile)=='')
+                {
+                    alert("Enter Mobile");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtEmail)=='')
+                {
+                    alert("Enter Email");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtPin)=='')
+                {
+                    alert("Enter PinCode");
+                    return false;
+                }
+                if(isUndefinedOrNull($scope.txtAddress)=='')
+                {
+                    alert("Enter Address");
+                    return false;
+                }
+                $scope.Action="Add Address";
+                $scope.IDNo="0";
+                $scope.Name=$scope.txtName;
+                $scope.Address=$scope.txtAddress;
+                $scope.Mobile=$scope.txtMobile;
+                $scope.Email=$scope.txtEmail;
+                $scope.PinCode=$scope.txtPin;
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.fSignUp();
+            }
+
+            function payNow() {
+
+                var options = {
+
+                    key: "rzp_test_TOfjccXuv7nXe4",
+
+                    amount: parseFloat($scope.TotValue * 100), // ₹100 = 10000 paise
+
+                    currency: "INR",
+
+                    name: "Rajavindhu",
+
+                    description: "Test Payment",
+
+                    handler: function (response) {
+
+                        alert("Payment Successful!");
+                        console.log(response);
+
+                        $scope.Action="Add Payment";
+                        $scope.IDNo="0";
+                        $scope.Name=$scope.txtName;
+                        $scope.Address=$scope.txtAddress;
+                        $scope.Mobile=$scope.txtMobile;
+                        $scope.Email=$scope.txtEmail;
+                        $scope.PinCode=$scope.txtPin;
+                        $scope.SKU="0";
+                        $scope.Qty="0";
+                        $scope.TId="0";
+                        $scope.MOP='RazorPay';
+                        $scope.PayAmount="0";
+                        $scope.TransactionId=response.razorpay_payment_id;
+                        $scope.PayId="0";
+                        $scope.fSignUp();
+
+                        //return false;
+                        //console.log("Payment ID: " +
+                        //    response.razorpay_payment_id);
+
+                        //console.log("Order ID: " +
+                        //    response.razorpay_order_id);
+
+                        //console.log("Signature: " +
+                        //    response.razorpay_signature);
+                    },
+
+                    prefill: {
+                        name: $scope.txtName,
+                        email: $scope.txtEmail,
+                        contact: $scope.txtMobile
+                    },
+
+                    theme: {
+                        color: "#b8860b"
+                    }
+                };
+
+                var razorpay = new Razorpay(options);
+
+                razorpay.open();
+            }
+
+            function generateReceipt() {
+                var now = new Date();
+
+                var receipt =
+                    "RV" +
+                    now.getFullYear() +
+                    String(now.getMonth() + 1).padStart(2, '0') +
+                    String(now.getDate()).padStart(2, '0') +
+                    String(now.getHours()).padStart(2, '0') +
+                    String(now.getMinutes()).padStart(2, '0') +
+                    String(now.getSeconds()).padStart(2, '0') +
+                    String(now.getMilliseconds()).padStart(3, '0');
+
+                return receipt;
+            }
+
+            $scope.fPay = function () {
+                $scope.Action = "SandBox";
+                $scope.amount = "100";
+                $scope.receipt = generateReceipt();
+                $scope.notes_key_1 = "RV Product";
+                $scope.notes_key_2 = "RV Product";
+                payNow();
+            }
+
+            $scope.fLogin = function () {
+                window.location.href = "Login.html";
+            };
+            $scope.fUpdateTotal = function (PID,Qty) {
+
+                $scope.TotValue = 0;
+
+                angular.forEach($scope.ItemList, function (item) {
+
+                    var qty = parseFloat(item.Qty) || 1;
+                    var price = parseFloat(item.DP) || 0;
+
+                    $scope.TotValue += qty * price;
+
+                });
+
+                $scope.fAddItem(PID,Qty);
+
+            };
+        });
+
+
+
+
+    </script>
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+<body ng-app="CustRegistrationApp">
+    <section ng-controller="CustRegistrationCtrl">
+        <div class="topbar">
+
+            <div class="container-fluid">
+
+                <div class="row align-items-center">
+
+                    <!-- Logo -->
+                    <div class="col-lg-2">
+                        <div class="logo">
+                            <img src="Images/logo.jpg" />
+                        </div>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="col-lg-6">
+                        <input class="form-control searchbox"
+                               placeholder="Search Products">
+                    </div>
+
+                    <!-- Login + Cart -->
+                    <div class="col-lg-4 text-end">
+
+                        <!-- Login Button -->
+                        <button class="btn btn-light login-btn"
+                                ng-click="fLogin()">
+                            <i class="fa fa-user-circle"></i>
+                            <span>Login</span>
+                        </button>
+
+                        <!-- Cart Button -->
+                        <button class="btn btn-warning"
+                                ng-show="TotQty > 0"
+                                ng-click="fCheckOut()">
+
+                            <i class="fa fa-cart-shopping"></i>
+                            Cart ({{TotQty}})
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="container-fluid mt-4">
+
+            <div class="row" id="products">
+
+                <div class="col-lg-8">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-4" ng-repeat="p in PrdList">
+
+                            <div class="product-card">
+
+                                <img src="Images/{{p.SKU}}.JPG">
+
+                                <h5 class="mt-3">
+                                    {{p.PName}}
+                                </h5>
+
+                                <div class="text-warning">
+                                    ★★★★★
+                                </div>
+
+                                <div class="price">
+                                    ₹{{p.DP}}
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="qty-box mb-3">
+
+                                    <button type="button"
+                                            class="qty-btn"
+                                            ng-click="p.Qty = (p.Qty || 1) - 1"
+                                            ng-disabled="p.Qty <= 1">
+                                        −
+                                    </button>
+
+                                    <input type="number"
+                                           class="form-qty"
+                                           ng-model="p.Qty"
+                                           min="1"
+                                           ng-init="p.Qty = p.Qty || 1"
+                                           ng-change="p.Qty = p.Qty < 1 ? 1 : p.Qty" />
+
+                                    <button type="button"
+                                            class="qty-btn"
+                                            ng-click="p.Qty = (p.Qty || 1) + 1">
+                                        +
+                                    </button>
+
+                                </div>
+
+                                <button class="btn btn-cart"
+                                        ng-click="fAddItem(p.SKU,p.Qty)">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="checkout mt-4" id="checkout">
+
+                <div class="row">
+
+                    <div class="col-lg-8">
+
+                        <h4>
+
+                            Delivery Address
+
+                        </h4>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Name</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="txtName"
+                                       ng-model="txtName"
+                                       placeholder="Enter Name"
+                                       maxlength="50"
+                                       ng-pattern="/^[A-Za-z ]+$/"
+                                       oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Mobile</label>
+
+                                <input type="tel"
+                                       class="form-control"
+                                       id="txtMobile"
+                                       ng-model="txtMobile"
+                                       ng-blur="fGetDet(txtMobile)"
+                                       maxlength="10"
+                                       inputmode="numeric"
+                                       pattern="[0-9]*"
+                                       oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Email</label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="txtEmail"
+                                       ng-model="txtEmail"
+                                       placeholder="Enter Email Address"
+                                       ng-pattern="/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/"
+                                       ng-readonly="isReadonly"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Pincode</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="txtPin"
+                                       ng-model="txtPin"
+                                       placeholder="Enter PIN Code"
+                                       maxlength="6"
+                                       inputmode="numeric"
+                                       ng-pattern="/^[1-9][0-9]{5}$/"
+                                       oninput="this.value=this.value.replace(/\D/g,'').substring(0,6);"
+                                       required>
+
+                            </div>
+
+                            <div class="col-12 mb-3">
+
+                                <label>Address</label>
+
+                                <textarea class="form-control" id="txtAddress" ng-model="txtAddress"></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <div class="summary">
+
+                            <h4>Shopping Cart</h4>
+
+                            <hr>
+
+                            <table class="table">
+
+                                <tr ng-repeat="i in ItemList">
+
+                                    <td>
+                                        <img src="Images/{{i.SKU}}.JPG"
+                                             style="height:50px; width:50px; margin-right:8px;">
+                                        {{i.PName}}
+                                    </td>
+
+                                    <td style="white-space:nowrap;">
+
+                                        <button type="button"
+                                                class="qty-btn"
+                                                ng-click="i.Qty = (i.Qty || 1) - 1; i.Qty = i.Qty < 1 ? 1 : i.Qty; fUpdateTotal(i.SKU,i.Qty);"
+                                                ng-disabled="i.Qty <= 1">
+                                            −
+                                        </button>
+
+                                        <input type="number"
+                                               ng-model="i.Qty"
+                                               min="1"
+                                               style="width:45px; text-align:center;"
+                                               ng-change="i.Qty = i.Qty < 1 ? 1 : i.Qty; fUpdateTotal(i.SKU,i.Qty);">
+
+                                        <button type="button"
+                                                class="qty-btn"
+                                                ng-click="i.Qty = (i.Qty || 1) + 1; fUpdateTotal(i.SKU,i.Qty);">
+                                            +
+                                        </button>
+
+                                    </td>
+
+                                    <td>
+                                        ₹{{i.DP}}
+                                    </td>
+
+                                    <td class="cart-del-cell"
+                                        ng-click="fDeleteItem(i.TId)">
+                                        <button type="button" class="cart-del" title="Remove item" aria-label="Remove item"><i class="fa-solid fa-trash-can"></i></button>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th colspan="3">Total</th>
+
+                                    <th>₹{{TotValue}}</th>
+
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!--<div class="col-lg-4">
+
+                        <div class="summary">
+
+                            <h5>Order Summary</h5>
+
+                            <table class="table">
+
+                                <tr>
+
+                                    <td>Items</td>
+
+                                    <td>₹{{TotValue}}</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Delivery</td>
+
+                                    <td class="text-success">
+
+                                        FREE
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>Total</th>
+
+                                    <th class="text-danger">
+
+                                        ₹{{TotValue}}
+
+                                    </th>
+
+                                </tr>
+
+                            </table>
+
+
+
+                        </div>
+
+                    </div>-->
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <button class="btn btn-success w-100 btn-lg"
+                                ng-click="fContinue()">
+                            Continue Shopping
+                        </button>
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <button class="btn btn-primary w-100 btn-lg"
+                                ng-click="fAddAddress()">
+                            Add Address
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="payment mt-4" id="payment">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Payment Options</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div>
+
+                            <div class="alert alert-info">
+
+                                <h4>Shopping Cart</h4>
+
+                                <hr>
+
+                                <table class="table">
+
+                                    <tr ng-repeat="i in ItemList">
+
+                                        <td>{{i.PName}}</td>
+
+                                        <td>₹{{i.DP}}</td>
+
+                                    </tr>
+
+
+
+                                    <tr>
+
+                                        <th>Total</th>
+
+                                        <th>₹{{TotValue}}</th>
+
+                                    </tr>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+
+                        <!--<div class="alert alert-info">
+                            <h5>Order Summary</h5>
+                            <p><strong>Order No:</strong> RV20260001</p>
+                            <p><strong>Total Amount:</strong> ₹2,450.00</p>
+                        </div>-->
+                        <!-- Payment Method -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Select Payment Method</label>
+                            <!--<div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-click="fOnlinePay('COD')" ng-model="txtMOP" value="COD" id="cod" checked>
+                                <label class="form-check-label" for="cod">
+                                    Cash on Delivery
+                                </label>
+                            </div>-->
+                            <!--<div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-model="txtMOP" value="UPI" id="upi" disabled>
+                                <label class="form-check-label" for="upi">
+                                    UPI (Google Pay / PhonePe / Paytm)
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-model="txtMOP" value="Card" id="card" disabled>
+                                <label class="form-check-label" for="card">
+                                    Credit / Debit Card
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-model="txtMOP" value="NetBanking" id="netbanking" disabled>
+                                <label class="form-check-label" for="netbanking">
+                                    Net Banking
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-model="txtMOP" value="Wallet" id="wallet" disabled>
+                                <label class="form-check-label" for="wallet">
+                                    Wallet
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-model="txtMOP" value="Bank" id="bank" disabled>
+                                <label class="form-check-label" for="bank">
+                                    Bank Transfer
+                                </label>
+                            </div>-->
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" ng-click="fOnlinePay('ONLINE')" ng-model="txtMOP" value="ONLINE" id="ONLINE">
+                                <label class="form-check-label" for="bank">
+                                    ONLINE
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <!-- ONLINE -->
+                        <!--<div class="border rounded p-3 mb-3" id="ONLINEPay">
+                            <h5>ONLINE Payment</h5>
+
+                            <div class="text-center">
+                                <button type="button"
+                                        class="btn btn-success btn-lg"
+                                        ng-click="fPay()">
+                                    <i class="fa fa-credit-card"></i>
+                                    Pay ₹{{TotValue}}
+                                </button>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="form-label">UPI ID</label>
+                                <input type="text" class="form-control" value="rajavindhu@upi" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="form-label">Transaction ID</label>
+                                <input type="text" class="form-control" placeholder="Enter UPI Transaction ID">
+                            </div>
+                        </div>-->
+                        <!-- UPI -->
+                        <div class="border rounded p-3 mb-3" id="upipay">
+                            <h5>UPI Payment</h5>
+
+                            <div class="text-center">
+                                <img src="images/upi-qr.png" class="img-fluid" style="max-width:200px;">
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="form-label">UPI ID</label>
+                                <input type="text" class="form-control" value="rajavindhu@upi" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="form-label">Transaction ID</label>
+                                <input type="text" class="form-control" placeholder="Enter UPI Transaction ID">
+                            </div>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="border rounded p-3 mb-3" id="cardpay">
+                            <h5>Card Details</h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>Card Number</label>
+                                    <input type="text" class="form-control">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label>Name on Card</label>
+                                    <input type="text" class="form-control">
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label>Expiry</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY">
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label>CVV</label>
+                                    <input type="password" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bank Details -->
+                        <div class="border rounded p-3 mb-3" id="bankpay">
+                            <h5>Bank Transfer Details</h5>
+
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>Account Name</th>
+                                    <td>Rajavindhu</td>
+                                </tr>
+                                <tr>
+                                    <th>Bank Name</th>
+                                    <td>State Bank of India</td>
+                                </tr>
+                                <tr>
+                                    <th>Account Number</th>
+                                    <td>XXXXXXXXXXXX</td>
+                                </tr>
+                                <tr>
+                                    <th>IFSC Code</th>
+                                    <td>SBIN000000</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Remarks -->
+                        <!--<div class="mb-3">
+                            <label class="form-label">Remarks</label>
+                            <textarea class="form-control" ng-model="txtRemarks" rows="3"></textarea>
+                        </div>-->
+                        <!-- Buttons -->
+                        <div class="text-end" id="btnCOD">
+                            <button class="btn btn-secondary">
+                                Cancel
+                            </button>
+
+                            <button class="btn btn-success" ng-click="fConfirmPayment()">
+                                Confirm Payment
+                            </button>
+                        </div>
+
+                        <div class="text-end" id="btnONLINE">
+                            <button class="btn btn-secondary">
+                                Cancel
+                            </button>
+
+                            <button class="btn btn-success" ng-click="fPay()">
+                                Confirm Payment
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <script>
+        //document.getElementById("upipay").style.display = "none";
+        //document.getElementById("cardpay").style.display = "none";
+        //document.getElementById("bankpay").style.display = "none";
+        //function checkout() {
+        //    document.getElementById("products").style.display = "none";
+        //    document.getElementById("checkout").style.display = "block";
+        //    document.getElementById("payment").style.display = "none";
+        //    window.scrollTo({
+
+        //        top: document.body.scrollHeight,
+
+        //        behavior: "smooth"
+
+        //    });
+
+        //}
+
+    </script>
+
+</body>
+</html>

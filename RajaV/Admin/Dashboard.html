@@ -1,0 +1,565 @@
+﻿<style>
+    
+    /* =========================================
+   DARK HEADER THEME - RAJAVINDHU
+========================================= */
+    /* Page Title */
+    .page-title {
+        font-size: 28px;
+        font-weight: 600;
+        color: #123e2c !important;
+        margin-bottom: 0;
+    }
+
+    .page-title i {
+        color: #d6b76d;
+        margin-right: 8px;
+    }
+
+    /* Card Headers */
+    .card-header {
+        background: #123e2c !important;
+        color: #ffffff !important;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 12px 18px;
+        border-bottom: 2px solid #d6b76d;
+    }
+
+    /* Summary Card Headers */
+    .summary-card {
+        color: #ffffff !important;
+        border-radius: 10px;
+        transition: .3s;
+        overflow: hidden;
+    }
+
+        .summary-card .title {
+            color: #d6b76d !important;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .summary-card .count {
+            color: #ffffff !important;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+    /* Dark Summary Cards */
+    .bg-orders,
+    .bg-customers,
+    .bg-qty,
+    .bg-amount {
+        background: linear-gradient(145deg, #174a34, #092619) !important;
+        border: 1px solid #d6b76d;
+    }
+
+    /* Filter Labels */
+    label,
+    .form-label {
+        font-weight: 600;
+        color: #123e2c !important;
+        margin-bottom: 6px;
+    }
+
+    /* Table Headers */
+    .table-report thead th {
+        background: #123e2c !important;
+        color: #ffffff !important;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px;
+        border-color: #426b56 !important;
+    }
+
+    /* Table Footer */
+    .table-report tfoot th {
+        background: #eaf2eb !important;
+        color: #123e2c !important;
+        font-weight: bold;
+        padding: 12px;
+        border-top: 2px solid #d6b76d !important;
+    }
+
+    /* Keep all report headings dark */
+    h1, h2, h3, h4, h5, h6 {
+        color: #123e2c;
+    }
+
+    /* =========================================
+   FILTERS - SINGLE HORIZONTAL ROW
+========================================= */
+
+    .filter-card .card-body {
+        padding: 15px;
+    }
+
+    .filter-row {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(110px, 1fr));
+        gap: 10px;
+        align-items: end;
+        width: 100%;
+    }
+
+    .filter-item {
+        min-width: 0;
+    }
+
+        .filter-item label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #123e2c !important;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+
+        .filter-item .form-control,
+        .filter-item .form-select {
+            width: 100%;
+            height: 38px;
+            font-size: 12px;
+            border: 1px solid #dce5dc;
+            border-radius: 6px;
+        }
+
+    .filter-buttons {
+        display: flex;
+        gap: 5px;
+        align-items: end;
+        min-width: 150px;
+    }
+
+        .filter-buttons .btn {
+            height: 38px;
+            padding: 6px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+    /* Smaller desktop and tablet */
+    @media (max-width: 1400px) {
+        .filter-row {
+            grid-template-columns: repeat(5, minmax(130px, 1fr));
+        }
+    }
+
+    /* Mobile: keep filters in one horizontal row with scrolling */
+    @media (max-width: 768px) {
+        .filter-scroll {
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: nowrap;
+            width: max-content;
+        }
+
+        .filter-item {
+            flex: 0 0 150px;
+            width: 150px;
+        }
+
+        .filter-buttons {
+            flex: 0 0 150px;
+        }
+    }
+
+    
+</style>
+<section ng-app="AdminApp">
+    <section ng-controller="SalesReportController">
+        <div class="container-fluid">
+
+            <!-- Page Heading -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <h3 class="page-title">
+                        <i class="fa fa-bar-chart"></i>
+                        Sales Report
+                    </h3>
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <button class="btn btn-success"
+                            ng-click="ExportExcel()">
+
+                        <i class="fa fa-file-excel-o"></i>
+                        Export Excel
+
+                    </button>
+
+                    <button class="btn btn-danger"
+                            ng-click="ExportPDF()">
+
+                        <i class="fa fa-file-pdf-o"></i>
+                        Export PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Summary -->
+
+            <div class="row mb-4">
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card summary-card bg-orders">
+
+                        <div class="card-body text-center">
+
+                            <div class="title">Orders</div>
+
+                            <div class="count">
+                                {{Summary[0].TotalOrders}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card summary-card bg-customers">
+
+                        <div class="card-body text-center">
+
+                            <div class="title">Customers</div>
+
+                            <div class="count">
+                                {{Summary[0].TotalCustomers}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card summary-card bg-qty">
+
+                        <div class="card-body text-center">
+
+                            <div class="title">Quantity</div>
+
+                            <div class="count">
+                                {{Summary[0].TotalQty}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card summary-card bg-amount">
+
+                        <div class="card-body text-center">
+
+                            <div class="title">Sales</div>
+
+                            <div class="count">
+
+                                ₹ {{Summary[0].TotalAmount | number:2}}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Filters -->
+
+            <!-- FILTERS -->
+
+            <div class="card mb-4 shadow-sm filter-card">
+
+                <div class="card-header">
+                    <i class="fa fa-filter"></i>
+                    Search Filters
+                </div>
+
+                <div class="card-body">
+
+                    <div class="filter-scroll">
+
+                        <div class="filter-row">
+
+                            <div class="filter-item">
+                                <label>From Date</label>
+                                <input type="date"
+                                       class="form-control"
+                                       ng-model="txtFromDate">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>To Date</label>
+                                <input type="date"
+                                       class="form-control"
+                                       ng-model="txtToDate">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Invoice No</label>
+                                <input type="text"
+                                       class="form-control"
+                                       ng-model="txtInvoiceNo">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Customer Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       ng-model="txtName">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Mobile</label>
+                                <input type="text"
+                                       class="form-control"
+                                       maxlength="10"
+                                       ng-model="txtMobile">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Email</label>
+                                <input type="text"
+                                       class="form-control"
+                                       ng-model="txtEmail">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Pincode</label>
+                                <input type="text"
+                                       class="form-control"
+                                       maxlength="6"
+                                       ng-model="txtPinCode">
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Payment</label>
+                                <select class="form-select"
+                                        ng-model="txtMOP">
+                                    <option value="">All</option>
+                                    <option>Cash</option>
+                                    <option>UPI</option>
+                                    <option>Card</option>
+                                    <option>Net Banking</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-item">
+                                <label>Status</label>
+                                <select class="form-select"
+                                        ng-model="txtStatus">
+                                    <option value="">All</option>
+                                    <option>Pending</option>
+                                    <option>Delivered</option>
+                                    <option>Cancelled</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-buttons">
+
+                                <button class="btn btn-success"
+                                        ng-click="fSearch()">
+                                    <i class="fa fa-search"></i>
+                                    Search
+                                </button>
+
+                                <button class="btn btn-secondary"
+                                        ng-click="Reset()">
+                                    <i class="fa fa-refresh"></i>
+                                    Reset
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Report -->
+
+            <div class="card shadow-sm">
+
+                <!--<div class="card-header">
+
+                    Sales Details
+
+                </div>-->
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover table-report">
+
+                        <thead>
+                            <tr>
+
+                                <th colspan="11">Sales Details</th>
+                            </tr>
+
+                            <tr>
+
+                                <th>S.No</th>
+
+                                <th>Invoice</th>
+
+                                <th>Date</th>
+
+                                <th>Customer</th>
+
+                                <th>Mobile</th>
+
+                                <th>Email</th>
+
+                                <th>Pincode</th>
+
+                                <th>Payment</th>
+
+                                <th>Status</th>
+
+                                <th class="text-end">Qty</th>
+
+                                <th class="text-end">Amount</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr ng-repeat="item in SalesReport">
+
+                                <td>{{$index+1}}</td>
+
+                                <td>{{item.BillNo}}</td>
+
+                                <td>{{item.BillDate}}</td>
+
+                                <td>{{item.Name}}</td>
+
+                                <td>{{item.Mobile}}</td>
+
+                                <td>{{item.Email}}</td>
+
+                                <td>{{item.PinCode}}</td>
+
+                                <td>{{item.MOP}}</td>
+
+                                <td>
+
+                                    <span class="badge bg-success"
+                                          ng-if="item.Status=='Delivered'">
+
+                                        Delivered
+
+                                    </span>
+
+                                    <span class="badge bg-warning text-dark"
+                                          ng-if="item.Status=='Pending'">
+
+                                        Pending
+
+                                    </span>
+
+                                    <span class="badge bg-danger"
+                                          ng-if="item.Status=='Cancelled'">
+
+                                        Cancelled
+
+                                    </span>
+
+                                </td>
+
+                                <td class="text-end">
+
+                                    {{item.TotQty}}
+
+                                </td>
+
+                                <td class="text-end fw-bold text-success">
+
+                                    ₹ {{item.TotValue | number:2}}
+
+                                </td>
+
+                            </tr>
+
+                            <tr ng-if="SalesReport.length==0">
+
+                                <td colspan="11"
+                                    class="text-center text-danger">
+
+                                    No Records Found
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                        <tfoot>
+
+                            <tr class="table-success">
+
+                                <th colspan="9" class="text-end">
+
+                                    Grand Total
+
+                                </th>
+
+                                <th class="text-end">
+
+                                    {{Summary[0].TotalQty}}
+
+                                </th>
+
+                                <th class="text-end">
+
+                                    ₹ {{Summary[0].TotalAmount | number:2}}
+
+                                </th>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</section>

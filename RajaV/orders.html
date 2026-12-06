@@ -1,0 +1,2441 @@
+﻿<!DOCTYPE html>
+<html lang="en"
+      ng-app="BravisshApp">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>My Orders — Rajavindhu</title>
+
+    <meta name="description"
+          content="View your Rajavindhu orders and order details." />
+
+    <meta name="robots"
+          content="index, follow" />
+
+    <meta name="author"
+          content="Rajavindhu" />
+
+    <meta name="theme-color"
+          content="#556B2F" />
+
+
+    <!-- =========================================================
+         FONTS
+         ========================================================= -->
+
+    <!-- =========================================================
+         BOOTSTRAP
+         ========================================================= -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+
+    <!-- =========================================================
+         FONT AWESOME
+         ========================================================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+
+    <!-- =========================================================
+         RAJAVINDHU CSS
+         ========================================================= -->
+
+    <link rel="stylesheet"
+          href="css/bravissh.css" />
+
+
+    <style>
+        /* =========================================================
+           ORDERS PAGE
+           ========================================================= */
+
+        .orders-toolbar {
+            margin-top: 28px;
+            padding: 18px 0;
+            border-top: 1px solid var(--bv-line-2);
+            border-bottom: 1px solid var(--bv-line-2);
+        }
+
+
+        .order-search {
+            position: relative;
+        }
+
+
+            .order-search i {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--bv-muted);
+                z-index: 2;
+            }
+
+
+            .order-search input {
+                width: 100%;
+                min-height: 46px;
+                padding: 10px 15px 10px 42px;
+                border: 1px solid var(--bv-line);
+                border-radius: 0;
+                background: var(--bv-card);
+                color: var(--bv-text);
+                font-family: var(--rv-serif);
+            }
+
+
+                .order-search input:focus {
+                    outline: none;
+                    border-color: var(--bv-gold);
+                    box-shadow: none;
+                }
+
+
+        .order-filter {
+            width: 100%;
+            min-height: 46px;
+            border: 1px solid var(--bv-line);
+            border-radius: 0;
+            background: var(--bv-card);
+            color: var(--bv-text);
+            font-family: var(--rv-serif);
+        }
+
+
+            .order-filter:focus {
+                border-color: var(--bv-gold);
+                box-shadow: none;
+            }
+
+
+        /* =========================================================
+           ORDER CARD
+           ========================================================= */
+
+        .order-card {
+            width: 100%;
+            border: 1px solid var(--bv-line-2);
+            background: var(--bv-card);
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+
+            .order-card:hover {
+                border-color: var(--bv-gold);
+                box-shadow: 0 10px 28px rgba(0, 0, 0, .07);
+            }
+
+
+        /* =========================================================
+           ORDER HEADER
+           ========================================================= */
+
+        .order-card-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--bv-line-2);
+        }
+
+
+        .order-header-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        .order-header-left {
+            min-width: 0;
+        }
+
+
+        .order-header-center {
+            text-align: center;
+        }
+
+
+        .order-header-right {
+            text-align: right;
+        }
+
+
+        .order-number {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: .85rem;
+            color: var(--bv-text);
+            letter-spacing: .03em;
+            word-break: break-word;
+        }
+
+
+        .order-date {
+            margin-top: 4px;
+            color: var(--bv-muted);
+            font-size: .82rem;
+        }
+
+
+        /* =========================================================
+           STATUS
+           ========================================================= */
+
+        .order-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 6px 11px;
+            border: 1px solid var(--bv-line);
+            color: var(--bv-text);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: .68rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+
+        .order-status-dot {
+            width: 7px;
+            height: 7px;
+            flex: 0 0 7px;
+            border-radius: 50%;
+            background: var(--bv-gold);
+        }
+
+
+        .status-delivered {
+            border-color: var(--rv-gold);
+        }
+
+
+            .status-delivered .order-status-dot {
+                background: var(--rv-gold);
+            }
+
+
+        .status-cancelled {
+            border-color: var(--rv-gold);
+        }
+
+
+            .status-cancelled .order-status-dot {
+                background: var(--rv-gold);
+            }
+
+
+        .status-processing,
+        .status-shipped {
+            border-color: var(--bv-gold);
+        }
+
+
+        /* =========================================================
+           TOTAL
+           ========================================================= */
+
+        .order-total-label {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--bv-muted);
+            font-size: .75rem;
+        }
+
+
+        .order-total {
+            color: var(--bv-text);
+            font-family: var(--font-sans);
+            font-size: 1.35rem;
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           ORDER BODY
+           ========================================================= */
+
+        .order-card-body {
+            padding: 20px;
+        }
+
+
+        .order-section-title {
+            margin-bottom: 10px;
+            color: var(--bv-text);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: .7rem;
+            letter-spacing: .04em;
+        }
+
+
+        /* =========================================================
+           PRODUCT ITEM
+           ========================================================= */
+
+        .order-product {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bv-line-2);
+        }
+
+
+            .order-product:last-child {
+                border-bottom: 0;
+            }
+
+
+        .order-product-image {
+            width: 64px;
+            height: 64px;
+            flex: 0 0 64px;
+            border: 1px solid var(--bv-line-2);
+            background: #f5f3ee;
+            overflow: hidden;
+        }
+
+
+            .order-product-image img {
+                width: 100%;
+                height: 100%;
+                padding: 5px;
+                object-fit: contain;
+            }
+
+
+        .order-product-info {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+
+        .order-product-name {
+            margin: 0;
+            color: var(--bv-text);
+            font-family: var(--font-sans);
+            font-size: .98rem;
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+
+        .order-product-meta {
+            margin-top: 4px;
+            color: var(--bv-muted);
+            font-size: .78rem;
+        }
+
+
+        .order-product-amount {
+            flex: 0 0 auto;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           ORDER SUMMARY
+           ========================================================= */
+
+        .orders-summary {
+            height: 100%;
+            padding: 18px;
+            border: 1px solid var(--bv-line-2);
+            background: var(--bv-card);
+        }
+
+
+        .summary-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bv-line-2);
+            font-size: .88rem;
+        }
+
+
+            .summary-item:last-child {
+                border-bottom: 0;
+            }
+
+
+        .summary-label {
+            color: var(--bv-muted);
+        }
+
+
+        .summary-value {
+            text-align: right;
+            word-break: break-word;
+        }
+
+
+        /* =========================================================
+           DELIVERY ADDRESS
+           ========================================================= */
+
+        .delivery-box {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid var(--bv-line-2);
+            background: var(--rv-surface);
+        }
+
+
+        .delivery-title {
+            margin-bottom: 5px;
+            color: var(--bv-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: .68rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+
+        .delivery-address {
+            color: var(--bv-text);
+            font-size: .85rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+
+        /* =========================================================
+           ACTIONS
+           ========================================================= */
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+
+        /* =========================================================
+           LOADING
+           ========================================================= */
+
+        .orders-loading {
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--bv-muted);
+        }
+
+
+            .orders-loading .spinner-border {
+                width: 2rem;
+                height: 2rem;
+                color: var(--bv-gold);
+            }
+
+
+        /* =========================================================
+           EMPTY
+           ========================================================= */
+
+        .orders-empty {
+            padding: 80px 20px;
+            text-align: center;
+            border: 1px solid var(--bv-line-2);
+            background: var(--bv-card);
+        }
+
+
+        .orders-empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--bv-line);
+            color: var(--bv-gold);
+            font-size: 24px;
+        }
+
+
+        .orders-empty h2 {
+            font-family: var(--rv-display);
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media(max-width: 767px) {
+
+            .order-header-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+
+            .order-header-left,
+            .order-header-center,
+            .order-header-right {
+                text-align: left;
+            }
+
+
+            .order-header-center {
+                text-align: left;
+            }
+
+
+            .order-status {
+                margin-top: 2px;
+            }
+
+
+            .order-header-right {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+
+            .order-card-head {
+                padding: 14px;
+            }
+
+
+            .order-card-body {
+                padding: 14px;
+            }
+
+
+            .orders-summary {
+                margin-top: 0;
+            }
+
+
+            .order-product-image {
+                width: 55px;
+                height: 55px;
+                flex-basis: 55px;
+            }
+
+
+            .order-product-name {
+                font-size: .9rem;
+            }
+
+
+            .order-product-amount {
+                font-size: .82rem;
+            }
+
+
+            .order-total {
+                font-size: 1.15rem;
+            }
+
+
+            .order-actions {
+                width: 100%;
+            }
+
+
+                .order-actions .btn {
+                    flex: 1 1 auto;
+                }
+        }
+
+
+        @media(max-width: 480px) {
+
+            .order-product {
+                align-items: flex-start;
+            }
+
+
+            .order-product-amount {
+                display: none;
+            }
+
+
+            .delivery-box {
+                margin-top: 14px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+
+<body ng-controller="ProductController">
+
+
+    <!-- =========================================================
+         TOP BAR
+         ========================================================= -->
+
+    <div class="bv-ticker">
+
+        <div class="container-xl
+                    d-flex
+                    flex-wrap
+                    justify-content-between
+                    gap-2">
+
+            <div class="d-flex flex-wrap gap-4">
+
+                <span>
+                    Rajavindhu Orders
+                </span>
+
+                <span>
+
+                    <strong class="gold">
+                        Quality Products
+                    </strong>
+
+                </span>
+
+            </div>
+
+
+            <span class="muted">
+
+                Secure &middot; Easy Checkout
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="bv-header">
+
+        <div class="container-xl
+                    py-3
+                    d-flex
+                    flex-wrap
+                    justify-content-between
+                    align-items-center
+                    gap-3">
+
+
+            <a class="navbar-brand
+                      d-flex
+                      align-items-baseline
+                      gap-2
+                      m-0"
+               href="index.html">
+
+                <span class="wordmark">
+                    Rajavindhu
+                </span>
+
+
+                <span class="tagline d-none d-sm-inline">
+                    Online Shopping
+                </span>
+
+            </a>
+
+
+            <div class="d-flex
+                        align-items-center
+                        flex-wrap
+                        gap-3">
+
+
+                <a class="mono-label"
+                   href="products.html">
+
+                    &larr; Continue Shopping
+
+                </a>
+
+
+                <a class="btn btn-gold products-cart"
+                   href="cart.html">
+
+                    Cart
+
+                    <span class="products-cart-count">
+
+                        {{CartCount}}
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================================
+         SHOP STEPS
+         ========================================================= -->
+
+    <div class="bv-steps">
+
+        <div class="container-xl d-flex">
+
+            <a href="products.html"
+               class="bv-step">
+
+                <span class="n">
+                    01
+                </span>
+
+                <span class="t">
+                    Products
+                </span>
+
+            </a>
+
+
+            <a href="cart.html"
+               class="bv-step">
+
+                <span class="n">
+                    02
+                </span>
+
+                <span class="t">
+                    Cart
+                </span>
+
+            </a>
+
+
+            <a href="delivery.html"
+               class="bv-step">
+
+                <span class="n">
+                    03
+                </span>
+
+                <span class="t">
+                    Delivery
+                </span>
+
+            </a>
+
+
+            <span class="bv-step active">
+
+                <span class="n">
+                    04
+                </span>
+
+                <span class="t">
+                    Orders
+                </span>
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+         MAIN
+         ========================================================= -->
+
+    <main id="main"
+          class="bv-section">
+
+
+        <div class="container-xl">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+                 ================================================= -->
+
+            <div class="row align-items-end">
+
+                <div class="col-lg-8">
+
+                    <p class="eyebrow mb-1">
+                        Customer Account
+                    </p>
+
+
+                    <h1 class="mb-2">
+                        My Orders
+                    </h1>
+
+
+                    <p class="muted mb-0">
+                        View your orders, payment details
+                        and delivery status.
+                    </p>
+
+                </div>
+
+
+                <div class="col-lg-4
+                            text-lg-end
+                            mt-3
+                            mt-lg-0">
+
+                    <span class="mono-label">
+
+                        {{FilteredOrders.length || 0}}
+                        ORDERS
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FILTER TOOLBAR
+                 ================================================= -->
+
+            <div class="orders-toolbar">
+
+                <div class="row g-3">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="col-12 col-lg-5">
+
+                        <div class="order-search">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="searchText"
+                                   placeholder="Search order number..." />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="col-12 col-md-4 col-lg-2">
+
+                        <select class="form-select order-filter"
+                                ng-model="selectedStatus">
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Processing">
+                                Processing
+                            </option>
+
+                            <option value="Shipped">
+                                Shipped
+                            </option>
+
+                            <option value="Delivered">
+                                Delivered
+                            </option>
+
+                            <option value="Cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FROM DATE -->
+
+                    <div class="col-12 col-md-4 col-lg-2">
+
+                        <input type="date"
+                               class="form-control order-filter"
+                               ng-model="fromDate" />
+
+                    </div>
+
+
+                    <!-- TO DATE -->
+
+                    <div class="col-12 col-md-4 col-lg-2">
+
+                        <input type="date"
+                               class="form-control order-filter"
+                               ng-model="toDate" />
+
+                    </div>
+
+
+                    <!-- CLEAR -->
+
+                    <div class="col-12 col-lg-1">
+
+                        <button type="button"
+                                class="btn btn-ghost w-100"
+                                ng-click="ClearFilters()">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 LOADING
+                 ================================================= -->
+
+            <div class="orders-loading"
+                 ng-if="loading">
+
+                <div class="spinner-border"
+                     role="status">
+                </div>
+
+                <p class="mt-3 mb-0">
+                    Loading your orders...
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ORDERS
+                 ================================================= -->
+
+            <div class="mt-4"
+                 ng-if="!loading">
+
+
+                <div class="mb-4"
+                     ng-repeat="o in FilteredOrders = (Orders | filter:orderFilter) track by o.OrderId">
+
+
+                    <div class="order-card">
+
+
+                        <!-- =====================================
+                             ORDER HEADER
+                             ===================================== -->
+
+                        <div class="order-card-head">
+
+                            <div class="order-header-grid">
+
+
+                                <!-- ORDER NUMBER -->
+
+                                <div class="order-header-left">
+
+                                    <div class="order-number">
+
+                                        {{o.OrderNo || ('ORDER-' + o.OrderId)}}
+
+                                    </div>
+
+
+                                    <div class="order-date">
+
+                                        {{o.OrderDate | date:'dd-MMM-yyyy hh:mm a'}}
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- STATUS -->
+
+                                <div class="order-header-center">
+
+                                    <span class="order-status"
+                                          ng-class="{
+                                            'status-delivered': o.Status === 'Delivered',
+                                            'status-cancelled': o.Status === 'Cancelled',
+                                            'status-processing': o.Status === 'Processing',
+                                            'status-shipped': o.Status === 'Shipped'
+                                          }">
+
+                                        <span class="order-status-dot">
+                                        </span>
+
+                                        {{o.Status || 'Pending'}}
+
+                                    </span>
+
+                                </div>
+
+
+
+                                <!-- TOTAL -->
+
+                                <div class="order-header-right">
+
+                                    <div>
+
+                                        <span class="order-total-label">
+
+                                            Order Total
+
+                                        </span>
+
+
+                                        <span class="order-total">
+
+                                            ₹{{o.Total | number:2}}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- =====================================
+                             ORDER BODY
+                             ===================================== -->
+
+                        <div class="order-card-body">
+
+
+                            <div class="row g-4">
+
+
+                                <!-- =================================
+                                     ITEMS
+                                     ================================= -->
+
+                                <div class="col-lg-7">
+
+
+                                    <div class="order-section-title">
+
+                                        ORDER ITEMS
+
+                                    </div>
+
+
+                                    <div ng-if="!o.Items || o.Items.length === 0">
+
+                                        <p class="muted mb-0">
+                                            No item details available.
+                                        </p>
+
+                                    </div>
+
+
+                                    <div ng-repeat="p in o.Items">
+
+
+                                        <div class="order-product">
+
+
+                                            <!-- IMAGE -->
+
+                                            <div class="order-product-image">
+
+                                                <img ng-src="{{p.Image || 'Images/no-image.png'}}"
+                                                     alt="{{p.Name}}"
+                                                     onerror="this.src='Images/no-image.png'" />
+
+                                            </div>
+
+
+                                            <!-- DETAILS -->
+
+                                            <div class="order-product-info">
+
+                                                <p class="order-product-name">
+
+                                                    {{p.Name || 'Product'}}
+
+                                                </p>
+
+
+                                                <div class="order-product-meta">
+
+                                                    Qty:
+                                                    {{p.Qty || 1}}
+
+                                                    &middot;
+
+                                                    ₹{{p.Rate | number:2}}
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <!-- AMOUNT -->
+
+                                            <div class="order-product-amount">
+
+                                                ₹{{p.Amount | number:2}}
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- =================================
+                                     SUMMARY
+                                     ================================= -->
+
+                                <div class="col-lg-5">
+
+
+                                    <div class="orders-summary">
+
+
+                                        <div class="order-section-title">
+
+                                            ORDER DETAILS
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="summary-label">
+                                                Items
+                                            </span>
+
+                                            <span class="summary-value">
+
+                                                {{o.ItemCount || 0}}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="summary-label">
+                                                Subtotal
+                                            </span>
+
+                                            <span class="summary-value">
+
+                                                ₹{{o.SubTotal | number:2}}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="summary-label">
+                                                GST
+                                            </span>
+
+                                            <span class="summary-value">
+
+                                                ₹{{o.GST | number:2}}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="summary-label">
+                                                Delivery
+                                            </span>
+
+                                            <span class="summary-value gold">
+                                                Free
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="summary-label">
+                                                Payment
+                                            </span>
+
+                                            <span class="summary-value">
+
+                                                {{o.PaymentMethod || 'Online Payment'}}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="summary-label">
+                                                Delivery
+                                            </span>
+
+                                            <span class="summary-value">
+
+                                                {{o.DeliveryStatus || o.Status || 'Pending'}}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="summary-item">
+
+                                            <span class="mono-label">
+                                                TOTAL
+                                            </span>
+
+                                            <span class="order-total">
+
+                                                ₹{{o.Total | number:2}}
+
+                                            </span>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 DELIVERY ADDRESS
+                                 ===================================== -->
+
+                            <div class="delivery-box"
+                                 ng-if="o.DeliveryAddress">
+
+                                <div class="delivery-title">
+
+                                    Delivering To
+
+                                </div>
+
+
+                                <div class="delivery-address">
+
+                                    {{o.DeliveryAddress}}
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 ACTIONS
+                                 ===================================== -->
+
+                            <div class="d-flex
+                                        flex-wrap
+                                        justify-content-between
+                                        align-items-center
+                                        gap-3
+                                        mt-4
+                                        pt-3"
+                                 style="border-top:1px solid var(--bv-line-2)">
+
+
+                                <div>
+
+                                    <span class="muted"
+                                          ng-if="o.TrackingNo">
+
+                                        Tracking:
+                                        {{o.TrackingNo}}
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="order-actions">
+
+
+                                    <a class="btn btn-ghost"
+                                       ng-href="order-details.html?id={{o.OrderId}}">
+
+                                        View Order
+
+                                    </a>
+
+
+                                    <button type="button"
+                                            class="btn btn-gold"
+                                            ng-if="o.Status === 'Delivered'"
+                                            ng-click="Reorder(o)">
+
+                                        Reorder
+
+                                    </button>
+
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 EMPTY
+                 ================================================= -->
+
+            <div class="orders-empty mt-4"
+                 ng-if="!loading &&
+                        (Orders | filter:orderFilter).length === 0">
+
+
+                <div class="orders-empty-icon">
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                </div>
+
+
+                <p class="eyebrow">
+                    No Orders
+                </p>
+
+
+                <h2>
+                    No orders found.
+                </h2>
+
+
+                <p class="muted">
+                    Try changing your search or filters.
+                </p>
+
+
+                <a href="products.html"
+                   class="btn btn-gold">
+
+                    Start Shopping &rarr;
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FOOTER CTA
+                 ================================================= -->
+
+            <div class="d-flex
+                        flex-wrap
+                        justify-content-between
+                        align-items-center
+                        gap-3
+                        mt-5
+                        pt-4"
+                 style="border-top:1px solid var(--bv-line-2)">
+
+
+                <div>
+
+                    <p class="mono-label mb-1">
+
+                        RAJAVINDHU SHOPPING
+
+                    </p>
+
+
+                    <span class="muted">
+
+                        Discover more quality products.
+
+                    </span>
+
+                </div>
+
+
+                <a href="products.html"
+                   class="btn btn-gold">
+
+                    Continue Shopping &rarr;
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="bv-footer">
+
+        <div class="container-xl">
+
+
+            <div class="row g-5 pt-5 pb-4">
+
+
+                <!-- COMPANY -->
+
+                <div class="col-lg-4">
+
+                    <span class="wordmark d-block mb-3">
+                        Rajavindhu
+                    </span>
+
+
+                    <address class="mb-0">
+
+                        Rajavindhu<br />
+
+                        Quality Products &amp; Services<br />
+
+                        Online Shopping &amp; Delivery<br />
+
+                        India
+
+                    </address>
+
+                </div>
+
+
+
+                <!-- SHOP -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Shop
+                    </h2>
+
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="products.html">
+                                All Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                Featured Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                New Products
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- CUSTOMER -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Customer
+                    </h2>
+
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="orders.html">
+                                My Orders
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="cart.html">
+                                Shopping Cart
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="delivery.html">
+                                Delivery
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- COMPANY -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Company
+                    </h2>
+
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="about.html">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Support
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FOOTER BAR -->
+
+            <div class="foot-bar
+                        d-flex
+                        flex-wrap
+                        justify-content-between
+                        gap-2">
+
+                <span>
+
+                    &copy; 2026 Rajavindhu
+
+                </span>
+
+
+                <span>
+
+                    Privacy &middot;
+                    Terms &middot;
+                    Shipping
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Existing order.js -->
+
+    <script src="js/order.js"></script>
+
+
+    <!-- =========================================================
+         ORDERS CONTROLLER
+         ========================================================= -->
+
+    <script>
+
+        (function () {
+
+            'use strict';
+
+
+            function startOrders() {
+
+
+                if (!window.angular) {
+
+                    setTimeout(startOrders, 100);
+
+                    return;
+
+                }
+
+
+                var app;
+
+                try {
+
+                    app = angular.module('BravisshApp');
+
+                }
+
+                catch (e) {
+
+                    app = angular.module(
+                        'BravisshApp',
+                        []
+                    );
+
+                }
+
+
+                app.controller('OrdersController', [
+
+                    '$scope',
+                    '$http',
+
+                    function ($scope, $http) {
+
+
+                        /* =================================================
+                           VARIABLES
+                           ================================================= */
+
+                        $scope.Orders = [];
+
+                        $scope.FilteredOrders = [];
+
+                        $scope.searchText = '';
+
+                        $scope.selectedStatus = '';
+
+                        $scope.fromDate = null;
+
+                        $scope.toDate = null;
+
+                        $scope.CartCount = 0;
+
+                        $scope.loading = true;
+
+
+
+                        /* =================================================
+                           CART COUNT
+                           ================================================= */
+
+                        if (window.BV &&
+                            typeof BV.bag === 'function') {
+
+                            $scope.CartCount =
+                                (BV.bag() || []).length;
+
+                        }
+
+
+
+                        /* =================================================
+                           FILTER
+                           ================================================= */
+
+                        $scope.orderFilter =
+                            function (order) {
+
+
+                                /* SEARCH */
+
+                                var search =
+                                    ($scope.searchText || '')
+                                    .toLowerCase()
+                                    .trim();
+
+
+                                var orderNo =
+                                    String(
+                                        order.OrderNo || ''
+                                    ).toLowerCase();
+
+
+                                var searchMatch =
+                                    !search ||
+                                    orderNo.indexOf(search) >= 0;
+
+
+
+                                /* STATUS */
+
+                                var statusMatch =
+                                    !$scope.selectedStatus ||
+                                    String(
+                                        order.Status || ''
+                                    ).toLowerCase() ===
+                                    String(
+                                        $scope.selectedStatus || ''
+                                    ).toLowerCase();
+
+
+
+                                /* DATE */
+
+                                var orderDate =
+                                    order.OrderDate
+                                        ? new Date(order.OrderDate)
+                                        : null;
+
+
+                                var fromMatch = true;
+
+                                var toMatch = true;
+
+
+                                if ($scope.fromDate &&
+                                    orderDate &&
+                                    !isNaN(orderDate.getTime())) {
+
+
+                                    var from =
+                                        new Date(
+                                            $scope.fromDate
+                                        );
+
+
+                                    from.setHours(
+                                        0, 0, 0, 0
+                                    );
+
+
+                                    fromMatch =
+                                        orderDate >= from;
+
+                                }
+
+
+                                if ($scope.toDate &&
+                                    orderDate &&
+                                    !isNaN(orderDate.getTime())) {
+
+
+                                    var to =
+                                        new Date(
+                                            $scope.toDate
+                                        );
+
+
+                                    to.setHours(
+                                        23, 59, 59, 999
+                                    );
+
+
+                                    toMatch =
+                                        orderDate <= to;
+
+                                }
+
+
+                                return searchMatch &&
+                                       statusMatch &&
+                                       fromMatch &&
+                                       toMatch;
+
+                            };
+
+
+
+                        /* =================================================
+                           RESPONSE NORMALIZATION
+                           ================================================= */
+
+                        function normalizeResponse(response) {
+
+
+                            var data =
+                                response.data;
+
+
+                            /* TABLE */
+
+                            if (data &&
+                                data.Table !== undefined) {
+
+                                data =
+                                    data.Table;
+
+                            }
+
+
+                            /* STRING */
+
+                            if (typeof data === 'string') {
+
+                                try {
+
+                                    data =
+                                        JSON.parse(data);
+
+                                }
+
+                                catch (e) {
+
+                                    console.error(
+                                        'Order JSON parse error:',
+                                        e
+                                    );
+
+                                    data = [];
+
+                                }
+
+                            }
+
+
+                            /* SQL SERVER JSON */
+
+                            var wrapper =
+                                "JSON_F52E2B61-18A1-11d1-B105-00805F49916B";
+
+
+                            if (data &&
+                                data[wrapper]) {
+
+                                try {
+
+                                    data =
+                                        JSON.parse(
+                                            data[wrapper]
+                                        );
+
+                                }
+
+                                catch (e) {
+
+                                    data = [];
+
+                                }
+
+                            }
+
+
+                            /* DATA */
+
+                            if (data &&
+                                Array.isArray(data.data)) {
+
+                                data =
+                                    data.data;
+
+                            }
+
+
+                            /* RESULT */
+
+                            if (data &&
+                                Array.isArray(data.result)) {
+
+                                data =
+                                    data.result;
+
+                            }
+
+
+                            if (!Array.isArray(data)) {
+
+                                data = [];
+
+                            }
+
+
+                            return data;
+
+                        }
+
+
+
+                        /* =================================================
+                           GET ORDERS
+                           ================================================= */
+
+                        $scope.GetOrders =
+                            function () {
+
+
+                                $scope.loading = true;
+
+
+                                var request = {
+
+                                    Action: "GET",
+
+                                    CustomerId:
+                                        sessionStorage.getItem(
+                                            "CustomerId"
+                                        ) || 0
+
+                                };
+
+
+                                $http({
+
+                                    method: "POST",
+
+                                    url:
+                                        "../api/Retail/RVOrders",
+
+                                    data:
+                                        request
+
+                                })
+
+
+                                .then(function (response) {
+
+
+                                    console.log(
+                                        "RVOrders Response:",
+                                        response.data
+                                    );
+
+
+                                    var data =
+                                        normalizeResponse(
+                                            response
+                                        );
+
+
+                                    $scope.Orders =
+                                        data.map(
+                                            function (o) {
+
+
+                                                var items =
+                                                    o.Items ||
+                                                    o.OrderItems ||
+                                                    [];
+
+
+                                                /* ITEMS JSON */
+
+                                                if (
+                                                    typeof items ===
+                                                    'string'
+                                                ) {
+
+                                                    try {
+
+                                                        items =
+                                                            JSON.parse(
+                                                                items
+                                                            );
+
+                                                    }
+
+                                                    catch (e) {
+
+                                                        items = [];
+
+                                                    }
+
+                                                }
+
+
+                                                if (
+                                                    !Array.isArray(
+                                                        items
+                                                    )
+                                                ) {
+
+                                                    items = [];
+
+                                                }
+
+
+
+                                                var sub =
+                                                    parseFloat(
+                                                        o.SubTotal ||
+                                                        o.Sub ||
+                                                        0
+                                                    ) || 0;
+
+
+                                                var gst =
+                                                    parseFloat(
+                                                        o.GST ||
+                                                        0
+                                                    ) || 0;
+
+
+                                                var total =
+                                                    parseFloat(
+                                                        o.Total ||
+                                                        o.Amount ||
+                                                        0
+                                                    );
+
+
+                                                if (!total) {
+
+                                                    total =
+                                                        sub + gst;
+
+                                                }
+
+
+
+                                                return {
+
+                                                    OrderId:
+                                                        o.OrderId ||
+                                                        o.OrderID ||
+                                                        o.Id ||
+                                                        0,
+
+
+                                                    OrderNo:
+                                                        o.OrderNo ||
+                                                        o.InvoiceNo ||
+                                                        o.OrderNumber ||
+                                                        '',
+
+
+                                                    OrderDate:
+                                                        o.OrderDate ||
+                                                        o.CreatedDate ||
+                                                        o.InvoiceDate ||
+                                                        null,
+
+
+                                                    Status:
+                                                        o.Status ||
+                                                        o.OrderStatus ||
+                                                        'Pending',
+
+
+                                                    PaymentMethod:
+                                                        o.PaymentMethod ||
+                                                        o.MOP ||
+                                                        o.ModeOfPayment ||
+                                                        'Online Payment',
+
+
+                                                    DeliveryStatus:
+                                                        o.DeliveryStatus ||
+                                                        o.Status ||
+                                                        'Pending',
+
+
+                                                    DeliveryAddress:
+                                                        o.DeliveryAddress ||
+                                                        o.Address ||
+                                                        '',
+
+
+                                                    TrackingNo:
+                                                        o.TrackingNo ||
+                                                        o.TrackingNumber ||
+                                                        '',
+
+
+                                                    SubTotal:
+                                                        sub,
+
+
+                                                    GST:
+                                                        gst,
+
+
+                                                    Total:
+                                                        total,
+
+
+                                                    ItemCount:
+                                                        parseInt(
+                                                            o.ItemCount ||
+                                                            items.length ||
+                                                            0,
+                                                            10
+                                                        ),
+
+
+                                                    Items:
+                                                        items.map(
+                                                            function (p) {
+
+                                                                var qty =
+                                                                    parseInt(
+                                                                        p.Qty ||
+                                                                        p.Quantity ||
+                                                                        1,
+                                                                        10
+                                                                    );
+
+
+                                                                var rate =
+                                                                    parseFloat(
+                                                                        p.Rate ||
+                                                                        p.DP ||
+                                                                        p.Price ||
+                                                                        0
+                                                                    ) || 0;
+
+
+                                                                var amount =
+                                                                    parseFloat(
+                                                                        p.Amount ||
+                                                                        p.Total ||
+                                                                        0
+                                                                    ) || 0;
+
+
+                                                                if (!amount) {
+
+                                                                    amount =
+                                                                        qty *
+                                                                        rate;
+
+                                                                }
+
+
+                                                                return {
+
+                                                                    SKU:
+                                                                        p.SKU ||
+                                                                        p.ProductCode ||
+                                                                        p.PId ||
+                                                                        '',
+
+
+                                                                    Name:
+                                                                        p.Name ||
+                                                                        p.PName ||
+                                                                        p.ProductName ||
+                                                                        'Product',
+
+
+                                                                    Qty:
+                                                                        qty,
+
+
+                                                                    Rate:
+                                                                        rate,
+
+
+                                                                    Amount:
+                                                                        amount,
+
+
+                                                                    Image:
+                                                                        p.Image ||
+                                                                        p.BigImg ||
+                                                                        p.ImageUrl ||
+                                                                        'Images/no-image.png'
+
+                                                                };
+
+                                                            }
+                                                        )
+
+                                                };
+
+                                            }
+                                        );
+
+
+                                    $scope.loading =
+                                        false;
+
+                                })
+
+
+                                .catch(function (error) {
+
+
+                                    console.error(
+                                        "RVOrders API Error:",
+                                        error
+                                    );
+
+
+                                    $scope.Orders = [];
+
+                                    $scope.loading =
+                                        false;
+
+                                });
+
+                            };
+
+
+
+                        /* =================================================
+                           CLEAR FILTERS
+                           ================================================= */
+
+                        $scope.ClearFilters =
+                            function () {
+
+
+                                $scope.searchText = '';
+
+                                $scope.selectedStatus = '';
+
+                                $scope.fromDate = null;
+
+                                $scope.toDate = null;
+
+                            };
+
+
+
+                        /* =================================================
+                           REORDER
+                           ================================================= */
+
+                        $scope.Reorder =
+                            function (order) {
+
+
+                                if (
+                                    !window.BV ||
+                                    typeof BV.bag !==
+                                    'function'
+                                ) {
+
+                                    console.error(
+                                        "BV cart is not available"
+                                    );
+
+                                    return;
+
+                                }
+
+
+                                var bag =
+                                    BV.bag() || [];
+
+
+                                (order.Items || [])
+                                    .forEach(
+                                        function (item) {
+
+
+                                            if (!item.SKU) {
+
+                                                return;
+
+                                            }
+
+
+                                            var existing =
+                                                bag.find(
+                                                    function (x) {
+
+                                                        return x.id ===
+                                                            item.SKU;
+
+                                                    }
+                                                );
+
+
+                                            if (existing) {
+
+                                                existing.qty =
+                                                    parseInt(
+                                                        existing.qty ||
+                                                        1,
+                                                        10
+                                                    ) +
+                                                    parseInt(
+                                                        item.Qty ||
+                                                        1,
+                                                        10
+                                                    );
+
+                                            }
+
+                                            else {
+
+                                                bag.push({
+
+                                                    id:
+                                                        item.SKU,
+
+                                                    name:
+                                                        item.Name ||
+                                                        '',
+
+                                                    rate:
+                                                        parseFloat(
+                                                            item.Rate
+                                                        ) || 0,
+
+                                                    qty:
+                                                        parseInt(
+                                                            item.Qty ||
+                                                            1,
+                                                            10
+                                                        ),
+
+                                                    image:
+                                                        item.Image ||
+                                                        ''
+
+                                                });
+
+                                            }
+
+                                        }
+                                    );
+
+
+                                BV.setBag(bag);
+
+
+                                window.location =
+                                    'cart.html';
+
+                            };
+
+
+
+                        /* =================================================
+                           INITIAL LOAD
+                           ================================================= */
+
+                        $scope.GetOrders();
+
+                    }
+
+                ]);
+
+
+                /*
+                 * If order.js already bootstraps Angular,
+                 * do nothing.
+                 */
+
+                var body =
+                    document.body;
+
+
+                if (
+                    body &&
+                    !body.hasAttribute(
+                        'data-angular-bootstrapped'
+                    )
+                ) {
+
+                    body.setAttribute(
+                        'data-angular-bootstrapped',
+                        'true'
+                    );
+
+
+                    try {
+
+                        angular.bootstrap(
+                            document,
+                            ['BravisshApp']
+                        );
+
+                    }
+
+                    catch (e) {
+
+                        console.log(
+                            'Angular bootstrap:',
+                            e
+                        );
+
+                    }
+
+                }
+
+            }
+
+
+            startOrders();
+
+        })();
+
+    </script>
+
+
+</body>
+
+</html>

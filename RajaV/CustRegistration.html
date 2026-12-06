@@ -1,0 +1,1330 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Bravissh</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- <link rel="icon" type="image/x-icon" href="assets_Org/images/icon.webp"> -->
+    <!-- Google Font (font-family: 'Karla', sans-serif;) -->
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <!-- Fontawesome -->
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <!-- Fontawesome Star -->
+    <link rel="stylesheet" href="assets/css/fontawesome-stars.css">
+    <!-- Ion Icon -->
+    <link rel="stylesheet" href="assets/css/ionicons.min.css">
+    <!-- Slick CSS -->
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <!-- Animation -->
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <!-- jQuery Ui -->
+    <link rel="stylesheet" href="assets/css/jquery-ui.min.css">
+    <!-- Nice Select -->
+    <link rel="stylesheet" href="assets/css/nice-select.min.css">
+    <!-- Timecircles -->
+    <link rel="stylesheet" href="assets/css/timecircles.min.css">
+
+    <!-- Main Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- <link rel="stylesheet" href="assets/css/style.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        var app = angular.module('CustRegistrationApp', []);
+        function makeid() {
+            var text = "";
+            var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (var i = 0; i < 25; i++) text += possible.charAt(Math.floor(Math.random() * possible.length));
+            return text;
+        }
+        function makeUniqNo(max) {
+            var text = "";
+            var possible = "0123456789";
+
+            for (var i = 0; i < max; i++)
+                text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+            return text;
+        }
+        function isUndefinedOrNull(val) {
+            if (angular.isUndefined(val) || val === null) return '';
+            else return val;
+        }
+        app.directive('ngFiles', ['$parse', function ($parse) {
+            function fn_link(scope, element, attrs) {
+                var onChange = $parse(attrs.ngFiles);
+                element.on('change', function (event) {
+                    onChange(scope, {
+                        $files: event.target.files
+                    });
+                });
+            }
+            return {
+                link: fn_link
+            };
+        }]);
+        app.filter('sumByKey', function () {
+            return function (data, key) {
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+
+                var sum = 0;
+                for (var i = data.length - 1; i >= 0; i--) {
+                    sum += data[i][key];
+                }
+
+                return sum;
+            };
+        });
+        app.filter('PageSumByKey', function () {
+            return function (data, key, currentPage, ItemsperPage) {
+
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+                var pagestart = (currentPage - 1) * ItemsperPage + 1;
+                var pageend = ((currentPage - 1)) * ItemsperPage + ItemsperPage;
+                var sum = 0;
+
+                angular.forEach(data, function (items) {
+                    if (pagestart <= items.$id && pageend >= items.$id) {
+                        sum += items[key];
+                    }
+                });
+                return sum;
+            };
+        });
+        app.filter('unique', function () {
+            return function (collection, keyname) {
+                var output = [],
+                    keys = [];
+                angular.forEach(collection, function (item) {
+                    var key = item[keyname];
+                    if (keys.indexOf(key) === -1) {
+                        keys.push(key);
+                        output.push(item);
+                    }
+                });
+                return output;
+            };
+        });
+        app.filter('singleDecimal', function ($filter) {
+            return function (input) {
+                if (isNaN(input)) return input;
+                return Math.round(input * 10) / 10;
+            };
+        });
+        app.filter('setDecimal', function ($filter) {
+            return function (input, places) {
+                if (isNaN(input)) return input;
+                // If we want 1 decimal place, we want to mult/div by 10
+                // If we want 2 decimal places, we want to mult/div by 100, etc
+                // So use the following to create that factor
+                var factor = "1" + Array(+(places > 0 && places + 1)).join("0");
+                return Math.round(input * factor) / factor;
+            };
+        });
+        app.controller('CustRegistrationCtrl', function ($scope, $http) {
+
+            //if (isUndefinedOrNull(sessionStorage.getItem("Open_SessNo")) == '') {
+            //    window.location = 'Index.html';
+            //}
+            $scope.fSignUp = function () {
+                $scope.SessId = makeid();
+                $scope.UniqId = makeUniqNo(33);
+                $scope.loader = true;
+
+                var req = {
+                    method: 'POST',
+                    url: "../api/Retail/GetIPAddress"
+                };
+                $http(req)
+                    .then(function (Response) {
+                        console.log(Response);
+                        $scope.IpAdd = Response.data;
+                        $http({
+                            method: "POST",
+                            url: "../api/Retail/SignUpPlan",
+                            params: {
+                                Action:$scope.Action,
+                                SprIDNo:$scope.SprIDNo,
+                                Name:$scope.Name,
+                                DOB:$scope.DOB,
+                                Gender:$scope.Gender,
+                                Mobile:$scope.Mobile,
+                                State:$scope.State,
+                                SessId:$scope.SessId,
+                                UniqId:$scope.UniqId,
+                                IPAdd:$scope.IPAdd,
+                                Country:$scope.Country,
+                                Placement:$scope.Placement,
+                                RegType:$scope.RegType,
+                                PANNo:$scope.PANNo,
+                                Address1:$scope.Address1,
+                                Address2:$scope.Address2,
+                                PinCode:$scope.PinCode,
+                                Password:$scope.Password
+                            }
+                        }).then(function mySuccess(response) {
+                            $scope.loader = false;
+                            if ($scope.Action == 'Get Country') {
+                                $scope.CountryList = response.data.Table;
+                            }
+                            if ($scope.Action == 'Get Master') {
+                                $scope.CountryList = response.data.Table;
+                                $scope.PlanList = response.data.Table1;
+                            }
+                            if ($scope.Action == 'Check Introducer') {
+                                $scope.Res = response.data.Table;
+                                $scope.Det = response.data.Table1;
+                                $scope.CountryList = response.data.Table2;
+                                if ($scope.Res[0].Res == 'Failed') {
+                                    alert($scope.Res[0].Err);
+                                    $scope.txtSprIDNo='';
+                                }
+                            }
+
+                            if ($scope.Action == 'Get States') {
+                                $scope.StateList = response.data.Table;
+
+                            }
+                            if ($scope.Action == 'Preview') {
+                                $scope.Res = response.data.Table;
+                                $scope.Det = response.data.Table1;
+                                if($scope.Res[0].Res=='Failed')
+                                {
+                                    alert($scope.Res[0].Err);
+                                    $scope.divForm = true;
+                                    $scope.divPreview = false;
+                                }
+                                else
+                                {
+                                    $scope.divForm = false;
+                                    $scope.divPreview = true;
+                                }
+                            }
+                            if ($scope.Action == 'Check PIN Det') {
+                                $scope.Res = response.data.Table;
+                                $scope.Det = response.data.Table1;
+                                $scope.CountryList = response.data.Table2;
+                                if ($scope.Res[0].Res == 'Failed') {
+                                    alert($scope.Res[0].Err);
+                                    $scope.txtCardsNo='';
+                                    $scope.txtKeyNo='';
+                                }
+                            }
+                            if ($scope.Action == 'SignUp') {
+                                $scope.Res = response.data.Table;
+                                $scope.Det = response.data.Table1;
+                                if($scope.Res[0].Res=='Failed')
+                                {
+                                    alert($scope.Res[0].Err);
+                                    $scope.divForm = true;
+                                    $scope.divPreview = false;
+                                }
+                                else
+                                {
+                                    $scope.divForm = false;
+                                    $scope.divPreview = false;
+                                    $scope.divConfirm = true;
+
+                                    $scope.Action = 'Confirm Note';
+                                    $scope.Name = '0';
+                                    $scope.DOB = '0';
+                                    $scope.Gender = '0';
+                                    $scope.Mobile = '0';
+                                    $scope.State = '0';
+                                    $scope.Country = '2';
+                                    $scope.Placement = 'L';
+                                    $scope.SprIDNo = $scope.Det[0].IDNo;
+                                    $scope.CardsNo='0';
+                                    $scope.KeyNo='0';
+
+                                    $scope.fSignUp();
+
+                                }
+                            }
+                            if ($scope.Action == 'Confirm Note') {
+                                $scope.Det = response.data.Table;
+
+                                $scope.divForm = false;
+                                $scope.divPreview = false;
+                                $scope.divConfirm = true;
+
+                                $http({
+                                    method: "POST",
+                                    url: "../api/Retail/MADecrypt",
+                                    params: {
+                                        Val: $scope.Det[0].Password
+                                    }
+                                }).then(function mySuccess(response) {
+                                    $scope.DecPwd = response.data;
+                                    //SMS
+                                    var reqPay = {
+                                        method: 'POST',
+                                        url: "https://bravissh.com/api/Retail/SendSMSViaUrl",
+                                        params: {
+                                            Action: "Insert",
+                                            IDNo:$scope.Det[0].IDNo,
+                                            Mobile: $scope.Det[0].Mobile,
+                                            Message: $scope.Det[0].Name,
+                                            SessId:'0',
+                                            OTP:$scope.DecPwd,
+                                            RMId:'0',
+                                            SMSType: "Registration"
+                                        }
+                                    };
+                                    $http(reqPay)
+                                        .then(function (response) {
+                                            console.log(response);
+                                        });
+                                    //SMS
+                                });
+                            }
+                        }, function myError(response) {
+                            $scope.PrdDet = response.statusText;
+                        });
+                    });
+            }
+
+            $scope.fLoad = function () {
+
+                $scope.divForm = true;
+                $scope.divPreview = false;
+
+
+                $scope.Action="Get Master";
+                $scope.SprIDNo="0";
+                $scope.Name="0";
+                $scope.DOB="0";
+                $scope.Gender="0";
+                $scope.Mobile="0";
+                $scope.State="0";
+                $scope.SessId="0";
+                $scope.UniqId="0";
+                $scope.IPAdd="0";
+                $scope.Country="0";
+                $scope.Placement="L";
+                $scope.RegType="0";
+                $scope.PANNo="0";
+                $scope.Address1="0";
+                $scope.Address2="0";
+                $scope.PinCode="0";
+                $scope.Password="0";
+
+
+
+                $scope.fSignUp();
+
+
+            }
+
+            $scope.fGetState = function (Country)
+            {
+                $scope.Action = 'Get States';
+                $scope.Name = '0';
+                $scope.DOB = '0';
+                $scope.Gender = '0';
+                $scope.Mobile = '0';
+                $scope.State = '0';
+                $scope.Country = '2';
+                $scope.Placement = 'L';
+                $scope.SprIDNo = '0';
+                $scope.CardsNo='0';
+                $scope.KeyNo='0';
+                $scope.PANNo='0';
+                $scope.Address1='0';
+                $scope.Address2='0';
+                $scope.PinCode='0';
+                $scope.Password='0';
+                document.getElementById("txtMobile").value='';
+                $scope.fSignUp();
+            }
+            $scope.fChangeIntr = function ()
+            {
+                if(isUndefinedOrNull($scope.txtSprIDNo)!='')
+                {
+                    $scope.Action = 'Check Introducer';
+                    $scope.Name = '0';
+                    $scope.DOB = '0';
+                    $scope.Gender = '0';
+                    $scope.Mobile = '0';
+                    $scope.State = '0';
+                    $scope.Country = '2';
+                    $scope.Placement = 'L';
+                    $scope.SprIDNo = $scope.txtSprIDNo;
+                    $scope.CardsNo='0';
+                    $scope.KeyNo='0';
+                    $scope.PANNo='0';
+                    $scope.Address1='0';
+                    $scope.Address2='0';
+                    $scope.PinCode='0';
+                    $scope.Password='0';
+                    document.getElementById("txtMobile").value='';
+                    $scope.fSignUp();
+                }
+            }
+
+            function formatDate(date) {
+                let year = date.getFullYear();
+                let month = String(date.getMonth() + 1).padStart(2, "0"); // Ensure two digits
+                let day = String(date.getDate()).padStart(2, "0");
+
+                return `${year}-${month}-${day}`;
+            }
+            $scope.fPreview = function ()
+            {
+                $scope.ShowSubmit=true;
+                //let Country = document.getElementById("txtCountry");
+                //$scope.CountryName = Country.options[Country.selectedIndex].text;
+
+
+                //let State = document.getElementById("txtState");
+                //$scope.StateName = State.options[State.selectedIndex].text;
+                //if(isUndefinedOrNull($scope.txtSprIDNo)=='')
+                //{
+                //    alert("Enter Introducer Id");
+                //    return false;
+                //}
+                //if(isUndefinedOrNull($scope.txtCardsNo)=='')
+                //{
+                //    alert("Enter Card No");
+                //    return false;
+                //}
+                //if(isUndefinedOrNull($scope.txtKeyNo)=='')
+                //{
+                //    alert("Enter Key No");
+                //    return false;
+                //}
+
+                //if(isUndefinedOrNull($scope.txtPlacement)=='')
+                //{
+                //    alert("Select Placement");
+                //    return false;
+                //}
+                //if(isUndefinedOrNull($scope.txtPlan)=='')
+                //{
+                //    alert("Select Plan");
+                //    return false;
+                //}
+                if(isUndefinedOrNull($scope.txtName)=='')
+                {
+                    alert("Enter Name");
+                    return false;
+                }
+                //if(isUndefinedOrNull($scope.txtDOB)=='')
+                //{
+                //    alert("Select DOB");
+                //    return false;
+                //}
+                //if(isUndefinedOrNull($scope.txtGender)=='')
+                //{
+                //    alert("Select Gender");
+                //    return false;
+                //}
+                if(isUndefinedOrNull($scope.txtMobile)=='')
+                {
+                    alert("Enter Mobile");
+                    return false;
+                }
+                //if(isUndefinedOrNull($scope.txtCountry)=='')
+                //{
+                //    alert("Select Country ");
+                //    return false;
+                //}
+                //if(isUndefinedOrNull($scope.txtState)=='')
+                //{
+                //    alert("Select State");
+                //    return false;
+                //}
+                //if(isUndefinedOrNull($scope.txtState)=='')
+                //{
+                //    alert("Select State");
+                //    return false;
+                //}
+                if(isUndefinedOrNull($scope.txtPinCode)=='')
+                {
+                    alert("Enter PinCode");
+                    return false;
+                }
+                //if(isUndefinedOrNull($scope.txtPANNo)=='')
+                //{
+                //    alert("Enter PANNo");
+                //    return false;
+                //}
+
+                //let checkbox = document.getElementById("CBTerms");
+
+                //if (checkbox.checked) {
+                //    console.log("Checkbox is checked!");
+                //} else {
+                //    alert("⚠ You must accept Terms & Conditions before continuing.");
+                //    return false;
+                //}
+
+                $scope.Action = 'Preview';
+                $scope.Placement = 'L';
+                $scope.Name = $scope.txtName;
+                //$scope.DOB = formatDate($scope.txtDOB);
+                //$scope.Gender = $scope.txtGender;
+                $scope.Mobile = $scope.txtMobile;
+                //$scope.State = $scope.txtState;
+                //$scope.SprIDNo = $scope.txtSprIDNo;
+                //$scope.Country = $scope.txtCountry;
+                $scope.CardsNo='0';
+                $scope.KeyNo='0';
+                //$scope.PANNo = $scope.txtPANNo;
+                $scope.PinCode = $scope.txtPinCode;
+                $scope.fSignUp();
+            }
+
+            $scope.fSubmit = function ()
+            {
+                $scope.ShowSubmit=false;
+                $scope.Action = 'SignUp';
+                //$scope.Placement = $scope.txtPlacement;
+                $scope.Name = $scope.txtName;
+                $scope.DOB = formatDate($scope.txtDOB);
+                $scope.Gender = $scope.txtGender;
+                $scope.Mobile = $scope.txtMobile;
+                $scope.State = $scope.txtState;
+                $scope.Country = $scope.txtCountry;
+                $scope.SprIDNo = $scope.txtSprIDNo;
+
+                $scope.PANNo = $scope.txtPANNo;
+                $scope.PinCode = $scope.txtPinCode;
+                const date = new Date($scope.DOB);
+
+                const dd = String(date.getDate()).padStart(2, '0');
+                const mm = String(date.getMonth() + 1).padStart(2, '0');
+                const yyyy = date.getFullYear();
+
+                const decPwd = dd + mm + yyyy;
+
+                var ValueParams = {};
+                ValueParams.value = decPwd;
+                var reqencval = {
+                    method: 'POST',
+                    url: "../api/Common/EncryptValue",
+                    data: { Info: JSON.stringify(ValueParams) }
+                };
+                $http(reqencval)
+                    .then(function (result) {
+                        $scope.Password = result.data;
+                        $scope.fSignUp();
+
+                    });
+
+
+
+            }
+
+            $scope.fCheckPinDet = function ()
+            {
+                if(isUndefinedOrNull($scope.txtSprIDNo)!='' && isUndefinedOrNull($scope.txtCardsNo)!='' && isUndefinedOrNull($scope.txtKeyNo)!='')
+                {
+                    $scope.ShowSubmit=false;
+                    $scope.Action = 'Check PIN Det';
+                    $scope.Name = '0';
+                    $scope.DOB = '0';
+                    $scope.Gender = '0';
+                    $scope.Mobile = '0';
+                    $scope.State = '0';
+                    $scope.Country = '2';
+                    $scope.Placement = 'L';
+                    $scope.SprIDNo = $scope.txtSprIDNo;
+
+                    document.getElementById("txtMobile").value='';
+                    $scope.CardsNo = $scope.txtCardsNo;
+                    $scope.KeyNo = $scope.txtKeyNo;
+                    $scope.PANNo = '0';
+                    $scope.fSignUp();
+                }
+            }
+            $scope.fLoad();
+
+            $scope.divTerms = false;
+            $scope.fTerms = function()
+            {
+                window.scrollTo(0, 0);
+                $scope.divTerms = !$scope.divTerms;
+            }
+            $scope.fCloseTerms = function()
+            {
+                $scope.divTerms = false;
+            }
+
+            $scope.getSelectedText = function() {
+                var ddl = document.getElementById("txtPlan");
+                $scope.selectedPlan = ddl.options[ddl.selectedIndex].text;
+
+            }
+        });
+
+
+
+
+    </script>
+    <style>
+        .center-screen {
+            z-index: 999999;
+            position: absolute;
+            width: 900px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            padding: 33px;
+            margin: 33px;
+            transform: translate(-50%, -50%);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--rv-muted);
+        }
+
+            .close-btn:hover {
+                color: var(--rv-danger);
+            }
+
+        .bg-gold-gradient {
+            background: linear-gradient(145deg, #0c2b1a, #06190f);border:1px solid var(--rv-line-strong);
+            color: var(--rv-cream);
+            font-weight: bold;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+<body ng-app="CustRegistrationApp">
+    <section ng-controller="CustRegistrationCtrl">
+
+        <!-- Wrapper -->
+        <div id="wrapper" class="wrapper">
+            <!-- Begin Bravissh's Header Main Area -->
+            <header class="header-main_area">
+                 <!-- Begin Bravissh's Breadcrumb Area -->
+                <!--<div class="breadcrumb-area">
+                 <div class="container">
+                     <div class="breadcrumb-content">
+                         <h2>Customer Sign Up</h2>
+                         <ul>
+                             <li><a href="index.html">Home</a></li>
+                         </ul>
+                     </div>
+                 </div>
+             </div>-->
+            <!-- Bravissh's Breadcrumb Area End Here -->
+
+            </header>
+            <!-- Bravissh's Header Main Area End Here -->
+
+
+            <main>
+                <div class="grievencell-wrp main-contact mt-5">
+
+                    <div class="container">
+
+
+                        <div class="row" ng-show="divForm">
+
+                            <div class="col-lg-7 mx-auto tm-form tm-form-bordered">
+                                <div class="card-box">
+
+                                    <h4 class="text-center login-wrp mb-2 ">CUSTOMER SIGN UP    </h4>
+
+
+                                    <div class="tm-form-inner mb-4">
+                                        <div class="row">
+                                            <!--<div class="col-md-6">
+                                                <div class="tm-form-field   ">
+                                                    <label for="txtSprIDNo">Introducer Id : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <input type="text" ng-model="txtSprIDNo" id="txtSprIDNo" required="required" onkeyup="allowAlphabetsOnly0(this)" class="form-control w-100" ng-blur="fChangeIntr()" placeholder="Enter Introducer Id">
+                                                    <script>
+                                                        function allowAlphabetsOnly0(input) {
+                                                            input.value = input.value.replace(/[^a-zA-Z0-9]/g, '');
+                                                        }
+                                                    </script>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field col-md-6">
+                                                    <label for="Name">Introducer Name : <span class="text-danger font-weight-bold"></span></label>
+                                                    <span class="text-white font-weight-bold">{{Det[0].Name}}</span>
+                                                </div>
+                                            </div>-->
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="Name">Name : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <input type="text" ng-model="txtName" id="txtName" maxlength="100" required="required" onkeyup="allowAlphabetsOnly(this)" placeholder="Enter Name" class="form-control">
+                                                    <script>
+                                                        function allowAlphabetsOnly(input) {
+                                                            input.value = input.value.replace(/[^a-zA-Z ]/g, '');
+                                                        }
+                                                    </script>
+                                                </div>
+                                            </div>
+                                            <!--<div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="DateofBirth">Date of Birth : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <input type="date" ng-model="txtDOB" id="DateofBirth" required="required" min="10" maxlength="10" placeholder="Date of Birth" class="form-control">
+                                                    <script>
+                                                        document.addEventListener("DOMContentLoaded", function () {
+                                                            let today = new Date();
+                                                            today.setFullYear(today.getFullYear() - 18);
+                                                            let maxDate = today.toISOString().split("T")[0];
+                                                            document.getElementById("DateofBirth").max = maxDate;
+                                                        });
+                                                    </script>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="txtGender">Gender : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <select class="form-control" ng-model="txtGender" id="txtGender">
+                                                        <option value="" disabled selected>Select Gender</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Transgender">Transgender</option>
+                                                    </select>
+                                                </div>
+                                            </div>-->
+                                            <!--<div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="txtCountry">Country : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <select class="form-control" ng-model="txtCountry" id="txtCountry" ng-change="fGetState(txtCountry)">
+
+                                                        <option value="">Select Country</option>
+                                                        <option ng-repeat="c in CountryList" value="{{c.CountryId}}">{{c.Country}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="txtState">State : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <select class="form-control" ng-model="txtState" id="txtState">
+                                                        <option value="" disabled selected>Select State</option>
+                                                        <option ng-repeat="s in StateList" value="{{s.StateId}}">{{s.StateName}}</option>
+
+                                                    </select>
+                                                </div>
+                                            </div>-->
+
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="Mobile">Mobile : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <input type="text" ng-model="txtMobile" id="txtMobile" maxlength="12" placeholder="Enter Mobile" class="form-control" />
+                                                    <p id="result"></p>
+                                                    <script>
+                                                        function allowNumbersOnly(input) {
+                                                            input.value = input.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+                                                        }
+
+                                                        function validateMobile() {
+
+                                                            let number = document.getElementById("txtMobile").value;
+                                                            let CountryId = document.getElementById("txtCountry");
+                                                            let country = CountryId.options[CountryId.selectedIndex].text;
+                                                            let resultElement = document.getElementById("result");
+                                                            let regex;
+
+                                                            // Country-wise regex patterns
+                                                            const patterns = {
+                                                                "India": /^[6-9]\d{9}$/,
+                                                                "Bangladesh": /^(?:\+880)?1[3-9]\d{8}$/,
+                                                                "PHILIPPINES": /^(?:\+63)?(81|9[0-9])\d{8}$/,
+                                                                "Nepal": /^(?:\+977)?[97][8-9]\d{8}$/,
+                                                                "Srilanka": /^(?:\+94)?7[01245678]\d{7}$/,
+                                                                "Hongkong": /^(?:\+852)?[56789]\d{7}$/,
+                                                                "Malaysia": /^(?:\+60)?1[0-9]\d{7,8}$/,
+                                                                "Thailand": /^(?:\+66)?[689]\d{8}$/,
+                                                                "Dubai": /^(?:\+971)?5[024568]\d{7}$/,
+                                                            };
+
+                                                            regex = patterns[country];
+
+                                                            if (regex.test(number)) {
+                                                                resultElement.innerHTML = "✅ Valid Mobile";
+                                                                resultElement.style.color = "#e6c86a";
+                                                            } else {
+                                                                resultElement.innerHTML = "❌ Invalid Mobile";
+                                                                resultElement.style.color = "#e07a6a";
+                                                                document.getElementById("txtMobile").value = '';
+                                                            }
+                                                        }
+                                                    </script>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="txtPinCode">
+                                                        Pin Code : <span class="text-danger font-weight-bold">*</span>
+                                                    </label>
+                                                    <input type="text"
+                                                           ng-model="txtPinCode"
+                                                           id="txtPinCode"
+                                                           maxlength="6"
+                                                           placeholder="Enter Pin Code"
+                                                           class="form-control"
+                                                           onblur="checkPinCode(this.value)"
+                                                           onkeypress="return isNumber(event)" />
+                                                </div>
+                                                <script>
+                                                    function isValidPinCode(pin) {
+                                                        if (!pin) return false;
+
+                                                        pin = pin.trim();
+
+                                                        // Indian PIN Code - Exactly 6 digits, first digit cannot be 0
+                                                        var regex = /^[1-9][0-9]{5}$/;
+
+                                                        return regex.test(pin);
+                                                    }
+
+                                                    function checkPinCode(val) {
+                                                        if (val === "") return;
+
+                                                        if (isValidPinCode(val)) {
+                                                            console.log("Valid Pin Code");
+                                                        } else {
+                                                            alert("Please enter a valid 6-digit Pin Code.");
+                                                            document.getElementById("txtPinCode").value = "";
+                                                            document.getElementById("txtPinCode").focus();
+                                                        }
+                                                    }
+
+                                                    function isNumber(evt) {
+                                                        var charCode = evt.which ? evt.which : evt.keyCode;
+
+                                                        // Allow only digits
+                                                        if (charCode < 48 || charCode > 57)
+                                                            return false;
+
+                                                        return true;
+                                                    }
+                                                </script>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="txtEmail">Email : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <input type="email" ng-model="txtEmail" id="txtEmail" required="required" placeholder="Enter Email" class="form-control">
+                                                    
+                                                </div>
+                                            </div>
+
+                                            <!--<div class="col-md-6">
+                                                <div class="tm-form-field">
+                                                    <label for="PANNo">PAN No : <span class="text-danger font-weight-bold">*</span></label>
+                                                    <input type="text" ng-model="txtPANNo" id="txtPANNo" maxlength="10" onblur="checkPAN(this.value)" placeholder="Enter PANNo" class="form-control" />
+
+                                                    <script>
+                                                        function isValidPAN(pan) {
+                                                            if (!pan || typeof pan !== 'string') return false;
+
+                                                            var p = pan.trim().toUpperCase();
+
+                                                            var strictRegex = /^[A-Z]{3}[PCHABGJLFT][A-Z][0-9]{4}[A-Z]$/;
+
+                                                            return strictRegex.test(p);
+                                                        }
+
+                                                        function checkPAN(val)
+                                                        {
+                                                            if(isValidPAN(val))
+                                                            {
+                                                                console.log("Valid PAN");
+                                                            }
+                                                            else
+                                                            {
+                                                                alert("Enter Valid PAN");
+                                                                document.getElementById("txtPANNo").value="";
+                                                            }
+                                                        }
+                                                    </script>
+                                                </div>
+                                            </div>-->
+
+                                        </div>
+
+
+                                        <!--<div class="form-check mt-2">
+                                            <input class="form-check-input" type="checkbox" value="Terms" id="CBTerms" name="CBTerms">
+                                            <label class="form-check-label" for="CBTerms"><a ng-click="fTerms()">Accept Terms and Conditions</a></label>
+                                        </div>-->
+
+                                        <div class="tm-form-field text-center m-3">
+                                            <input type="button" value="Preview" class="tm-button  " ng-click="fPreview()" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+
+                        <div class="row" ng-show="divPreview">
+
+                            <div class="col-lg-7 mx-auto">
+
+                                <div class="card-box">
+
+                                    <h4 class="text-center login-wrp mb-2 "> CUSTOMER SIGN UP PREVIEW </h4>
+
+                                    <!--<div class=" mb-4">
+                                        <div class="row guest-tab pt-2">
+                                            <div class="col-6"><label for="IntroducerId">Introducer Id : <span class="text-white font-weight-bold">{{Det[0].IDNo}}</span></label></div>
+                                            <div class="col-6"> <label for="IntroducerName">Introducer Name : <span class="text-danger font-weight-bold">{{Det[0].Name}}</span></label></div>
+                                        </div>
+                                    </div>-->
+                                    <!--<div class=" mb-4">
+                                        <div class="row guest-tab pt-2">
+                                            <div class="col-6"><label for="IntroducerId">Card No : <span class="text-danger font-weight-bold">{{txtCardsNo}}</span></label></div>
+                                            <div class="col-6"> <label for="IntroducerName">Key No : <span class="text-danger font-weight-bold">{{txtKeyNo}}</span></label></div>
+                                        </div>
+                                    </div>-->
+                                    <!--<div class="tm-form-field">
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Plan</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-danger font-weight-bold">{{selectedPlan}}</span></div>
+                                        </div>
+                                    </div>-->
+                                    <div class="new-registration-wrp">
+                                        <!--<div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Placement</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-danger font-weight-bold">{{Det[0].Placement}}</span></div>
+                                        </div>-->
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Name</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-white font-weight-bold">{{txtName}}</span></div>
+                                        </div>
+                                        <!--<div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Date of Birth</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-white font-weight-bold">{{Det[0].DOB}}</span></div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Gender</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-white font-weight-bold">{{txtGender}}</span></div>
+                                        </div>-->
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Mobile</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-white font-weight-bold">{{txtMobile}}</span></div>
+                                        </div>
+                                        <!--<div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">PANNo</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-whites font-weight-bold">{{txtPANNo}}</span></div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Country</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">   <span class="text-white font-weight-bold">{{CountryName}}</span></div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <div class="col-8 col-sm-4 col-md-4 ">State</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-white font-weight-bold">{{StateName}}</span></div>
+                                        </div>-->
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">Email</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-white font-weight-bold">{{txtEmail}}</span></div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-8 col-sm-4 col-md-4 ">PinCode</div>
+                                            <div class="col-1 d-none d-sm-block d-md-block">:</div>
+                                            <div class="col-12 col-sm-7  col-md-7 ">  <span class="text-whites font-weight-bold">{{txtPinCode}}</span></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 text-center mt-2">
+
+                                                <button type="submit" class="tm-button " ng-show="ShowSubmit" ng-click="fSubmit()">Submit <b></b></button>
+                                                <div ng-show="loader">Please wait...</div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="row" ng-show="divConfirm">
+
+                            <div class="col-lg-8 mx-auto">
+                                <div class="card-box">
+
+                                    <h4 class="text-center login-wrp"> CUSTOMER SIGN UP CONFIRMATION </h4>
+                                    <div class="tm-form-inner">
+
+                                        <div class="table-responsive" id="div_print">
+                                            <table width="650" style="margin:0 auto" id="container" class="ng-binding">
+                                                <tr style="height: 80px; text-align: center">
+                                                    <td colspan="3">   <img src="RetailConsole/images/logo1.png" alt="" style="width:200px;"></td>
+                                                </tr>
+                                                <tr style="text-align: center; color: var(--rv-on-gold); font-weight: bold; background-color: var(--rv-gold); border-top: 1px solid var(--rv-line); " width="100%">
+                                                    <td colspan="2" style="padding:20px 0">
+                                                        <h2 style="font-size: 18px; margin: 0px 0px 15px 0px;color:var(--rv-cream) "> <strong>Congratulations...</strong></h2>
+                                                        <h3 style="font-size: 18px; padding-top: 10px; padding: 0px; color: var(--rv-cream)"> <strong> Your Registration is Completed!</strong> </h3>
+                                                    </td>
+                                                </tr>
+                                                <tr style="text-align: left; font-size: 13px; color: var(--rv-cream);  padding: 10px;  height:40px; background-color: var(--rv-surface);">
+                                                    <td colspan="2" style="padding:8px"><strong>Dear {{Det[0].Name}}  ,</strong> You have been successfully appointed as our Independent Business Associate.</td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td colspan="2" height="8" valign="top" style="padding:0"> </td>
+                                                </tr>
+                                                <tr>
+                                                    <td valign="top" style="padding:0">
+                                                        <table width="98%" border="0" style="font-size: 13px; padding: 0px">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td colspan="3" style="background-color: var(--rv-gold); color: var(--rv-on-gold); font-size: 14px; padding: 8px 10px;">Introducer Details</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="middle"><strong>Introducer ID</strong></td>
+                                                                    <td width="1" align="left" valign="middle">:</td>
+                                                                    <td width="200" align="left" valign="middle">{{Det[0].Sponsor}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="middle"><strong>Name</strong></td>
+                                                                    <td width="1" align="left" valign="middle">:</td>
+                                                                    <td width="200" align="left" valign="middle">{{Det[0].SponsorName}}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td valign="top" style="padding: 0px">
+                                                        <table width="100%" border="0" style="font-size: 13px">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td colspan="3" style="background-color: var(--rv-gold); color: var(--rv-on-gold); font-size: 14px; padding: 8px 10px;">Login Details</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="middle"><strong>User ID</strong></td>
+                                                                    <td width="1" align="left" valign="middle">:</td>
+                                                                    <td width="200" align="left" valign="middle">{{Det[0].IDNo}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="middle"><strong>Password</strong></td>
+                                                                    <td width="1" align="left" valign="middle">:</td>
+                                                                    <td width="200" align="left" valign="middle">{{DecPwd}}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <!--<tr>
+                                                    <td colspan="2" height="8"> </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" style="background-color: var(--rv-gold); color: var(--rv-on-gold); font-size: 14px; padding: 8px 10px;"> Personal Details </td>
+                                                </tr>-->
+                                                <!--<tr>
+
+
+
+                                                    <td width="50%" valign="top" style="padding:0">
+                                                        <table width="98%" border="0" style="font-size: 13px">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td height="10" colspan="3" align="left" valign="top"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>Address</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{Address1}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>District</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{DistrictName}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>Country</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{Country}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>Mobile No</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{Mobile}}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td valign="top" style="padding:0">
+                                                        <table width="100%" border="0" style="font-size: 13px">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td height="10" colspan="3" align="left" valign="top"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>City</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top">{{CityName}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>State</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{StateName}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>Pincode</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{PinCodeName}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td width="135" height="30" align="left" valign="top"><strong>Email</strong></td>
+                                                                    <td width="1" align="left" valign="top">:</td>
+                                                                    <td width="200" align="left" valign="top"> {{EMail}}</td>
+                                                                </tr>
+
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>-->
+                                                <tr>
+                                                    <td colspan="5" height="15"> </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="5" style="background: var(--rv-gold); font-size: 13px; text-align: center; line-height: 20px; padding: 10px"> Please consider this as an acceptance email. If you have any questions contact us with this link <a href="mailto:info@bravissh.in" style="color:var(--rv-cream); text-decoration: none">info@bravissh.in</a>.<br /> We look forward to seeing you in the biggest team. </td>
+                                                </tr>
+
+                                                <tr style="margin-top:8px; height:60px">
+                                                    <td colspan="5" style="font-size: 13px; text-align: center; padding:10px; border-top:1px solid var(--rv-line)">
+                                                        Bravissh Jewels Pvt Ltd,<br />
+                                                        Plot No : 94, 95, 96, 108, 109 & 110 <br />
+                                                        Sulthan Pur (Village), Patancheru (Mandal),<br />
+                                                        IDA Bollaram, Hyderabad - 502 319, India<br />
+                                                        Call Us: +91 8919-152-709<br />
+
+                                                        <br>
+                                                        <strong>Email</strong> : <a href="mailto:info@Bravissh.in" style="color:var(--rv-cream); text-decoration: none">info@Bravissh.in</a> <strong>Website :</strong> <a href="https://www.bravissh.in" target="_blank" style="color:var(--rv-cream); text-decoration: none">www.bravissh.in</a>
+                                                    </td>
+                                                </tr>
+
+                                            </table>
+                                            <table width="100%">
+                                                <tr>
+                                                    <td colspan="3" style="border-top:1px solid var(--rv-line);">
+                                                        <button id="btn-print" style="float: right; border: 0px; background: var(--rv-green-2); font-size: 13px; color: var(--rv-cream); padding:5px;margin-top:10px"> <img src="images/pdf.png" alt="" style="width: 25px; " border="0"> Download </button>
+                                                    </td>
+
+                                                </tr>
+
+                                            </table>
+                                        </div>
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </main>
+
+
+
+            <!-- Begin Bravissh's Footer Area
+            <div class="hiraola-footer_area mt-4">
+
+                <div class="footer-bottom_area">
+                    <div class="container">
+                        <div class="footer-bottom_nav">
+                            <div class="row">
+
+
+                                <div class="col-lg-12">
+                                    <div class="copyright pt-0">
+                                        <span>Copyright &copy; 2025 <a href="index.html">Bravissh.</a> All rights reserved.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bravissh's Footer Area End Here -->
+
+        </div>
+        <!--// Wrapper -->
+        <!--Model-->
+
+        <div class="center-screen" ng-if="divTerms">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <div class="container my-5">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-gold-gradient text-info">
+                                <span class="close-btn" ng-click="fCloseTerms()">&times;</span>
+                                <h4 class="mb-3">Terms and Conditions for Enrollment</h4>
+                            </div>
+                            <div class="card-body text-left">
+                                <p><strong>Effective Date:</strong> 01 September 2025</p>
+
+                                <h6>1. Eligibility</h6>
+                                <p>You must be at least 18 years old to enroll. Providing false or misleading information may result in suspension.</p>
+
+                                <h6>2. Account Security</h6>
+                                <p>You are responsible for keeping your login details confidential and for all activities under your account.</p>
+
+                                <h6>3. Use of Services</h6>
+                                <p>Enrollment allows you to browse, purchase, and access special offers. Fraudulent activity is prohibited.</p>
+
+                                <h6>4. Product Information</h6>
+                                <p>We strive for accuracy, but errors may occur. We reserve the right to correct inaccuracies without notice.</p>
+
+                                <h6>5. Pricing and Payments</h6>
+                                <p>All prices are listed in INR. Orders are confirmed only after successful payment.</p>
+
+                                <h6>6. Shipping and Delivery</h6>
+                                <p>Shipping timelines are estimates and may vary. We are not liable for courier delays.</p>
+
+                                <h6>7. Returns and Refunds</h6>
+                                <p>Returns are subject to our Return Policy. Customized jewellery may not be eligible.</p>
+
+                                <h6>8. Intellectual Property</h6>
+                                <p>All designs, logos, and images are the property of our brand. Unauthorized use is prohibited.</p>
+
+                                <h6>9. Privacy Policy</h6>
+                                <p>Your data will be used according to our Privacy Policy.</p>
+
+                                <h6>10. Termination</h6>
+                                <p>We may suspend accounts that violate these terms. You may request deletion anytime.</p>
+
+                                <h6>11. Governing Law</h6>
+                                <p>These Terms are governed by the laws of India. Disputes shall be subject to courts in Hyderabad Jurisdiction.</p>
+                            </div>
+                            <!--<div class="card-footer text-center">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="agreeCheck">
+                                    <label class="form-check-label" for="agreeCheck">
+                                        I have read and agree to the Terms and Conditions.
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary" disabled id="continueBtn">Continue</button>
+                            </div>-->
+                        </div>
+                    </div>
+
+                    <script>
+                        // Enable button only when checkbox is ticked
+                        //document.getElementById("agreeCheck").addEventListener("change", function() {
+                        //document.getElementById("continueBtn").disabled = !this.checked;
+                        //});
+                    </script>
+                </div>
+            </div>
+        </div>
+        <!--Model-->
+        <!---back-to-top-->
+        <a id="button"></a>
+        <!-- Js Files -->
+        <script src="assets_Org/js/modernizr-3.6.0.min.js"></script>
+        <script src="assets_Org/js/jquery.min.js"></script>
+        <script src="assets_Org/js/popper.min.js"></script>
+        <script src="assets_Org/js/bootstrap.min.js"></script>
+        <script src="assets_Org/js/plugins.js"></script>
+        <script src="assets_Org/js/chart.min.js"></script>
+        <script src="assets_Org/js/chart-active.js"></script>
+        <script src="assets_Org/js/main.js"></script>
+        <script src="assets_Org/js/printThis.js"></script>
+        <!--// Js Files -->
+        <script>
+            $(document).ready(function () {
+                $('#btn-print').click(function () {
+                    $('#container').printThis();
+                }
+
+                );
+
+
+            });
+
+        </script>
+
+
+
+    </section>
+
+
+    <style>
+        .card-box {
+            background: var(--rv-green-2);
+            border-radius: 20px;
+            border: 1px solid var(--rv-gold);
+            padding: 25px;
+            transition: .3s;
+            color: var(--rv-gold-2);
+        }
+
+            .card-box h4 {
+                color: var(--rv-cream);
+            }
+
+        .tm-button {
+            background: var(--rv-gold);
+            padding: 10px;
+            border: 0px;
+            line-height: 10px;
+            color: var(--rv-on-gold);
+        }
+
+        .text-white {
+            color: var(--rv-cream);
+        }
+
+        .guest-tab {
+            background: var(--rv-green-2);
+        }
+
+        .breadcrumb-area {
+            background-image: url("../images/breadcrumb/1.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            min-height: 225px;
+            position: relative;
+        }
+    </style>
+
+</body>
+
+</html>

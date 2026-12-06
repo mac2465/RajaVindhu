@@ -1,0 +1,939 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Delivery Details — Rajavindhu</title>
+
+    <meta name="description"
+          content="Enter your delivery details to receive your Rajavindhu products." />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Rajavindhu" />
+    <meta name="theme-color" content="#0e2b1d" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rajavindhu" />
+    <meta property="og:title" content="Delivery Details — Rajavindhu" />
+    <meta property="og:description"
+          content="Enter your delivery details for your Rajavindhu product order." />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="css/bravissh.css" />
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+<body>
+
+    <a class="visually-hidden-focusable skip" href="#main">
+        Skip to content
+    </a>
+
+
+    <!-- TOP TICKER -->
+    <div class="bv-ticker">
+
+        <div class="container-xl d-flex flex-wrap justify-content-between gap-2">
+
+            <div class="d-flex flex-wrap gap-4">
+
+                <span>
+                    Quality Products
+                </span>
+
+                <span>
+                    <strong class="gold">Secure Payment</strong>
+                </span>
+
+                <span>
+                    <strong class="silver">Fast Delivery</strong>
+                </span>
+
+            </div>
+
+            <span class="muted">
+                Rajavindhu Online Shopping
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="bv-header">
+
+        <div class="container-xl py-3 d-flex flex-wrap
+                justify-content-between align-items-center gap-2">
+
+            <a class="navbar-brand d-flex align-items-baseline gap-2 m-0"
+               href="index.html">
+
+                <span class="wordmark">
+                    Rajavindhu
+                </span>
+
+                <span class="tagline d-none d-sm-inline">
+                    Online Shopping
+                </span>
+
+            </a>
+
+            <a class="mono-label" href="products.html">
+                &larr; Back to products
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- CHECKOUT STEPS -->
+    <div class="bv-steps">
+
+        <div class="container-xl d-flex">
+
+            <a class="bv-step done" href="cart.html">
+                <span class="n">01</span>
+                <span class="t">Cart</span>
+            </a>
+
+            <span class="bv-step active" aria-current="step">
+                <span class="n">02</span>
+                <span class="t">Delivery</span>
+            </span>
+
+            <span class="bv-step">
+                <span class="n">03</span>
+                <span class="t">Payment</span>
+            </span>
+
+            <span class="bv-step">
+                <span class="n">04</span>
+                <span class="t">Confirm</span>
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+    <main id="main" class="bv-section">
+
+        <div class="container-xl">
+
+            <div class="row g-5">
+
+
+                <!-- DELIVERY FORM -->
+                <div class="col-lg-8">
+
+                    <div class="bag-head d-flex flex-wrap
+                            justify-content-between align-items-baseline gap-3">
+
+                        <div>
+
+                            <p class="eyebrow mb-1">
+                                Step 02 of 04
+                            </p>
+
+                            <h1 class="mb-0">
+                                Delivery Details
+                            </h1>
+
+                        </div>
+
+
+                        <span class="hold-badge">
+
+                            <span class="dot"></span>
+
+                            Rate held
+
+                            <span data-hold>
+                                15:00
+                            </span>
+
+                        </span>
+
+                    </div>
+
+
+                    <p class="lead-copy mt-4">
+
+                        Please enter your delivery details.
+                        We will use this information to deliver your
+                        Rajavindhu products safely to your address.
+
+                    </p>
+
+
+                    <form class="row g-3 mt-2"
+                          id="deliveryForm"
+                          novalidate>
+
+
+                        <!-- NAME -->
+                        <div class="col-md-6">
+
+                            <label class="mono-label form-label"
+                                   for="fName">
+
+                                Full Name
+
+                            </label>
+
+                            <input class="form-control bv-input"
+                                   id="fName"
+                                   name="name"
+                                   type="text"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name"
+                                   required />
+
+                            <div class="invalid-feedback">
+                                Please enter your full name.
+                            </div>
+
+                        </div>
+
+
+                        <!-- MOBILE -->
+                        <div class="col-md-6">
+
+                            <label class="mono-label form-label"
+                                   for="fPhone">
+
+                                Mobile Number
+
+                            </label>
+
+                            <input class="form-control bv-input"
+                                   id="fPhone"
+                                   name="phone"
+                                   type="tel"
+                                   inputmode="numeric"
+                                   maxlength="10"
+                                   placeholder="Enter 10 digit mobile number"
+                                   autocomplete="tel"
+                                   required />
+
+                            <div class="invalid-feedback">
+                                Please enter a valid 10 digit mobile number.
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+                        <div class="col-12">
+
+                            <label class="mono-label form-label"
+                                   for="fEmail">
+
+                                Email Address
+
+                            </label>
+
+                            <input class="form-control bv-input"
+                                   id="fEmail"
+                                   name="email"
+                                   type="email"
+                                   placeholder="Enter your email address"
+                                   autocomplete="email"
+                                   required />
+
+                            <div class="invalid-feedback">
+                                Please enter a valid email address.
+                            </div>
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+                        <div class="col-12">
+
+                            <label class="mono-label form-label"
+                                   for="fAddr">
+
+                                Delivery Address
+
+                            </label>
+
+                            <textarea class="form-control bv-input"
+                                      id="fAddr"
+                                      name="address"
+                                      rows="3"
+                                      placeholder="House / Flat No, Street, Area"
+                                      autocomplete="street-address"
+                                      required></textarea>
+
+                            <div class="invalid-feedback">
+                                Please enter your delivery address.
+                            </div>
+
+                        </div>
+
+
+                        <!-- CITY -->
+                        <div class="col-sm-6 col-lg-4">
+
+                            <label class="mono-label form-label"
+                                   for="fCity">
+
+                                City
+
+                            </label>
+
+                            <input class="form-control bv-input"
+                                   id="fCity"
+                                   name="city"
+                                   type="text"
+                                   placeholder="Enter city"
+                                   autocomplete="address-level2"
+                                   required />
+
+                            <div class="invalid-feedback">
+                                Please enter your city.
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATE -->
+                        <div class="col-sm-6 col-lg-4">
+
+                            <label class="mono-label form-label"
+                                   for="fState">
+
+                                State
+
+                            </label>
+
+                            <input class="form-control bv-input"
+                                   id="fState"
+                                   name="state"
+                                   type="text"
+                                   placeholder="Enter state"
+                                   autocomplete="address-level1"
+                                   required />
+
+                            <div class="invalid-feedback">
+                                Please enter your state.
+                            </div>
+
+                        </div>
+
+
+                        <!-- PIN -->
+                        <div class="col-lg-4">
+
+                            <label class="mono-label form-label"
+                                   for="fPin">
+
+                                PIN Code
+
+                            </label>
+
+                            <input class="form-control bv-input num"
+                                   id="fPin"
+                                   name="pin"
+                                   type="text"
+                                   inputmode="numeric"
+                                   maxlength="6"
+                                   placeholder="Enter PIN code"
+                                   autocomplete="postal-code"
+                                   required />
+
+                            <div class="invalid-feedback">
+                                Please enter a valid 6 digit PIN code.
+                            </div>
+
+                        </div>
+
+
+                        <!-- DELIVERY MODE -->
+                        <div class="col-12">
+
+                            <label class="mono-label form-label"
+                                   for="fMode">
+
+                                Delivery Method
+
+                            </label>
+
+                            <select class="form-select bv-input"
+                                    id="fMode"
+                                    name="mode">
+
+                                <option value="Standard Delivery">
+                                    Standard Delivery · Free
+                                </option>
+
+                                <option value="Express Delivery">
+                                    Express Delivery
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+                        <div class="col-12 d-flex flex-wrap
+                                justify-content-between
+                                align-items-center
+                                gap-3 mt-4 pt-2">
+
+                            <a class="btn btn-ghost"
+                               href="cart.html">
+
+                                &larr; Back to Cart
+
+                            </a>
+
+
+                            <button class="btn btn-gold"
+                                    type="submit">
+
+                                Continue to Payment
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+                <div class="col-lg-4">
+
+                    <aside class="summary-card">
+
+                        <p class="mono-label mb-3"
+                           style="color:var(--bv-gold-soft)">
+
+                            Order Summary
+
+                        </p>
+
+
+                        <!-- PRODUCTS -->
+                        <div data-order-lines></div>
+
+
+                        <div class="hr-line"></div>
+
+
+                        <!-- SUBTOTAL -->
+                        <div class="summary-row">
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <span class="v"
+                                  data-subtotal>
+
+                                —
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- GST -->
+                        <div class="summary-row">
+
+                            <span data-gst-label>
+                                GST (3%)
+                            </span>
+
+                            <span class="v"
+                                  data-gst>
+
+                                —
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- DELIVERY -->
+                        <div class="summary-row accent">
+
+                            <span>
+                                Delivery
+                            </span>
+
+                            <span class="v">
+                                Free
+                            </span>
+
+                        </div>
+
+
+                        <div class="hr-line"></div>
+
+
+                        <!-- TOTAL -->
+                        <div class="d-flex justify-content-between
+                                align-items-baseline gap-3">
+
+                            <span class="mono-label">
+                                Total
+                            </span>
+
+                            <span class="total-amount"
+                                  data-total>
+
+                                —
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- TRUST -->
+                        <div class="trust">
+
+                            <span>
+                                Quality Products
+                            </span>
+
+                            <span>
+                                Secure Payment
+                            </span>
+
+                            <span>
+                                Easy Delivery
+                            </span>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bv-footer">
+
+        <div class="container-xl">
+
+            <div class="row g-5 pt-5 pb-4">
+
+
+                <!-- BRAND -->
+                <div class="col-lg-4">
+
+                    <span class="wordmark d-block mb-3">
+                        Rajavindhu
+                    </span>
+
+                    <p class="mb-0">
+                        Quality products delivered to your doorstep
+                        with secure and convenient online shopping.
+                    </p>
+
+                </div>
+
+
+                <!-- SHOP -->
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Shop
+                    </h2>
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="products.html">
+                                Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="cart.html">
+                                Shopping Cart
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                New Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                Offers
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CUSTOMER -->
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Customer
+                    </h2>
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="delivery.html">
+                                Delivery
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="payment.html">
+                                Payment
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="orders.html">
+                                My Orders
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- COMPANY -->
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Company
+                    </h2>
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="about.html">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="privacy.html">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="terms.html">
+                                Terms & Conditions
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BAR -->
+            <div class="foot-bar d-flex flex-wrap
+                    justify-content-between gap-2">
+
+                <span>
+                    &copy; 2026 Rajavindhu. All Rights Reserved.
+                </span>
+
+                <span>
+                    Privacy &middot; Terms &middot; Shipping Policy
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+
+    <script src="js/order.js"></script>
+    <script src="js/page-delivery.js"></script>
+
+    <!-- =========================================================
+         DELIVERY DATA FOR RAZORPAY
+         ========================================================= -->
+
+    <script>
+        var total = parseFloat(
+    sessionStorage.getItem("BV_CART_TOTAL") || "0"
+);
+
+        document.getElementById("cartTotal").innerHTML =
+            "₹" + total.toFixed(2);
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            var deliveryForm =
+                document.getElementById("deliveryForm");
+
+            if (!deliveryForm) {
+                return;
+            }
+
+            deliveryForm.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                if (!deliveryForm.checkValidity()) {
+                    deliveryForm.classList.add("was-validated");
+                    return;
+                }
+
+                var name =
+                    document.getElementById("fName").value.trim();
+
+                var mobile =
+                    document.getElementById("fPhone").value.trim();
+
+                var email =
+                    document.getElementById("fEmail").value.trim();
+
+                var address =
+                    document.getElementById("fAddr").value.trim();
+
+                var city =
+                    document.getElementById("fCity").value.trim();
+
+                var state =
+                    document.getElementById("fState").value.trim();
+
+                var pin =
+                    document.getElementById("fPin").value.trim();
+
+                var mode =
+                    document.getElementById("fMode").value;
+
+
+                if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+
+                    alert(
+                        "Please enter a valid 10 digit mobile number."
+                    );
+
+                    document.getElementById("fPhone").focus();
+
+                    return;
+                }
+
+
+                if (!/^[0-9]{6}$/.test(pin)) {
+
+                    alert(
+                        "Please enter a valid 6 digit PIN code."
+                    );
+
+                    document.getElementById("fPin").focus();
+
+                    return;
+                }
+
+
+                var subtotalElement =
+                    document.querySelector("[data-subtotal]");
+
+                var gstElement =
+                    document.querySelector("[data-gst]");
+
+                var totalElement =
+                    document.querySelector("[data-total]");
+
+
+                if (!subtotalElement ||
+                    !gstElement ||
+                    !totalElement) {
+
+                    alert(
+                        "Unable to read order calculation."
+                    );
+
+                    return;
+                }
+
+
+                var subtotalText =
+                    subtotalElement.textContent.trim();
+
+                var gstText =
+                    gstElement.textContent.trim();
+
+                var totalText =
+                    totalElement.textContent.trim();
+
+
+                var subtotal =
+                    parseFloat(
+                        subtotalText.replace(/[^\d.]/g, "")
+                    );
+
+                var gst =
+                    parseFloat(
+                        gstText.replace(/[^\d.]/g, "")
+                    );
+
+                var amount =
+                    parseFloat(
+                        totalText.replace(/[^\d.]/g, "")
+                    );
+
+
+                if (isNaN(subtotal) || subtotal < 0) {
+
+                    alert(
+                        "Invalid subtotal."
+                    );
+
+                    console.log(
+                        "Subtotal text:",
+                        subtotalText
+                    );
+
+                    return;
+                }
+
+
+                if (isNaN(gst) || gst < 0) {
+
+                    alert(
+                        "Invalid GST amount."
+                    );
+
+                    console.log(
+                        "GST text:",
+                        gstText
+                    );
+
+                    return;
+                }
+
+
+                if (isNaN(amount) || amount <= 0) {
+
+                    alert(
+                        "Invalid order amount."
+                    );
+
+                    console.log(
+                        "Total text:",
+                        totalText
+                    );
+
+                    return;
+                }
+
+
+                var paymentData = {
+
+                    amount: amount,
+
+                    subtotal: subtotal,
+
+                    gst: gst,
+
+                    name: name,
+
+                    mobile: mobile,
+
+                    email: email,
+
+                    address: address,
+
+                    city: city,
+
+                    state: state,
+
+                    pin: pin,
+
+                    mode: mode
+                };
+
+
+                localStorage.setItem(
+                    "paymentData",
+                    JSON.stringify(paymentData)
+                );
+
+
+                console.log(
+                    "Subtotal:",
+                    subtotal
+                );
+
+                console.log(
+                    "GST:",
+                    gst
+                );
+
+                console.log(
+                    "Amount Due:",
+                    amount
+                );
+
+                console.log(
+                    "Payment Data:",
+                    paymentData
+                );
+
+
+                window.location.href =
+                    "payment.html";
+
+            });
+
+        });
+
+    </script>
+    
+
+</body>
+</html>

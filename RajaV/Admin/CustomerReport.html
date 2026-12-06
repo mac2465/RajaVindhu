@@ -1,0 +1,537 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU - CUSTOMER REPORT THEME
+    ========================================= */
+
+    :root {
+        --cr-green: #123e2c;
+        --cr-green-dark: #092619;
+        --cr-green-light: #eaf2eb;
+        --cr-gold: #d6b76d;
+        --cr-gold-light: #f7f0df;
+        --cr-white: #ffffff;
+        --cr-text: #34443a;
+        --cr-muted: #718078;
+        --cr-border: #dce5dd;
+        --cr-shadow: 0 4px 18px rgba(18, 62, 44, .08);
+    }
+
+    /* PAGE */
+    body {
+        background: #f4f7f4;
+        font-family: var(--rv-serif, 'Poppins', sans-serif);
+        color: var(--cr-text);
+    }
+
+    .customer-report {
+        padding: 15px 0 30px;
+    }
+
+    /* PAGE HEADER */
+    .report-heading {
+        background: linear-gradient(135deg, var(--cr-green), var(--cr-green-dark));
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 20px;
+        border-bottom: 3px solid var(--cr-gold);
+        box-shadow: var(--cr-shadow);
+    }
+
+        .report-heading h4 {
+            color: var(--cr-white);
+            font-size: 21px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .report-heading i {
+            color: var(--cr-gold);
+            margin-right: 10px;
+        }
+
+        .report-heading p {
+            color: #d8e6dc;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+    /* CARDS */
+    .customer-report .card {
+        border: 1px solid var(--cr-border);
+        border-radius: 12px;
+        background: var(--cr-white);
+        box-shadow: var(--cr-shadow);
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .customer-report .card-header {
+        background: var(--cr-green) !important;
+        color: var(--cr-white) !important;
+        padding: 13px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        border-bottom: 2px solid var(--cr-gold);
+    }
+
+    .customer-report .card-body {
+        padding: 22px;
+    }
+
+    /* FILTER LABELS */
+    .customer-report label {
+        display: block;
+        color: var(--cr-green);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    /* INPUTS */
+    .customer-report .form-control,
+    .customer-report .form-select {
+        height: 42px;
+        border: 1px solid var(--cr-border);
+        border-radius: 8px;
+        background-color: #fff;
+        color: var(--cr-text);
+        font-size: 13px;
+        padding: 8px 12px;
+        transition: all .2s ease;
+        box-shadow: none;
+    }
+
+        .customer-report .form-control::placeholder {
+            color: #a0aaa3;
+        }
+
+        .customer-report .form-control:focus,
+        .customer-report .form-select:focus {
+            border-color: var(--cr-gold);
+            box-shadow: 0 0 0 3px rgba(214, 183, 109, .18);
+        }
+
+    /* BUTTONS */
+    .customer-report .btn {
+        height: 42px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 18px;
+        transition: all .2s ease;
+    }
+
+    .customer-report .btn-success {
+        background: var(--cr-green);
+        border: 1px solid var(--cr-green);
+        color: #fff;
+    }
+
+        .customer-report .btn-success:hover {
+            background: var(--cr-green-dark);
+            border-color: var(--cr-green-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(18, 62, 44, .2);
+        }
+
+    .customer-report .btn-secondary {
+        background: #eef1ee;
+        border: 1px solid #dce3dc;
+        color: var(--cr-green);
+    }
+
+        .customer-report .btn-secondary:hover {
+            background: #e1e9e2;
+            color: var(--cr-green-dark);
+        }
+
+    /* TABLE CONTAINER */
+    .customer-report .table-responsive {
+        border-radius: 10px;
+        overflow-x: auto;
+    }
+
+    /* TABLE */
+    .customer-report .table {
+        margin-bottom: 0;
+        white-space: nowrap;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+        /* TABLE HEADER */
+        .customer-report .table thead th {
+            background: var(--cr-green) !important;
+            color: #fff !important;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            vertical-align: middle;
+            padding: 14px 12px;
+            border-color: #426b56;
+        }
+
+        /* TABLE BODY */
+        .customer-report .table tbody td {
+            padding: 12px;
+            color: var(--cr-text);
+            border-color: #e5ebe6;
+            vertical-align: middle;
+        }
+
+        .customer-report .table tbody tr:nth-child(even) {
+            background: #f5f8f5;
+        }
+
+        .customer-report .table tbody tr:hover {
+            background: var(--cr-green-light);
+            transition: background .2s ease;
+        }
+
+        /* CUSTOMER ID */
+        .customer-report .table tbody td:nth-child(2) {
+            color: var(--cr-green);
+            font-weight: 600;
+        }
+
+    /* EMPTY RECORDS */
+    .customer-report .no-records {
+        padding: 25px !important;
+        color: #b94a48 !important;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* SCROLLBAR */
+    .customer-report .table-responsive::-webkit-scrollbar {
+        height: 7px;
+    }
+
+    .customer-report .table-responsive::-webkit-scrollbar-thumb {
+        background: var(--cr-gold);
+        border-radius: 10px;
+    }
+
+    .customer-report .table-responsive::-webkit-scrollbar-track {
+        background: #edf1ed;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+        .customer-report .card-body {
+            padding: 18px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .customer-report {
+            padding: 10px 0 20px;
+        }
+
+        .report-heading {
+            padding: 15px;
+            text-align: center;
+        }
+
+            .report-heading h4 {
+                font-size: 18px;
+            }
+
+        .customer-report .card-body {
+            padding: 15px;
+        }
+
+        .customer-report .btn {
+            width: 100%;
+        }
+
+        .customer-report .table {
+            font-size: 12px;
+        }
+
+            .customer-report .table thead th,
+            .customer-report .table tbody td {
+                padding: 10px;
+            }
+    }
+
+    /* PRINT */
+    @media print {
+        body {
+            background: #fff !important;
+        }
+
+        .customer-report .card {
+            box-shadow: none;
+            border: 1px solid #ccc;
+        }
+
+        .report-heading {
+            background: #fff !important;
+            border: 1px solid #ccc;
+        }
+
+            .report-heading h4 {
+                color: #123e2c !important;
+            }
+
+        .customer-report .table thead th {
+            background: #123e2c !important;
+            color: #fff !important;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+</style>
+
+<section ng-app="AdminApp">
+    <section ng-controller="CustomerReportController">
+
+        <div class="container-fluid customer-report">
+
+            <!-- PAGE HEADER -->
+            <div class="report-heading">
+                <h4>
+                    <i class="fa fa-users"></i>
+                    Rajavindhu Customers Report
+                </h4>
+                <p>Customer information and contact details</p>
+            </div>
+
+            <!-- SEARCH FILTERS -->
+            <!-- SEARCH FILTERS -->
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa fa-filter me-2"></i>
+                    Customer Search Filters
+                </div>
+
+                <style>
+                    /* Filter container */
+                    .customer-filter-row {
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: flex-end;
+                        gap: 10px;
+                    }
+
+                    /* Each filter */
+                    .customer-filter {
+                        flex: 1 1 120px;
+                        min-width: 100px;
+                    }
+
+                        /* Date fields */
+                        .customer-filter.date-filter {
+                            flex: 1.2 1 140px;
+                        }
+
+                        /* Customer name and email */
+                        .customer-filter.wide-filter {
+                            flex: 1.5 1 150px;
+                        }
+
+                        .customer-filter label {
+                            display: block;
+                            font-size: 13px;
+                            font-weight: 600;
+                            margin-bottom: 5px;
+                            white-space: nowrap;
+                        }
+
+                        .customer-filter .form-control {
+                            width: 100%;
+                            height: 38px;
+                            font-size: 13px;
+                        }
+
+                    /* Buttons */
+                    .customer-filter-buttons {
+                        display: flex;
+                        gap: 6px;
+                        flex: 0 0 auto;
+                        padding-bottom: 0;
+                    }
+
+                        .customer-filter-buttons .btn {
+                            height: 38px;
+                            white-space: nowrap;
+                            font-size: 13px;
+                        }
+
+                    /* Smaller screens */
+                    @media (max-width: 768px) {
+                        .customer-filter {
+                            flex: 1 1 calc(50% - 10px);
+                        }
+
+                        .customer-filter-buttons {
+                            flex: 1 1 100%;
+                        }
+                    }
+
+                    @media (max-width: 480px) {
+                        .customer-filter {
+                            flex: 1 1 100%;
+                        }
+                    }
+                </style>
+
+                <div class="card-body">
+
+                    <div class="customer-filter-row">
+
+                        <div class="customer-filter date-filter">
+                            <label>From Date</label>
+                            <input type="date" class="form-control"
+                                   ng-model="txtFromDate">
+                        </div>
+
+                        <div class="customer-filter date-filter">
+                            <label>To Date</label>
+                            <input type="date" class="form-control"
+                                   ng-model="txtToDate">
+                        </div>
+
+                        <div class="customer-filter">
+                            <label>Customer ID</label>
+                            <input type="text" class="form-control"
+                                   ng-model="txtCustomerId"
+                                   placeholder="Customer ID">
+                        </div>
+
+                        <div class="customer-filter wide-filter">
+                            <label>Customer Name</label>
+                            <input type="text" class="form-control"
+                                   ng-model="txtName"
+                                   placeholder="Customer Name">
+                        </div>
+
+                        <div class="customer-filter">
+                            <label>Mobile</label>
+                            <input type="text" maxlength="10"
+                                   class="form-control"
+                                   ng-model="txtMobile"
+                                   placeholder="Mobile">
+                        </div>
+
+                        <div class="customer-filter wide-filter">
+                            <label>Email</label>
+                            <input type="text" class="form-control"
+                                   ng-model="txtEmail"
+                                   placeholder="Email">
+                        </div>
+
+                        <div class="customer-filter">
+                            <label>Pincode</label>
+                            <input type="text" maxlength="6"
+                                   class="form-control"
+                                   ng-model="txtPincode"
+                                   placeholder="Pincode">
+                        </div>
+
+                        <div class="customer-filter">
+                            <label>City</label>
+                            <input type="text" class="form-control"
+                                   ng-model="txtCity"
+                                   placeholder="City">
+                        </div>
+
+                        <div class="customer-filter">
+                            <label>State</label>
+                            <input type="text" class="form-control"
+                                   ng-model="txtState"
+                                   placeholder="State">
+                        </div>
+
+                        <div class="customer-filter-buttons">
+
+                            <button type="button" class="btn btn-success"
+                                    ng-click="GetCustomers()">
+                                <i class="fa fa-search"></i> Search
+                            </button>
+
+                            <button type="button" class="btn btn-secondary"
+                                    ng-click="Clear()">
+                                <i class="fa fa-refresh"></i> Reset
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- CUSTOMER DETAILS -->
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa fa-list-alt me-2"></i>
+                    Customer Details
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Customer ID</th>
+                                    <th>Name</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>City</th>
+                                    <th>State</th>
+                                    <th>Pincode</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr ng-repeat="item in CustomerList">
+
+                                    <td class="text-center">{{$index+1}}</td>
+
+                                    <td>{{item.Idno}}</td>
+
+                                    <td class="fw-semibold">{{item.Name}}</td>
+
+                                    <td>{{item.Mobile}}</td>
+
+                                    <td>{{item.Email}}</td>
+
+                                    <td>{{item.CityName}}</td>
+
+                                    <td>{{item.StateName}}</td>
+
+                                    <td class="text-center">{{item.PinCode}}</td>
+
+                                </tr>
+
+                                <tr ng-if="!CustomerList || CustomerList.length == 0">
+                                    <td colspan="8" class="no-records">
+                                        <i class="fa fa-info-circle me-2"></i>
+                                        No Customer Records Found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+</section>

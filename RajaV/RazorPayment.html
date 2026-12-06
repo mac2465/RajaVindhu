@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        var app = angular.module('CustRegistrationApp', []);
+        function makeid() {
+            var text = "";
+            var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (var i = 0; i < 25; i++) text += possible.charAt(Math.floor(Math.random() * possible.length));
+            return text;
+        }
+        function makeUniqNo(max) {
+            var text = "";
+            var possible = "0123456789";
+
+            for (var i = 0; i < max; i++)
+                text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+            return text;
+        }
+        function isUndefinedOrNull(val) {
+            if (angular.isUndefined(val) || val === null) return '';
+            else return val;
+        }
+        app.directive('ngFiles', ['$parse', function ($parse) {
+            function fn_link(scope, element, attrs) {
+                var onChange = $parse(attrs.ngFiles);
+                element.on('change', function (event) {
+                    onChange(scope, {
+                        $files: event.target.files
+                    });
+                });
+            }
+            return {
+                link: fn_link
+            };
+        }]);
+        app.filter('sumByKey', function () {
+            return function (data, key) {
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+
+                var sum = 0;
+                for (var i = data.length - 1; i >= 0; i--) {
+                    sum += data[i][key];
+                }
+
+                return sum;
+            };
+        });
+        app.filter('PageSumByKey', function () {
+            return function (data, key, currentPage, ItemsperPage) {
+
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+                var pagestart = (currentPage - 1) * ItemsperPage + 1;
+                var pageend = ((currentPage - 1)) * ItemsperPage + ItemsperPage;
+                var sum = 0;
+
+                angular.forEach(data, function (items) {
+                    if (pagestart <= items.$id && pageend >= items.$id) {
+                        sum += items[key];
+                    }
+                });
+                return sum;
+            };
+        });
+        app.filter('unique', function () {
+            return function (collection, keyname) {
+                var output = [],
+                    keys = [];
+                angular.forEach(collection, function (item) {
+                    var key = item[keyname];
+                    if (keys.indexOf(key) === -1) {
+                        keys.push(key);
+                        output.push(item);
+                    }
+                });
+                return output;
+            };
+        });
+        app.filter('singleDecimal', function ($filter) {
+            return function (input) {
+                if (isNaN(input)) return input;
+                return Math.round(input * 10) / 10;
+            };
+        });
+        app.filter('setDecimal', function ($filter) {
+            return function (input, places) {
+                if (isNaN(input)) return input;
+                // If we want 1 decimal place, we want to mult/div by 10
+                // If we want 2 decimal places, we want to mult/div by 100, etc
+                // So use the following to create that factor
+                var factor = "1" + Array(+(places > 0 && places + 1)).join("0");
+                return Math.round(input * factor) / factor;
+            };
+        });
+        app.controller('CustRegistrationCtrl', function ($scope, $http) {
+
+            //if (isUndefinedOrNull(sessionStorage.getItem("Open_SessNo")) == '') {
+            //    window.location = 'Index.html';
+            //}
+
+            function payNow() {
+
+                var options = {
+
+                    key: "rzp_test_TOfjccXuv7nXe4",
+
+                    amount: 10000, // ₹100 = 10000 paise
+
+                    currency: "INR",
+
+                    name: "Rajavindhu",
+
+                    description: "Test Payment",
+
+                    handler: function (response) {
+
+                        alert("Payment Successful!");
+                        console.log(response);
+                        return false;
+                        console.log("Payment ID: " +
+                            response.razorpay_payment_id);
+
+                        console.log("Order ID: " +
+                            response.razorpay_order_id);
+
+                        console.log("Signature: " +
+                            response.razorpay_signature);
+                    },
+
+                    prefill: {
+                        name: "Kiran Kumar",
+                        email: "test@example.com",
+                        contact: "9876543210"
+                    },
+
+                    theme: {
+                        color: "#b8860b"
+                    }
+                };
+
+                var razorpay = new Razorpay(options);
+
+                razorpay.open();
+            }
+
+            $scope.fLoad = function () {
+                $scope.SessId = makeid();
+                $scope.UniqId = makeUniqNo(33);
+                $scope.loader = true;
+
+                var req = {
+                    method: 'POST',
+                    url: "../api/Retail/GetIPAddress"
+                };
+                $http(req)
+                    .then(function (Response) {
+                        console.log(Response);
+                        $scope.IpAdd = Response.data;
+                        $http({
+                            method: "POST",
+                            url: "../api/Retail/RazprPayCreatOrder",
+                            params: {
+                                Action: $scope.Action,
+                                amount: $scope.amount,
+                                receipt: $scope.receipt,
+                                notes_key_1: $scope.notes_key_1,
+                                notes_key_2: $scope.notes_key_2
+                            }
+                        }).then(function mySuccess(response) {
+                            $scope.loader = false;
+                            console.log(response);
+                            //payNow();
+
+                        }, function myError(response) {
+                            $scope.PrdDet = response.statusText;
+                        });
+                    });
+            }
+
+            function generateReceipt() {
+                var now = new Date();
+
+                var receipt =
+                    "RV" +
+                    now.getFullYear() +
+                    String(now.getMonth() + 1).padStart(2, '0') +
+                    String(now.getDate()).padStart(2, '0') +
+                    String(now.getHours()).padStart(2, '0') +
+                    String(now.getMinutes()).padStart(2, '0') +
+                    String(now.getSeconds()).padStart(2, '0') +
+                    String(now.getMilliseconds()).padStart(3, '0');
+
+                return receipt;
+            }
+
+            
+            $scope.fPay = function () {
+                $scope.Action = "SandBox";
+                $scope.amount = "100";
+                $scope.receipt = generateReceipt();
+                $scope.notes_key_1 = "RV Product";
+                $scope.notes_key_2 = "RV Product";
+                $scope.fLoad();
+            }
+        });
+
+
+
+
+    </script>
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+<body ng-app="CustRegistrationApp">
+
+    <section ng-controller="CustRegistrationCtrl">
+        <button type="button"
+                class="btn btn-success btn-lg"
+                ng-click="fPay()">
+            <i class="fa fa-credit-card"></i>
+            Pay ₹{{TotalAmount}}
+        </button>
+    </section>
+</body>
+</html>

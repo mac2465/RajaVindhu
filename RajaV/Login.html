@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign in - Customer Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: var(--rv-green);
+            font-family: var(--rv-serif);
+        }
+
+        .login-wrapper {
+            width: 350px;
+            margin: 60px auto;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+            .login-logo span {
+                font-size: 30px;
+                font-weight: bold;
+                color: var(--rv-cream);
+            }
+
+        .login-card {
+            border: 1px solid var(--rv-line);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .mobile-group {
+            display: flex;
+        }
+
+        .country-code {
+            width: 65px;
+            background: var(--rv-surface);
+            border: 1px solid var(--rv-line);
+            border-radius: 5px 0 0 5px;
+            padding: 10px;
+        }
+
+        .mobile-input {
+            flex: 1;
+            border-radius: 0 5px 5px 0 !important;
+        }
+
+        .btn-continue {
+            background-color: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: var(--rv-on-gold);
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+            .btn-continue:hover {
+                background-color: var(--rv-gold);
+            }
+
+        .terms {
+            font-size: 12px;
+            margin-top: 20px;
+            color: var(--rv-body);
+            line-height: 1.5;
+        }
+
+        .help {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--rv-body);
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        var app = angular.module('LoginApp', []);
+
+        app.controller('LoginCtrl', function ($scope, $http) {
+
+
+            $scope.fSignIn = function () {
+                var mobile = document.getElementById("txtMobile").value;
+
+                if (mobile.length !== 10) {
+                    alert("Please enter a valid 10-digit mobile number.");
+                    return;
+                }
+
+                // Store mobile number
+                sessionStorage.setItem("LoginMobile", mobile);
+
+                // Generate demo OTP
+                var otp = Math.floor(100000 + Math.random() * 900000);
+
+                sessionStorage.setItem("LoginOTP", otp);
+
+                // Demo purpose
+                //alert("Your OTP is: " + otp);
+                //return false;
+                //window.location.href = "OTP.html";
+
+                $http({
+                    method: "POST",
+                    url: "../api/Retail/MemLogin",
+                    params: {
+                        Action: 'CheckMobile',
+                        UserName: document.getElementById("txtMobile").value,
+                        Password: otp
+                    }
+                }).then(function mySuccess(response) {
+                    $scope.loader = false;
+
+                    $scope.result = response.data.Table;
+                    if ($scope.result[0].Res == 'Success') {
+                        alert("Your OTP is: " + otp);
+                        window.location.href = "OTP.html";
+                    }
+                    else {
+                        alert($scope.result[0].Err);
+                    }
+
+                }, function myError(response) {
+                    $scope.PrdDet = response.statusText;
+                });
+            }
+
+            $scope.fClear = function () {
+                document.getElementById("products").style.display = "none";
+                document.getElementById("checkout").style.display = "none";
+                document.getElementById("payment").style.display = "none";
+                document.getElementById("upipay").style.display = "none";
+                document.getElementById("cardpay").style.display = "none";
+                document.getElementById("bankpay").style.display = "none";
+            }
+
+            $scope.fLoad = function () {
+
+                $scope.fClear();
+                document.getElementById("products").style.display = "block";
+
+
+                $scope.Action = "LoadMaster";
+                $scope.IDNo = "0";
+                $scope.Name = "0";
+                $scope.Address = "0";
+                $scope.Mobile = "0";
+                $scope.Email = "0";
+                $scope.PinCode = "0";
+                $scope.SKU = "0";
+                $scope.Qty = "0";
+                $scope.TId = "0";
+                $scope.MOP = "0";
+                $scope.PayAmount = "0";
+                $scope.TransactionId = "0";
+                $scope.PayId = "0";
+                $scope.UniqueId = "0";
+
+
+
+                $scope.fSignUp();
+
+
+            }
+
+
+
+
+            function sendOTP() {
+
+                var mobile = document.getElementById("txtMobile").value;
+
+                if (mobile.length !== 10) {
+                    alert("Please enter a valid 10-digit mobile number.");
+                    return;
+                }
+
+                // Store mobile number
+                sessionStorage.setItem("LoginMobile", mobile);
+
+                // Generate demo OTP
+                var otp = Math.floor(100000 + Math.random() * 900000);
+
+                sessionStorage.setItem("LoginOTP", otp);
+
+                // Demo purpose
+                alert("Your OTP is: " + otp);
+
+                window.location.href = "OTP.html";
+            }
+
+        });
+
+    </script>
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+
+<body ng-app="LoginApp">
+    <section ng-controller="LoginCtrl">
+        <div class="login-wrapper">
+
+            <!-- Logo -->
+            <div class="login-logo">
+                <span><a href="SaleForm.html"><img src="Images/logo.jpg" /></a></span>
+            </div>
+
+            <!-- Login Card -->
+            <div class="login-card">
+
+                <div class="login-title">
+                    Sign in
+                </div>
+
+                <label class="form-label">
+                    Mobile number
+                </label>
+
+                <div class="mobile-group mb-3">
+
+                    <select class="country-code">
+                        <option>+91</option>
+                        <option>+1</option>
+                        <option>+44</option>
+                        <option>+971</option>
+                    </select>
+
+                    <input type="text"
+                           id="txtMobile"
+                           class="form-control mobile-input"
+                           maxlength="10"
+                           placeholder="Mobile number"
+                           oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+                </div>
+
+                <button class="btn btn-continue"
+                        ng-click="fSignIn()">
+                    Continue
+                </button>
+
+                <div class="terms">
+                    By continuing, you agree to Amazon's
+                    <a href="#">Conditions of Use</a>
+                    and
+                    <a href="#">Privacy Notice</a>.
+                </div>
+
+                <div class="help">
+                    <a href="#">Need help?</a>
+                </div>
+
+            </div>
+
+            <div class="footer">
+                © 2026 Raja Vindhu. All rights reserved.
+            </div>
+
+        </div>
+
+    </section>
+    
+
+</body>
+</html>

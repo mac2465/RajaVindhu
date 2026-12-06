@@ -1,0 +1,1120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rajavindhu Invoice</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --rv-gold: #a8862a;
+            --rv-gold-light: #c9a33a;
+            --rv-gold-pale: #f3e8c4;
+            --rv-ink: #0a2a19;
+            --rv-muted: #5d6a60;
+            --rv-paper: #fffdf8;
+            --rv-bg: #061b10;
+            --rv-line: #e2d7bd;
+            --rv-soft: #f8f3e6;
+            --rv-green: #0a2a19;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(201,163,58,.08), transparent 30%),
+                linear-gradient(180deg, #092218 0%, var(--rv-bg) 100%);
+            color: var(--rv-ink);
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .topbar {
+            background: #03140b;
+            color: #fff;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(201,163,58,.55);
+            box-shadow: 0 6px 20px rgba(0,0,0,.12);
+        }
+
+        .topbar .container-fluid {
+            max-width: 1500px;
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        .logo img {
+            width: 132px;
+            height: 48px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 4px;
+            padding: 4px 8px;
+            border: 1px solid rgba(201,163,58,.45);
+        }
+
+        .searchbox {
+            height: 44px;
+            border-radius: 2px;
+            border: 1px solid #36463b;
+            background: #0a2a19;
+            color: #fff;
+            padding: 0 16px;
+            box-shadow: none;
+        }
+
+        .searchbox::placeholder { color: #cdbfa8; }
+
+        .searchbox:focus {
+            background: #0a2a19;
+            color: #fff;
+            border-color: var(--rv-gold-light);
+            box-shadow: 0 0 0 3px rgba(201,163,58,.12);
+        }
+
+        .topbar .btn-warning {
+            min-width: 125px;
+            height: 44px;
+            border: 1px solid var(--rv-gold-light);
+            border-radius: 2px;
+            background: linear-gradient(135deg, #b8952f, #e6c86a);
+            color: #0a2a19;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            box-shadow: none;
+        }
+
+        .invoice {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,253,248,.98);
+            border: 1px solid var(--rv-line);
+            padding: 34px 38px 30px;
+            margin: 28px auto;
+            max-width: 1180px;
+            box-shadow: 0 20px 55px rgba(3,20,11,.10);
+        }
+
+        .invoice::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-top: 4px solid var(--rv-gold);
+        }
+
+        .invoice > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .company-name {
+            margin: 0 0 5px;
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 34px;
+            font-weight: 400;
+            letter-spacing: .08em;
+            color: var(--rv-ink);
+        }
+
+        .company-name::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 2px;
+            margin-top: 10px;
+            background: var(--rv-gold);
+        }
+
+        .invoice p.mb-0 {
+            color: var(--rv-muted);
+            font-size: 12px;
+        }
+
+        .invoice h4.text-success {
+            color: var(--rv-gold) !important;
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 22px;
+            letter-spacing: .08em;
+            margin-bottom: 12px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--rv-line);
+            opacity: 1;
+            margin: 24px 0;
+        }
+
+        .section-title {
+            background: #061b10;
+            color: #fff;
+            padding: 10px 13px;
+            border-left: 4px solid var(--rv-gold-light);
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .11em;
+            text-transform: uppercase;
+        }
+
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-border-color: var(--rv-line);
+            margin-bottom: 0;
+        }
+
+        .table > :not(caption) > * > * {
+            padding: 9px 10px;
+            border-color: var(--rv-line);
+        }
+
+        .table th {
+            background: var(--rv-soft);
+            color: #2c3a30;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .table td {
+            vertical-align: middle;
+            color: #0c2b1a;
+        }
+
+        .table-bordered {
+            border-color: var(--rv-line);
+        }
+
+        .table thead th {
+            background: #0a2a19;
+            color: #fff;
+            border-color: #2c3a30;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-size: 10px;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background: rgba(244,231,184,.13);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(201,163,58,.09);
+        }
+
+        .badge.bg-success {
+            background: #0a2a19 !important;
+            border-radius: 2px;
+            padding: 5px 9px;
+            font-size: 10px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .border.p-3 {
+            border-color: var(--rv-line) !important;
+            background: #fffefa;
+        }
+
+        .invoice-watermark {
+            position: absolute;
+            top: 53%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 460px;
+            height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: .045;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .invoice-watermark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .footer {
+            border-top: 1px solid var(--rv-gold);
+            margin-top: 30px;
+            padding-top: 18px;
+            font-size: 11px;
+            color: var(--rv-muted);
+        }
+
+        .footer h5.text-success {
+            color: var(--rv-gold) !important;
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 18px;
+            letter-spacing: .04em;
+        }
+
+        .footer p { margin-bottom: 3px !important; }
+
+        /* Invoice metadata and summary blocks */
+        .invoice .row > [class*="col-"] {
+            margin-bottom: 4px;
+        }
+
+        .invoice .text-end {
+            text-align: right !important;
+        }
+
+        .invoice .fw-bold {
+            color: var(--rv-ink);
+        }
+
+        /* Make totals visually prominent */
+        .invoice table tfoot th,
+        .invoice table tfoot td {
+            background: #f1ead8;
+            font-weight: 700;
+            border-top: 2px solid var(--rv-gold);
+        }
+
+        .invoice table tfoot th.text-end,
+        .invoice table tfoot td.text-end {
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+
+        /* Signature area */
+        .invoice .mt-5 {
+            margin-top: 3.2rem !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .topbar .row > div {
+                margin-bottom: 10px;
+            }
+
+            .topbar .row > div:last-child {
+                margin-bottom: 0;
+            }
+
+            .topbar .text-end {
+                text-align: left !important;
+            }
+
+            .invoice {
+                margin: 18px 12px;
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            body { font-size: 12px; }
+
+            .topbar {
+                padding: 12px;
+            }
+
+            .topbar .container-fluid {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .logo img {
+                width: 118px;
+                height: 42px;
+            }
+
+            .invoice {
+                margin: 10px 0;
+                padding: 25px 14px;
+                border-left: 0;
+                border-right: 0;
+                box-shadow: none;
+            }
+
+            .company-name {
+                font-size: 27px;
+            }
+
+            .invoice h4.text-success {
+                margin-top: 20px;
+                text-align: left !important;
+            }
+
+            .invoice .text-end {
+                text-align: left !important;
+            }
+
+            .table-responsive {
+                overflow-x: auto;
+            }
+
+            .invoice-watermark {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                background: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .topbar {
+                display: none !important;
+            }
+
+            .invoice {
+                border: none;
+                margin: 0;
+                width: 100%;
+                max-width: none;
+                padding: 12px;
+                box-shadow: none;
+            }
+
+            .invoice::before {
+                border-top-width: 3px;
+            }
+
+            .invoice-watermark {
+                opacity: .035;
+            }
+
+            .section-title,
+            .table thead th,
+            .invoice table tfoot th,
+            .invoice table tfoot td {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .footer {
+                margin-top: 18px;
+            }
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        //sessionStorage.setItem("Web_BillNo", "ONLINE/26-27/6");
+
+        var app = angular.module('InvoiceApp', []);
+        function makeid() {
+            var text = "";
+            var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (var i = 0; i < 25; i++) text += possible.charAt(Math.floor(Math.random() * possible.length));
+            return text;
+        }
+        function makeUniqNo(max) {
+            var text = "";
+            var possible = "0123456789";
+
+            for (var i = 0; i < max; i++)
+                text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+            return text;
+        }
+        function isUndefinedOrNull(val) {
+            if (angular.isUndefined(val) || val === null) return '';
+            else return val;
+        }
+        app.directive('ngFiles', ['$parse', function ($parse) {
+            function fn_link(scope, element, attrs) {
+                var onChange = $parse(attrs.ngFiles);
+                element.on('change', function (event) {
+                    onChange(scope, {
+                        $files: event.target.files
+                    });
+                });
+            }
+            return {
+                link: fn_link
+            };
+        }]);
+        app.filter('sumByKey', function () {
+            return function (data, key) {
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+
+                var sum = 0;
+                for (var i = data.length - 1; i >= 0; i--) {
+                    sum += data[i][key];
+                }
+
+                return sum;
+            };
+        });
+        app.filter('PageSumByKey', function () {
+            return function (data, key, currentPage, ItemsperPage) {
+
+                if (typeof (data) === 'undefined' || typeof (key) === 'undefined') {
+                    return 0;
+                }
+                var pagestart = (currentPage - 1) * ItemsperPage + 1;
+                var pageend = ((currentPage - 1)) * ItemsperPage + ItemsperPage;
+                var sum = 0;
+
+                angular.forEach(data, function (items) {
+                    if (pagestart <= items.$id && pageend >= items.$id) {
+                        sum += items[key];
+                    }
+                });
+                return sum;
+            };
+        });
+        app.filter('unique', function () {
+            return function (collection, keyname) {
+                var output = [],
+                    keys = [];
+                angular.forEach(collection, function (item) {
+                    var key = item[keyname];
+                    if (keys.indexOf(key) === -1) {
+                        keys.push(key);
+                        output.push(item);
+                    }
+                });
+                return output;
+            };
+        });
+        app.filter('singleDecimal', function ($filter) {
+            return function (input) {
+                if (isNaN(input)) return input;
+                return Math.round(input * 10) / 10;
+            };
+        });
+        app.filter('setDecimal', function ($filter) {
+            return function (input, places) {
+                if (isNaN(input)) return input;
+                // If we want 1 decimal place, we want to mult/div by 10
+                // If we want 2 decimal places, we want to mult/div by 100, etc
+                // So use the following to create that factor
+                var factor = "1" + Array(+(places > 0 && places + 1)).join("0");
+                return Math.round(input * factor) / factor;
+            };
+        });
+        app.controller('InvoiceCtrl', function ($scope, $http) {
+
+            function amountInWords(amount) {
+
+                var words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
+                    'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen',
+                    'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen',
+                    'Nineteen'];
+
+                var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty',
+                    'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+                function convert(num) {
+
+                    if (num < 20)
+                        return words[num];
+
+                    if (num < 100)
+                        return tens[Math.floor(num / 10)] + (num % 10 ? ' ' + words[num % 10] : '');
+
+                    if (num < 1000)
+                        return words[Math.floor(num / 100)] + ' Hundred' +
+                            (num % 100 ? ' ' + convert(num % 100) : '');
+
+                    if (num < 100000)
+                        return convert(Math.floor(num / 1000)) + ' Thousand' +
+                            (num % 1000 ? ' ' + convert(num % 1000) : '');
+
+                    if (num < 10000000)
+                        return convert(Math.floor(num / 100000)) + ' Lakh' +
+                            (num % 100000 ? ' ' + convert(num % 100000) : '');
+
+                    return convert(Math.floor(num / 10000000)) + ' Crore' +
+                        (num % 10000000 ? ' ' + convert(num % 10000000) : '');
+                }
+
+                amount = parseFloat(amount);
+
+                var rupees = Math.floor(amount);
+                var paise = Math.round((amount - rupees) * 100);
+
+                var result = "Indian Rupees " + convert(rupees);
+
+                if (paise > 0)
+                    result += " and " + convert(paise) + " Paise";
+
+                result += " Only";
+
+                return result;
+            }
+            $scope.fSignUp = function () {
+                $http({
+                    method: "POST",
+                    url: "../api/Retail/RVRepurchase",
+                    params: {
+                        Action: $scope.Action,
+                        IDNo: $scope.IDNo,
+                        Name: $scope.Name,
+                        Address: $scope.Address,
+                        Mobile: $scope.Mobile,
+                        Email: $scope.Email,
+                        PinCode: $scope.PinCode,
+                        SKU: $scope.SKU,
+                        Qty: $scope.Qty,
+                        TId: $scope.TId,
+                        MOP: $scope.MOP,
+                        PayAmount: $scope.PayAmount,
+                        TransactionId: $scope.TransactionId,
+                        PayId: $scope.PayId,
+                        UniqueId: $scope.UniqueId
+                    }
+                }).then(function mySuccess(response) {
+                    $scope.loader = false;
+
+                    if ($scope.Action == 'Invoice Note') {
+                        $scope.Summary = response.data.Table;
+                        $scope.PrdList = response.data.Table1;
+                        $scope.PayList = response.data.Table2;
+
+                        $scope.GrandTotal = $scope.Summary[0].TotValue;
+                        $scope.AmountInWords = amountInWords($scope.GrandTotal);
+                    }
+
+
+
+                }, function myError(response) {
+                    $scope.PrdDet = response.statusText;
+                });
+
+            }
+
+
+
+            $scope.fLoad = function () {
+
+                $scope.Action="Invoice Note";
+                $scope.IDNo=sessionStorage.getItem("Web_BillNo");
+                $scope.Name="0";
+                $scope.Address="0";
+                $scope.Mobile="0";
+                $scope.Email="0";
+                $scope.PinCode="0";
+                $scope.SKU="0";
+                $scope.Qty="0";
+                $scope.TId="0";
+                $scope.MOP="0";
+                $scope.PayAmount="0";
+                $scope.TransactionId="0";
+                $scope.PayId="0";
+                $scope.UniqueId="0";
+
+
+
+                $scope.fSignUp();
+
+
+            }
+
+
+
+
+            $scope.fLoad();
+
+            $scope.fOrderNow = function () {
+                window.location = "SaleForm1.html";
+            }
+        });
+
+
+
+
+    </script>
+</head>
+
+<body>
+    <section ng-app="InvoiceApp">
+        <section ng-controller="InvoiceCtrl">
+            <div class="topbar">
+
+                <div class="container-fluid">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-lg-2">
+                            <div class="logo">
+                                <img src="Images/logo.jpg" />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <input class="form-control searchbox"
+                                   placeholder="Search Products">
+                        </div>
+
+                        <div class="col-lg-2 text-end">
+
+                            <button class="btn btn-warning" ng-click="fOrderNow()">
+
+                               Order Now
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="invoice">
+                <div class="invoice-watermark">
+                    <img src="Images/WaterMark.jpeg" alt="Rajavindhu">
+                </div>
+                <!-- Header -->
+
+                <div class="row">
+
+                    <div class="col-md-8">
+
+                        <div style="font-family:ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:10px;letter-spacing:.14em;color:#a8862a;text-transform:uppercase;margin-bottom:6px;">Rajavindhu • Official Invoice</div>
+                        <h2 class="company-name">
+                            RAJAVINDHU
+                        </h2>
+
+                        <p class="mb-0">
+                            GSTIN : 36ABCDE1234F1Z5
+                        </p>
+
+                        <p class="mb-0">
+                            Visakhapatnam, Andhra Pradesh
+                        </p>
+
+                        <p class="mb-0">
+                            Phone : +91 9876543210
+                        </p>
+
+                        <p class="mb-0">
+                            Email : support@rajavindhu.com
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-4 text-end">
+
+                        <h4 class="text-success">
+                            TAX INVOICE
+                        </h4>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+                                <th>Invoice No</th>
+                                <td>{{Summary[0].Billno}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Date</th>
+                                <td>{{Summary[0].InvoiceDate}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Order No</th>
+                                <td>{{Summary[0].OrdNo}}</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <!-- Customer -->
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="section-title">
+                            Customer Details
+                        </div>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+                                <th>Name</th>
+                                <td>{{Summary[0].Name}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Mobile</th>
+                                <td>{{Summary[0].Mobile}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Email</th>
+                                <td>{{Summary[0].Email}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Address</th>
+                                <td>{{Summary[0].Address1}} {{Summary[0].Address2}}</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="section-title">
+                            Invoice Summary
+                        </div>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+                                <th>Total Items</th>
+                                <td>{{Summary[0].TotItm}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Total Qty</th>
+                                <td>{{Summary[0].TotQty}}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    <span class="badge bg-success">
+                                        Paid
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Payment</th>
+                                <td>{{Summary[0].MOPDet}}</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Product Grid -->
+
+                <div class="section-title mt-3">
+                    Product Details
+                </div>
+
+                <table class="table table-bordered table-sm">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sl</th>
+
+                            <th>Product Code</th>
+
+                            <th>Product Name</th>
+
+                            <th>MRP</th>
+
+                            <th>DP</th>
+
+                            <th>GST%</th>
+
+                            <th>GST Amt</th>
+
+                            <th>Qty</th>
+
+                            <th>Total</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr ng-repeat="r in PrdList">
+
+                            <td>{{$index+1}}</td>
+
+                            <td>{{r.SKU}}</td>
+
+                            <td>{{r.PName}}</td>
+
+                            <td class="text-end">{{r.MRP}}</td>
+
+                            <td class="text-end">{{r.DP}}</td>
+
+                            <td>{{r.GST}}%</td>
+
+                            <td class="text-end">{{r.IGSTAmt}}</td>
+
+                            <td>{{r.qty}}</td>
+
+                            <td class="text-end">{{r.TotValue}}</td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr>
+
+                            <th colspan="7" class="text-end">
+                                Grand Total
+                            </th>
+
+                            <th>
+                                {{Summary[0].TotQty}}
+                            </th>
+
+                            <th class="text-end">
+                                ₹{{Summary[0].TotValue}}
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+                <!-- Payment -->
+
+                <div class="section-title">
+                    Payment Details
+                </div>
+
+                <table class="table table-bordered table-sm">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sl</th>
+
+                            <th>Mode</th>
+
+                            <th>Transaction ID</th>
+
+                            <th>Date</th>
+
+                            <th>Amount</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr ng-repeat="m in PayList">
+
+                            <td>{{$index+1}}</td>
+
+                            <td>{{m.Mop}}</td>
+
+                            <td>{{m.DDNo}}</td>
+
+                            <td>{{m.MopDate}}</td>
+
+                            <td class="text-end">{{m.Amount}}</td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr>
+
+                            <th colspan="4" class="text-end">
+                                Total Paid
+                            </th>
+
+                            <th class="text-end">
+                                ₹{{Summary[0].MOPValue}}
+                            </th>
+
+                            <th>
+                                Completed
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+                <!-- Amount -->
+
+                <div class="row mt-4">
+
+                    <div class="col-md-7">
+
+                        <div class="section-title">
+                            Amount in Words
+                        </div>
+
+                        <div class="border p-3">
+
+                            <b>
+                                {{AmountInWords}}
+                            </b>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-5">
+
+                        <div class="section-title">
+                            Total Summary
+                        </div>
+
+                        <table class="table table-bordered table-sm">
+
+                            <tr>
+
+                                <th>Taxable Amount</th>
+
+                                <td class="text-end">
+                                    ₹{{Summary[0].TotNet}}
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>GST</th>
+
+                                <td class="text-end">
+                                    ₹{{Summary[0].TotIGST}}
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Grand Total</th>
+
+                                <td class="text-end fw-bold">
+                                    ₹{{Summary[0].TotValue}}
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Notes -->
+
+                <div class="section-title mt-3">
+                    Invoice Notes
+                </div>
+
+                <div class="border p-3">
+
+                    <ul class="mb-0">
+
+                        <li>Please verify all products before accepting delivery.</li>
+
+                        <li>Damaged items should be reported within 24 hours.</li>
+
+                        <li>Store food products as per package instructions.</li>
+
+                        <li>Goods once sold are subject to the company's Return & Refund Policy.</li>
+
+                        <li>Please keep this invoice for future reference.</li>
+
+                        <li>This is a computer-generated invoice and does not require a signature.</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Signature -->
+
+                <div class="row mt-5">
+
+                    <div class="col-md-6 text-center">
+
+                        __________________________
+
+                        <br>
+
+                        Customer Signature
+
+                    </div>
+
+                    <div class="col-md-6 text-center">
+
+                        __________________________
+
+                        <br>
+
+                        Authorized Signatory
+
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+
+                <div class="footer text-center">
+
+                    <h5 class="text-success">
+                        Thank You for Shopping with Rajavindhu
+                    </h5>
+
+                    <p class="mb-0">
+                        Quality Food Products | Trusted Service | Customer Satisfaction
+                    </p>
+
+                    <p class="mb-0">
+                        www.rajavindhu.com | support@rajavindhu.com | +91-9876543210
+                    </p>
+
+                    <p class="mt-2">
+                        <b>This is a computer-generated invoice.</b>
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+    </section>
+</body>
+
+</html>

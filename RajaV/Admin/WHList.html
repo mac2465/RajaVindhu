@@ -1,0 +1,937 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU WAREHOUSE LIST REPORT
+       PREMIUM GREEN & GOLD THEME
+    ========================================= */
+
+    .warehouse-report {
+        --rv-green: #123e2c;
+        --rv-green-dark: #092619;
+        --rv-green-2: #174a34;
+        --rv-gold: #d6b76d;
+        --rv-gold-light: #ead8a5;
+        --rv-cream: #fffdf5;
+        --rv-surface: #f7f9f6;
+        --rv-border: #dce5dc;
+        min-height: 100vh;
+        padding: 25px 15px;
+        background: var(--rv-green);
+        font-family: var(--rv-serif, 'Poppins', Arial, sans-serif);
+    }
+
+        /* PAGE HEADING */
+
+        .warehouse-report .page-title {
+            color: var(--rv-cream);
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 0;
+            letter-spacing: .4px;
+        }
+
+            .warehouse-report .page-title i {
+                color: var(--rv-gold);
+                margin-right: 10px;
+            }
+
+        .warehouse-report .heading-subtitle {
+            color: #c8d8cc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* COMMON CARDS */
+
+        .warehouse-report .card {
+            border: 1px solid rgba(214,183,109,.25);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,.13);
+        }
+
+        .warehouse-report .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--rv-gold);
+            letter-spacing: .3px;
+        }
+
+        .warehouse-report .card-body {
+            padding: 20px;
+        }
+
+        /* SUMMARY CARDS */
+
+        .warehouse-report .summary-card {
+            color: var(--rv-cream);
+            border: 1px solid rgba(214,183,109,.5);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all .3s ease;
+            min-height: 125px;
+        }
+
+            .warehouse-report .summary-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 24px rgba(0,0,0,.25);
+                border-color: var(--rv-gold);
+            }
+
+            .warehouse-report .summary-card .card-body {
+                padding: 20px 15px;
+            }
+
+            .warehouse-report .summary-card .title {
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--rv-gold-light);
+                margin-bottom: 10px;
+            }
+
+            .warehouse-report .summary-card .count {
+                font-size: 29px;
+                font-weight: 700;
+                color: #ffffff;
+                line-height: 1.3;
+                overflow-wrap: anywhere;
+            }
+
+            .warehouse-report .summary-card .summary-icon {
+                font-size: 27px;
+                color: var(--rv-gold);
+                opacity: .8;
+                margin-bottom: 8px;
+            }
+
+        .warehouse-report .bg-warehouse,
+        .warehouse-report .bg-active,
+        .warehouse-report .bg-capacity,
+        .warehouse-report .bg-stock {
+            background: linear-gradient(145deg, #174a34, #06190f);
+        }
+
+        /* FILTER SECTION */
+
+        .warehouse-report .filter-body {
+            background: #ffffff;
+        }
+
+        .warehouse-report .filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .warehouse-report .filter-item {
+            flex: 1 1 135px;
+            min-width: 120px;
+        }
+
+            .warehouse-report .filter-item label {
+                display: block;
+                color: var(--rv-green);
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 7px;
+            }
+
+        .warehouse-report .form-control,
+        .warehouse-report .form-select {
+            width: 100%;
+            height: 41px;
+            border: 1px solid var(--rv-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: #26372d;
+            background-color: #ffffff;
+            padding: 8px 10px;
+            transition: all .2s ease;
+        }
+
+            .warehouse-report .form-control:focus,
+            .warehouse-report .form-select:focus {
+                border-color: var(--rv-gold);
+                box-shadow: 0 0 0 3px rgba(214,183,109,.2);
+                outline: none;
+            }
+
+        .warehouse-report .filter-actions {
+            display: flex;
+            gap: 8px;
+            flex: 0 0 auto;
+            padding-bottom: 1px;
+        }
+
+        /* BUTTONS */
+
+        .warehouse-report .btn {
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 17px;
+            transition: all .2s ease;
+        }
+
+        .warehouse-report .btn-success {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: #173523;
+        }
+
+            .warehouse-report .btn-success:hover {
+                background: var(--rv-gold-light);
+                border-color: var(--rv-gold-light);
+                color: #092619;
+                transform: translateY(-1px);
+            }
+
+        .warehouse-report .btn-danger {
+            background: #a83232;
+            border-color: #a83232;
+            color: #ffffff;
+        }
+
+            .warehouse-report .btn-danger:hover {
+                background: #862626;
+                border-color: #862626;
+            }
+
+        .warehouse-report .btn-secondary {
+            background: #65736a;
+            border-color: #65736a;
+            color: #ffffff;
+        }
+
+            .warehouse-report .btn-secondary:hover {
+                background: #4e5c53;
+                border-color: #4e5c53;
+            }
+
+        .warehouse-report .export-btn {
+            min-width: 140px;
+            margin-left: 5px;
+        }
+
+        /* REPORT TABLE */
+
+        .warehouse-report .table-responsive {
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .warehouse-report .table-report {
+            width: 100%;
+            margin-bottom: 0;
+            white-space: nowrap;
+            border-collapse: collapse;
+        }
+
+            .warehouse-report .table-report thead {
+                background: var(--rv-green-2);
+                color: #ffffff;
+            }
+
+                .warehouse-report .table-report thead th {
+                    background: var(--rv-green-2);
+                    color: #ffffff;
+                    text-align: center;
+                    vertical-align: middle;
+                    font-size: 12px;
+                    font-weight: 700;
+                    padding: 13px 11px;
+                    border-color: rgba(255,255,255,.15);
+                }
+
+                .warehouse-report .table-report thead tr:first-child th {
+                    background: var(--rv-green-dark);
+                    color: var(--rv-gold-light);
+                    font-size: 15px;
+                    letter-spacing: .7px;
+                    padding: 14px;
+                    border-bottom: 2px solid var(--rv-gold);
+                }
+
+            .warehouse-report .table-report tbody td {
+                color: #34443a;
+                vertical-align: middle;
+                padding: 11px 10px;
+                font-size: 12px;
+                border-color: #e6ece6;
+            }
+
+            .warehouse-report .table-report tbody tr:nth-child(even) {
+                background: #f3f7f3;
+            }
+
+            .warehouse-report .table-report tbody tr:nth-child(odd) {
+                background: #ffffff;
+            }
+
+            .warehouse-report .table-report tbody tr:hover {
+                background: #edf3e9;
+            }
+
+        /* STATUS BADGES */
+
+        .warehouse-report .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: .2px;
+        }
+
+        .warehouse-report .badge-active {
+            background: #d6b76d;
+            color: #173523;
+        }
+
+        .warehouse-report .badge-inactive {
+            background: #f5d7d7;
+            color: #a12626;
+        }
+
+        .warehouse-report .badge-maintenance {
+            background: #f2d68c;
+            color: #604716;
+        }
+
+        /* TEXT HELPERS */
+
+        .warehouse-report .text-success {
+            color: #17623b !important;
+            font-weight: 700;
+        }
+
+        .warehouse-report .text-end {
+            text-align: right !important;
+        }
+
+        .warehouse-report .no-records {
+            padding: 25px !important;
+            color: #a83232 !important;
+            font-size: 14px !important;
+            font-weight: 600;
+        }
+
+        .warehouse-report .table-report .warehouse-name {
+            color: var(--rv-green);
+            font-weight: 700;
+        }
+
+        /* SCROLLBAR */
+
+        .warehouse-report .table-responsive::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .warehouse-report .table-responsive::-webkit-scrollbar-thumb {
+            background: var(--rv-gold);
+            border-radius: 10px;
+        }
+
+        .warehouse-report .table-responsive::-webkit-scrollbar-track {
+            background: #edf1ed;
+        }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 992px) {
+        .warehouse-report .page-title {
+            font-size: 23px;
+        }
+
+        .warehouse-report .filter-item {
+            flex: 1 1 150px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .warehouse-report {
+            padding: 15px 8px;
+        }
+
+            .warehouse-report .page-title {
+                font-size: 21px;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+
+            .warehouse-report .heading-subtitle {
+                text-align: center;
+            }
+
+            .warehouse-report .export-area {
+                text-align: center !important;
+            }
+
+            .warehouse-report .export-btn {
+                min-width: 125px;
+                margin: 4px;
+            }
+
+            .warehouse-report .card-body {
+                padding: 14px;
+            }
+
+            .warehouse-report .summary-card .count {
+                font-size: 24px;
+            }
+
+            .warehouse-report .summary-card {
+                min-height: 105px;
+            }
+
+            .warehouse-report .filter-item {
+                flex: 1 1 calc(50% - 14px);
+            }
+
+            .warehouse-report .filter-actions {
+                width: 100%;
+            }
+
+                .warehouse-report .filter-actions .btn {
+                    flex: 1;
+                }
+
+            .warehouse-report .table-report thead th,
+            .warehouse-report .table-report tbody td {
+                font-size: 11px;
+                padding: 9px 8px;
+            }
+    }
+
+    @media (max-width: 480px) {
+        .warehouse-report .filter-item {
+            flex: 1 1 100%;
+        }
+
+        .warehouse-report .export-btn {
+            width: 100%;
+            margin: 4px 0;
+        }
+    }
+
+    /* PRINT */
+
+    @media print {
+        .warehouse-report {
+            background: #ffffff;
+            padding: 0;
+        }
+
+            .warehouse-report .page-title {
+                color: #123e2c;
+            }
+
+            .warehouse-report .export-area,
+            .warehouse-report .filter-card {
+                display: none !important;
+            }
+
+            .warehouse-report .card {
+                box-shadow: none;
+                border: 1px solid #cccccc;
+            }
+    }
+</style>
+
+
+<section ng-controller="WarehouseListReportController">
+
+    <div class="container-fluid warehouse-report">
+
+        <!-- PAGE HEADING -->
+
+        <div class="row align-items-center mb-4">
+
+            <div class="col-md-6">
+
+                <h3 class="page-title">
+                    <i class="fa fa-building"></i>
+                    Warehouse List Report
+                </h3>
+
+                <div class="heading-subtitle">
+                    View and manage all registered warehouses
+                </div>
+
+            </div>
+
+            <!--<div class="col-md-6 text-end export-area">
+
+                <button class="btn btn-success export-btn"
+                        ng-click="ExportExcel()">
+
+                    <i class="fa fa-file-excel-o"></i>
+                    Export Excel
+
+                </button>
+
+                <button class="btn btn-danger export-btn"
+                        ng-click="ExportPDF()">
+
+                    <i class="fa fa-file-pdf-o"></i>
+                    Export PDF
+
+                </button>
+
+            </div>-->
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="row mb-4">
+
+            <!-- TOTAL WAREHOUSES -->
+
+            <!--<div class="col-lg-3 col-md-6 col-6">
+
+                <div class="card summary-card bg-warehouse">
+
+                    <div class="card-body text-center">
+
+                        <div class="summary-icon">
+                            <i class="fa fa-building"></i>
+                        </div>
+
+                        <div class="title">Total Warehouses</div>
+
+                        <div class="count">
+                            {{Summary[0].TotalWarehouses || 0}}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>-->
+
+
+            <!-- ACTIVE WAREHOUSES -->
+
+            <!--<div class="col-lg-3 col-md-6 col-6">
+
+                <div class="card summary-card bg-active">
+
+                    <div class="card-body text-center">
+
+                        <div class="summary-icon">
+                            <i class="fa fa-check-circle"></i>
+                        </div>
+
+                        <div class="title">Active Warehouses</div>
+
+                        <div class="count">
+                            {{Summary[0].ActiveWarehouses || 0}}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>-->
+
+
+            <!-- TOTAL CAPACITY -->
+
+            <!--<div class="col-lg-3 col-md-6 col-6">
+
+                <div class="card summary-card bg-capacity">
+
+                    <div class="card-body text-center">
+
+                        <div class="summary-icon">
+                            <i class="fa fa-cubes"></i>
+                        </div>
+
+                        <div class="title">Total Capacity</div>
+
+                        <div class="count">
+                            {{Summary[0].TotalCapacity || 0 | number:0}}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>-->
+
+
+            <!-- TOTAL STOCK -->
+
+            <!--<!--<div class="col-lg-3 col-md-6 col-6">
+
+                <div class="card summary-card bg-stock">
+
+                    <div class="card-body text-center">
+
+                        <div class="summary-icon">
+                            <i class="fa fa-database"></i>
+                        </div>
+
+                        <div class="title">Total Stock</div>
+
+                        <div class="count">
+                            {{Summary[0].TotalStock || 0 | number:0}}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>-->-->
+
+        </div>
+
+
+        <!-- SEARCH FILTERS -->
+
+        <!--<div class="card mb-4 filter-card">
+
+            <div class="card-header">
+
+                <i class="fa fa-filter"></i>
+                Search Filters
+
+            </div>
+
+            <div class="card-body filter-body">
+
+                <div class="filter-grid">
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>Warehouse Code</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="txtWarehouseCode"
+                               placeholder="Warehouse code">
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>Warehouse Name</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="txtWarehouseName"
+                               placeholder="Warehouse name">
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>Warehouse Type</label>
+
+                        <select class="form-select"
+                                ng-model="txtWarehouseType">
+
+                            <option value="">All Types</option>
+                            <option value="Main">Main Warehouse</option>
+                            <option value="Branch">Branch Warehouse</option>
+                            <option value="Distribution">Distribution Center</option>
+
+                        </select>
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>Contact Person</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="txtContactPerson"
+                               placeholder="Contact person">
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>Mobile</label>
+
+                        <input type="text"
+                               class="form-control"
+                               maxlength="10"
+                               ng-model="txtMobile"
+                               placeholder="Mobile number">
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>City</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="txtCity"
+                               placeholder="City">
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>State</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="txtState"
+                               placeholder="State">
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-item">
+
+                        <label>Status</label>
+
+                        <select class="form-select"
+                                ng-model="txtStatus">
+
+                            <option value="">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Maintenance">Maintenance</option>
+
+                        </select>
+
+                    </div>
+
+
+                    
+
+                    <div class="filter-actions">
+
+                        <button class="btn btn-success"
+                                ng-click="fSearch()">
+
+                            <i class="fa fa-search"></i>
+                            Search
+
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                ng-click="Reset()">
+
+                            <i class="fa fa-refresh"></i>
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>-->
+
+
+        <!-- WAREHOUSE LIST TABLE -->
+
+        <div class="card shadow-sm">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-report">
+
+                    <thead>
+
+                        <tr>
+
+                            <th colspan="12">
+
+                                <i class="fa fa-list-alt"></i>
+                                Warehouse Details
+
+                            </th>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>S.No</th>
+                            <th>Warehouse Code</th>
+                            <th>Warehouse Name</th>
+                            <!--<th>Type</th>-->
+                            <th>Contact Person</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Pincode</th>
+                            <!--<th>Capacity</th>
+                            <th>Stock Qty</th>
+                            <th>Status</th>-->
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr ng-repeat="item in WarehouseReport">
+
+                            <td>{{$index+1}}</td>
+
+                            <td>
+                                <strong>{{item.Fcode}}</strong>
+                            </td>
+
+                            <td class="warehouse-name">
+                                {{item.fname}}
+                            </td>
+
+                            <!--<td>
+                                {{item.WarehouseType}}
+                            </td>-->
+
+                            <td>
+                                {{item.CPName}}
+                            </td>
+
+                            <td>
+                                {{item.PhoneNo}}
+                            </td>
+
+                            <td>
+                                {{item.Email}}
+                            </td>
+
+                            <td>
+                                {{item.City}}
+                            </td>
+
+                            <td>
+                                {{item.StateName}}
+                            </td>
+
+                            <td>
+                                {{item.PinCode}}
+                            </td>
+
+                            <!--<td class="text-end">
+                                {{item.Capacity | number:0}}
+                            </td>
+
+                            <td class="text-end text-success">
+                                {{item.StockQty | number:0}}
+                            </td>
+
+                            <td>
+
+                                <span class="badge badge-active"
+                                      ng-if="item.Status=='Active'">
+                                    Active
+                                </span>
+
+                                <span class="badge badge-inactive"
+                                      ng-if="item.Status=='Inactive'">
+                                    Inactive
+                                </span>
+
+                                <span class="badge badge-maintenance"
+                                      ng-if="item.Status=='Maintenance'">
+                                    Maintenance
+                                </span>
+
+                                <span class="badge badge-inactive"
+                                      ng-if="item.Status!='Active' &&
+                                             item.Status!='Inactive' &&
+                                             item.Status!='Maintenance'">
+                                    {{item.Status}}
+                                </span>
+
+                            </td>-->
+
+                        </tr>
+
+
+                        <!-- NO RECORDS -->
+
+                        <tr ng-if="!WarehouseReport || WarehouseReport.length==0">
+
+                            <td colspan="9" class="text-center no-records">
+
+                                <i class="fa fa-exclamation-circle"></i>
+
+                                No Warehouse Records Found
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+
+                    <!-- TOTAL -->
+
+                    <!--<!--<tfoot>
+
+                        <tr>
+
+                            <th colspan="9" class="text-end">
+                                Grand Total
+                            </th>
+
+                            <th class="text-end">
+                                {{Summary[0].TotalCapacity | number:0}}
+                            </th>
+
+                            <th class="text-end">
+                                {{Summary[0].TotalStock | number:0}}
+                            </th>
+
+                            <th></th>
+
+                        </tr>
+
+                    </tfoot>-->
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

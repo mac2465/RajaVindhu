@@ -1,0 +1,780 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: var(--rv-green);
+            font-family: var(--rv-serif);
+        }
+
+        .navbar {
+            background: var(--rv-green-deep);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: var(--rv-cream) !important;
+        }
+
+        .profile-card {
+            background: var(--rv-surface);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.1);
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--rv-gold);
+            object-fit: cover;
+        }
+
+        .info-title {
+            color: var(--rv-body);
+            font-size: 13px;
+        }
+
+        .info-value {
+            font-weight: 600;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+        }
+
+        .action-card {
+            transition: .3s;
+            cursor: pointer;
+        }
+
+            .action-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 20px rgba(0,0,0,.15);
+            }
+
+        .table th {
+            background: var(--rv-surface);
+        }
+
+        /* Screen Freezing Overlay */
+        .freeze-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .freeze-loader {
+            background: #fff;
+            padding: 25px 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,.3);
+        }
+
+            .freeze-loader .spinner-border {
+                width: 3rem;
+                height: 3rem;
+            }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        var app = angular.module('ProfileApp', []);
+
+        app.controller('ProfileCtrl', function ($scope, $http) {
+
+
+            $scope.fLoad = function () {
+
+                sessionStorage.setItem(
+                    "CustomerLoggedIn",
+                    "true"
+                );
+                $http({
+                    method: "POST",
+                    url: "../api/Retail/MemLogin",
+                    params: {
+                        Action: 'WebLogin',
+                        UserName: sessionStorage.getItem("LoginMobile"),
+                        Password: sessionStorage.getItem("LoginOTP")
+                    }
+                }).then(function mySuccess(response) {
+                    $scope.loader = false;
+
+                    $scope.result = response.data.Table;
+                    $scope.RegId = $scope.result[0].RegId;
+                    $scope.Mobile = $scope.result[0].Mobile;
+                    $scope.Name = $scope.result[0].Name;
+                    $scope.IDNo = $scope.result[0].IDNo;
+                    $scope.Email = $scope.result[0].Email;
+                    $scope.MemDate = $scope.result[0].MemDate;
+                    $scope.txtName = $scope.result[0].Name;
+                    $scope.txtEmail = $scope.result[0].Email;
+                    $scope.txtIDNo = $scope.result[0].IDNo;
+                    
+                    //Default Address
+                    $http({
+                        method: "POST",
+                        url: "../api/Retail/MemOrders",
+                        params: {
+                            Action: 'Default Address',
+                            Mobile: sessionStorage.getItem("LoginMobile"),
+                            FromDate: '2026-01-01',
+                            ToDate: '3333-12-25'
+                        }
+                    }).then(function mySuccess(response) {
+                        $scope.loader = false;
+
+                        $scope.Rpt = response.data.Table;
+                        $scope.txtAddress = $scope.Rpt[0].Address;
+                        $scope.txtPinCode = $scope.Rpt[0].PinCode;
+                        $scope.txtCity = $scope.Rpt[0].City;
+                        $scope.txtDistrict = $scope.Rpt[0].District;
+                        $scope.txtState = $scope.Rpt[0].State;
+                        
+                        //Orders
+                        $http({
+                            method: "POST",
+                            url: "../api/Retail/MemOrders",
+                            params: {
+                                Action: 'Order Report',
+                                Mobile: sessionStorage.getItem("LoginMobile"),
+                                FromDate: '2026-01-01',
+                                ToDate: '3333-12-25'
+                            }
+                        }).then(function mySuccess(response) {
+                            $scope.loader = false;
+
+                            $scope.Ords = response.data.Table;
+
+                            //Orders Summary
+                            $http({
+                                method: "POST",
+                                url: "../api/Retail/MemOrders",
+                                params: {
+                                    Action: 'Order Summary',
+                                    Mobile: sessionStorage.getItem("LoginMobile"),
+                                    FromDate: '2026-01-01',
+                                    ToDate: '3333-12-25'
+                                }
+                            }).then(function mySuccess(response) {
+                                $scope.loader = false;
+
+                                $scope.Summ = response.data.Table;
+
+                            }, function myError(response) {
+                                $scope.PrdDet = response.statusText;
+                            });
+                            //Orders Summary
+
+                        }, function myError(response) {
+                            $scope.PrdDet = response.statusText;
+                        });
+                        //Orders
+                    }, function myError(response) {
+                        $scope.PrdDet = response.statusText;
+                    });
+                    //Default Address
+                }, function myError(response) {
+                    $scope.PrdDet = response.statusText;
+                });
+
+            }
+            $scope.fLoad();
+            $scope.fViewBill = function (BillNo) {
+                sessionStorage.setItem("Web_BillNo", BillNo);
+                window.open("InvoiceNote.html", "_blank");
+            }
+            
+            $scope.fUpdateProfile = function ()
+            {
+                $http({
+                    method: "POST",
+                    url: "../api/Retail/ProfileUpdate",
+                    params: {
+                        Action: 'Update',
+                        IDNo: $scope.txtIDNo,
+                        Name: $scope.txtName,
+                        Email: $scope.txtEmail,
+                        Address: $scope.txtAddress,
+                        City: $scope.txtCity,
+                        State: $scope.txtState,
+                        PinCode: $scope.txtPinCode,
+                        Password: '0'
+                    }
+                }).then(function mySuccess(response) {
+                    alert("Profile Updated Successfully...");
+                    window.location = "MemAddress.html";
+                }, function myError(response) {
+                    $scope.PrdDet = response.statusText;
+                });
+            }
+
+            $scope.GetPinDetails = function () {
+                if (!$scope.txtPinCode)
+                {
+                    alert("Enter PinCode");
+                    $scope.txtPinCode = $scope.OldPinCode;
+                }
+                $scope.freezeScreen = true;
+                $http({
+                    method: "POST",
+                    url: "../api/Retail/ProfileUpdate",
+                    params: {
+                        Action: 'PinCode Details',
+                        IDNo: '0',
+                        Name: '0',
+                        Email: '0',
+                        Address: '0',
+                        City: '0',
+                        State: '0',
+                        PinCode: $scope.txtPinCode,
+                        Password: '0'
+                    }
+                }).then(function mySuccess(response) {
+                    $scope.freezeScreen = false;
+                    $scope.Rpt1 = response.data.Table;
+                    if ($scope.Rpt1[0].Res == 'Success') {
+                        $scope.txtPinCode = $scope.Rpt1[0].PinCode;
+                        $scope.txtCity = $scope.Rpt1[0].City;
+                        $scope.txtDistrict = $scope.Rpt1[0].District;
+                        $scope.txtState = $scope.Rpt1[0].State;
+                    }
+                    else
+                    {
+                        alert($scope.Rpt[0].Err);
+                        $scope.txtPinCode = $scope.OldPinCode;
+                    }
+                }, function myError(response) {
+                    $scope.PrdDet = response.statusText;
+                });
+            }
+
+            $scope.setOldValue = function () {
+                $scope.OldPinCode = $scope.txtPinCode;
+            };
+
+        });
+
+    </script>
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+<body ng-app="ProfileApp">
+    <section ng-controller="ProfileCtrl">
+        <!-- Screen Freeze Loader -->
+        <div class="freeze-overlay" ng-if="freezeScreen">
+            <div class="freeze-loader">
+                <div class="spinner-border text-primary" role="status"></div>
+                <div class="mt-3 fw-bold">
+                    Please wait... Fetching PIN Code Details
+                </div>
+            </div>
+        </div>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="#">
+                    <img src="Images/logo.jpg" />
+                </a>
+
+                <div class="search-box mx-4">
+
+                    <div class="input-group">
+
+                        <input class="form-control"
+                               placeholder="Search Products...">
+
+                        <button class="btn btn-warning">
+                            <i class="fa fa-search"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="MemDashBoard.html"><i class="fa fa-home"></i> Home</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="MemOrders.html"><i class="fa fa-box"></i> Orders</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="Login.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+                    </li>
+
+                    
+
+                </ul>
+
+            </div>
+
+        </nav>
+        
+
+        <div class="container my-4">
+
+            <!-- Profile -->
+
+            <div class="profile-card p-4">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-3 text-center">
+
+                        <img src="https://api.dicebear.com/9.x/initials/svg?seed=User"
+                             alt="Profile"
+                             class="profile-img">
+
+                    </div>
+
+                    <div class="col-md-9">
+
+                        
+
+                        <div class="row mt-4">
+
+                            <div class="col-md-4">
+
+                                <div class="info-title">
+                                    Customer ID
+                                </div>
+
+                                <div class="info-value">
+                                    {{IDNo}}
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <div class="info-title">
+                                    Mobile
+                                </div>
+
+                                <div class="info-value">
+                                    {{Mobile}}
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <div class="info-title">
+                                    Email
+                                </div>
+
+                                <div class="info-value">
+                                    <input type="email" ng-model="txtEmail" id="txtEmail"/>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    Name
+                                </div>
+
+                                <div class="info-value">
+                                    <input type="text" ng-model="txtName" id="txtName" /><br /><br />
+                                    
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    Address
+                                </div>
+
+                                <div class="info-value">
+                                    <textarea ng-model="txtAddress" id="txtAddress"></textarea><br /><br />
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    Pin Code
+                                </div>
+
+                                <div class="info-value">
+                                    <input type="text" ng-model="txtPinCode" id="txtPinCode" ng-focus="setOldValue()" ng-blur="GetPinDetails()" /><br /><br />
+                                    
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    City
+                                </div>
+
+                                <div class="info-value">
+                                    {{txtCity}}<br /><br />
+                                    
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    District
+                                </div>
+
+                                <div class="info-value">
+                                    {{txtDistrict}}<br /><br />
+                                    
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    State
+                                </div>
+
+                                <div class="info-value">
+                                    {{txtState}}<br /><br />
+                                    <button class="btn btn-sm btn-primary" ng-click="fUpdateProfile()">
+                                        Update
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <!--<div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    Reward Points
+                                </div>
+
+                                <div class="info-value text-success">
+                                    1250 Points
+                                </div>
+
+                            </div>-->
+
+                            <!--<div class="col-md-4 mt-3">
+
+                                <div class="info-title">
+                                    Wallet Balance
+                                </div>
+
+                                <div class="info-value text-primary">
+                                    ₹450
+                                </div>
+
+                            </div>-->
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <div class="row mt-4">
+
+                <div class="col-md-3">
+
+                    <div class="card action-card text-center p-4">
+
+                        <i class="fa fa-box fa-3x text-success"></i>
+
+                        <h5 class="mt-3">
+                            <a href="MemOrders.html">My Orders</a>
+</h5>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card action-card text-center p-4">
+
+                        <i class="fa fa-location-dot fa-3x text-danger"></i>
+
+                        <h5 class="mt-3">
+                            <a href="MemAddress.html">Manage Addresses</a>
+</h5>
+
+                    </div>
+
+                </div>
+
+                <!--<div class="col-md-3">
+
+                    <div class="card action-card text-center p-4">
+
+                        <i class="fa fa-credit-card fa-3x text-success"></i>
+
+                        <h5 class="mt-3">
+                            Payment Methods
+                        </h5>
+
+                    </div>
+
+                </div>-->
+
+                <!--<div class="col-md-3">
+
+                    <div class="card action-card text-center p-4">
+
+                        <i class="fa fa-key fa-3x text-warning"></i>
+
+                        <h5 class="mt-3">
+                            <a href="ChangePassword.html">Change Password</a>
+</h5>
+
+                    </div>
+
+                </div>-->
+
+            </div>
+
+            <!-- Address -->
+
+            <div class="card mt-4">
+
+                <div class="card-header bg-warning">
+
+                    <h5 class="mb-0">
+                        Default Delivery Address
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <strong>{{Rpt[0].Name}}</strong>
+
+                    <p class="mb-1">
+
+                        {{Rpt[0].Address}},<br>
+
+                        {{Rpt[0].City}},<br>
+
+                        {{Rpt[0].State}} - {{Rpt[0].PinCode}}
+
+                    </p>
+
+                    <p>
+
+                        Mobile :
+                        {{Rpt[0].Mobile}}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Orders -->
+
+            <div class="card mt-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+                        Recent Orders
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Order No</th>
+
+                                <th>Date</th>
+
+                                <th>Amount</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <!--<tr>
+
+                                <td>RV10001</td>
+
+                                <td>05-Aug-2026</td>
+
+                                <td>₹2,450</td>
+
+                                <td>
+
+                                    <span class="badge bg-success">
+                                        Delivered
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-primary">
+                                        View
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>RV10002</td>
+
+                                <td>28-Jul-2026</td>
+
+                                <td>₹1,350</td>
+
+                                <td>
+
+                                    <span class="badge bg-warning">
+                                        Shipped
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-primary">
+                                        Track
+                                    </button>
+
+                                </td>
+
+                            </tr>-->
+
+                            <tr ng-repeat="l in Ords">
+
+                                <td>{{l.OrderNo}}</td>
+
+                                <td>{{l.OrderDate}}</td>
+
+                                <td>{{l.Amount}}</td>
+
+                                <td>
+
+                                    <span class="badge bg-success">
+                                        Pending
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-sm btn-primary" ng-click="fViewBill(l.BillNo)">
+                                        View
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Account Summary -->
+
+            <div class="row mt-4">
+
+                <div class="col-md-4">
+
+                    <div class="card text-center p-4">
+
+                        <h4 class="text-primary">
+                            {{Summ[0].OrdCnt}}
+                        </h4>
+
+                        <p>Total Orders</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card text-center p-4">
+
+                        <h4 class="text-success">
+                            ₹{{Summ[0].OrdAmt}}
+                        </h4>
+
+                        <p>Total Purchase</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card text-center p-4">
+
+                        <h4 class="text-danger">
+                            {{Summ[0].AddCnt}}
+                        </h4>
+
+                        <p>Saved Addresses</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</body>
+</html>

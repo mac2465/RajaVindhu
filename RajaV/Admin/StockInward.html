@@ -1,0 +1,690 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU - STOCK INWARD ENTRY
+       PREMIUM GREEN & GOLD THEME
+    ========================================= */
+
+    .inward-page {
+        --rv-green: #123e2c;
+        --rv-green-dark: #092619;
+        --rv-green-2: #174a34;
+        --rv-gold: #d6b76d;
+        --rv-gold-light: #ead8a5;
+        --rv-cream: #fffdf5;
+        --rv-border: #dce5dc;
+        min-height: 100vh;
+        padding: 25px 15px;
+        background: var(--rv-green);
+        font-family: var(--rv-serif, 'Poppins', Arial, sans-serif);
+    }
+
+        /* PAGE HEADING */
+
+        .inward-page .page-title {
+            color: var(--rv-cream);
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+            .inward-page .page-title i {
+                color: var(--rv-gold);
+                margin-right: 10px;
+            }
+
+        .inward-page .heading-subtitle {
+            color: #c8d8cc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+
+        .inward-page .card {
+            border: 1px solid rgba(214,183,109,.25);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,.13);
+        }
+
+        .inward-page .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--rv-gold);
+        }
+
+        .inward-page .card-body {
+            padding: 20px;
+        }
+
+        /* FORM */
+
+        .inward-page label {
+            display: block;
+            color: var(--rv-green);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .inward-page .form-control,
+        .inward-page .form-select {
+            width: 100%;
+            height: 41px;
+            border: 1px solid var(--rv-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: #26372d;
+            padding: 8px 10px;
+        }
+
+        .inward-page textarea.form-control {
+            height: 75px;
+            resize: vertical;
+        }
+
+        .inward-page .form-control:focus,
+        .inward-page .form-select:focus {
+            border-color: var(--rv-gold);
+            box-shadow: 0 0 0 3px rgba(214,183,109,.2);
+        }
+
+        .inward-page .form-group {
+            margin-bottom: 17px;
+        }
+
+        /* TABLE */
+
+        .inward-page .table-responsive {
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .inward-page .table-inward {
+            width: 100%;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+
+            .inward-page .table-inward thead th {
+                background: var(--rv-green-2);
+                color: #ffffff;
+                font-size: 12px;
+                padding: 12px 10px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .inward-page .table-inward tbody td {
+                padding: 9px;
+                font-size: 12px;
+                vertical-align: middle;
+                color: #34443a;
+            }
+
+            .inward-page .table-inward tbody tr:nth-child(even) {
+                background: #f3f7f3;
+            }
+
+            .inward-page .table-inward .form-control {
+                min-width: 85px;
+                height: 36px;
+                font-size: 12px;
+            }
+
+            .inward-page .table-inward .product-select {
+                min-width: 180px;
+            }
+
+            .inward-page .table-inward .btn-remove {
+                background: #a83232;
+                border: 0;
+                color: white;
+                border-radius: 6px;
+                padding: 7px 11px;
+            }
+
+        /* BUTTONS */
+
+        .inward-page .btn {
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 17px;
+        }
+
+        .inward-page .btn-gold {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: #173523;
+        }
+
+            .inward-page .btn-gold:hover {
+                background: var(--rv-gold-light);
+                color: #092619;
+            }
+
+        .inward-page .btn-green {
+            background: var(--rv-green-2);
+            border-color: var(--rv-green-2);
+            color: white;
+        }
+
+            .inward-page .btn-green:hover {
+                background: var(--rv-green-dark);
+                color: white;
+            }
+
+        .inward-page .btn-danger {
+            background: #a83232;
+            border-color: #a83232;
+        }
+
+        /* TOTAL SECTION */
+
+        .inward-page .total-box {
+            background: #f3f7f3;
+            border: 1px solid var(--rv-border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .inward-page .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            font-size: 13px;
+            color: #34443a;
+        }
+
+        .inward-page .grand-total {
+            border-top: 2px solid var(--rv-gold);
+            margin-top: 8px;
+            padding-top: 13px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--rv-green);
+        }
+
+        .inward-page .required {
+            color: #b83232;
+        }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+        .inward-page {
+            padding: 15px 8px;
+        }
+
+            .inward-page .page-title {
+                font-size: 21px;
+            }
+
+            .inward-page .card-body {
+                padding: 14px;
+            }
+    }
+
+    @media print {
+        .inward-page {
+            background: white;
+        }
+
+            .inward-page .no-print {
+                display: none !important;
+            }
+    }
+</style>
+
+<section ng-controller="StockInwardController">
+
+    <div class="container-fluid inward-page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="row align-items-center mb-4">
+
+            <div class="col-md-8">
+
+                <h3 class="page-title">
+                    <i class="fa fa-arrow-down"></i>
+                    Stock Inward Entry
+                </h3>
+
+                <div class="heading-subtitle">
+                    Receive products into warehouse and update inventory
+                </div>
+
+            </div>
+
+            <!--<div class="col-md-4 text-end">
+
+                <button class="btn btn-gold"
+                        ng-click="GoToInwardReport()">
+
+                    <i class="fa fa-list"></i>
+                    Inward History
+
+                </button>
+
+            </div>-->
+
+        </div>
+
+
+        <!-- INWARD DETAILS -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <i class="fa fa-file-text"></i>
+                Inward Information
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Inward Number</label>
+
+                        {{InwardNo}}
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Inward Date <span class="required">*</span></label>
+
+                        {{InwardDate}}
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Warehouse <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="txtFCode"
+                                ng-options="w.Fcode as w.fname for w in WHList">
+
+                            <option value="">Select Warehouse</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!--<div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Inward Type <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="Inward.InwardType">
+
+                            <option value="">Select Type</option>
+                            <option value="Purchase">Purchase</option>
+                            <option value="Transfer">Warehouse Transfer</option>
+                            <option value="Return">Customer Return</option>
+                            <option value="Opening">Opening Stock</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Supplier <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="Inward.SupplierId"
+                                ng-options="s.SupplierId as s.SupplierName for s in SupplierList">
+
+                            <option value="">Select Supplier</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Supplier Invoice No</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="Inward.InvoiceNo"
+                               placeholder="Supplier invoice number">
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Invoice Date</label>
+
+                        <input type="date"
+                               class="form-control"
+                               ng-model="Inward.InvoiceDate">
+
+                    </div>-->
+
+
+                    <!--<div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Reference Number</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="Inward.ReferenceNo"
+                               placeholder="Reference number">
+
+                    </div>-->
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT DETAILS -->
+
+        <div class="card">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+
+                <span>
+                    <i class="fa fa-cubes"></i>
+                    Stock Inward Products
+                </span>
+
+                <!--<button class="btn btn-gold btn-sm no-print"
+                        ng-click="AddProduct()">
+
+                    <i class="fa fa-plus"></i>
+                    Add Product
+
+                </button>-->
+
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-inward">
+
+                        <thead>
+
+                            <tr>
+                                <th>S.No</th>
+                                <th>Product</th>
+                                <th>SKU / Code</th>
+                                <th>Quantity</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr ng-repeat="item in PrdList track by $index">
+
+                                <td class="text-center">
+                                    {{$index+1}}
+                                </td>
+
+
+                                <td>
+
+                                    {{item.PName}}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{item.SKU}}
+
+                                </td>
+
+
+                                
+
+                                <td>
+
+                                    <input type="number"
+                                           class="form-control text-end"
+                                           ng-model="item.Qty"
+                                           min="0"
+                                           ng-change="CalculateRow()">
+
+                                </td>
+
+
+                                
+                           </tr>
+
+
+                            
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-inward">
+
+                        <thead>
+                            <tr><th colspan="4">Added Items</th></tr>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Product</th>
+                                <th>SKU / Code</th>
+                                <th>Quantity</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr ng-repeat="item in TmpItems track by $index">
+
+                                <td class="text-center">
+                                    {{$index+1}}
+                                </td>
+
+
+                                <td>
+
+                                    {{item.PName}}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{item.SKU}}
+
+                                </td>
+
+
+
+
+                                <td>
+
+                                    {{item.Qty}}
+
+                                </td>
+
+
+
+                            </tr>
+
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT / TOTAL DETAILS -->
+        <!--<div class="row">
+
+            <div class="col-lg-7">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <i class="fa fa-sticky-note"></i>
+                        Additional Information
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="form-group">
+
+                            <label>Remarks</label>
+
+                            <textarea class="form-control"
+                                      ng-model="Inward.Remarks"
+                                      placeholder="Enter inward remarks..."></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Received By</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="Inward.ReceivedBy"
+                                   placeholder="Received person name">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <i class="fa fa-calculator"></i>
+                        Inward Summary
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="total-box">
+
+                            <div class="total-row">
+
+                                <span>Total Quantity</span>
+
+                                <strong>{{Inward.TotalQty | number:2}}</strong>
+
+                            </div>
+
+
+                            <div class="total-row">
+
+                                <span>Subtotal</span>
+
+                                <strong>₹ {{Inward.SubTotal | number:2}}</strong>
+
+                            </div>
+
+
+                            <div class="total-row">
+
+                                <span>Total GST</span>
+
+                                <strong>₹ {{Inward.TotalGST | number:2}}</strong>
+
+                            </div>
+
+
+                            <div class="total-row grand-total">
+
+                                <span>Grand Total</span>
+
+                                <span>₹ {{Inward.GrandTotal | number:2}}</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>-->
+        <!-- ACTION BUTTONS -->
+
+        <div class="row mb-4 no-print">
+
+            <div class="col-12 text-end">
+
+                <button class="btn btn-secondary"
+                        ng-click="Reset()">
+
+                    <i class="fa fa-refresh"></i>
+                    Reset
+
+                </button>
+
+
+                <button class="btn btn-gold"
+                        ng-click="SaveInward()"
+                        ng-disabled="saving">
+
+                    <i class="fa fa-save"></i>
+
+                    {{saving ? 'Saving...' : 'Save Inward'}}
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

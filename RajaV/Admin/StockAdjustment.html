@@ -1,0 +1,475 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU - STOCK ADJUSTMENT ENTRY
+       PREMIUM GREEN & GOLD THEME
+    ========================================= */
+
+    .adjustment-page {
+        --rv-green: #123e2c;
+        --rv-green-dark: #092619;
+        --rv-green-2: #174a34;
+        --rv-gold: #d6b76d;
+        --rv-gold-light: #ead8a5;
+        --rv-cream: #fffdf5;
+        --rv-border: #dce5dc;
+        min-height: 100vh;
+        padding: 25px 15px;
+        background: var(--rv-green);
+        font-family: var(--rv-serif, 'Poppins', Arial, sans-serif);
+    }
+
+        /* PAGE HEADING */
+
+        .adjustment-page .page-title {
+            color: var(--rv-cream);
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+            .adjustment-page .page-title i {
+                color: var(--rv-gold);
+                margin-right: 10px;
+            }
+
+        .adjustment-page .heading-subtitle {
+            color: #c8d8cc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+
+        .adjustment-page .card {
+            border: 1px solid rgba(214,183,109,.25);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,.13);
+        }
+
+        .adjustment-page .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--rv-gold);
+        }
+
+        .adjustment-page .card-body {
+            padding: 20px;
+        }
+
+        /* FORM */
+
+        .adjustment-page label {
+            display: block;
+            color: var(--rv-green);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .adjustment-page .form-control,
+        .adjustment-page .form-select {
+            width: 100%;
+            height: 41px;
+            border: 1px solid var(--rv-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: #26372d;
+            padding: 8px 10px;
+        }
+
+        .adjustment-page textarea.form-control {
+            height: 75px;
+            resize: vertical;
+        }
+
+        .adjustment-page .form-control:focus,
+        .adjustment-page .form-select:focus {
+            border-color: var(--rv-gold);
+            box-shadow: 0 0 0 3px rgba(214,183,109,.2);
+        }
+
+        .adjustment-page .form-group {
+            margin-bottom: 17px;
+        }
+
+        /* TABLE */
+
+        .adjustment-page .table-responsive {
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .adjustment-page .table-adjustment {
+            width: 100%;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+
+            .adjustment-page .table-adjustment thead th {
+                background: var(--rv-green-2);
+                color: #ffffff;
+                font-size: 12px;
+                padding: 12px 10px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .adjustment-page .table-adjustment tbody td {
+                padding: 9px;
+                font-size: 12px;
+                vertical-align: middle;
+                color: #34443a;
+            }
+
+            .adjustment-page .table-adjustment tbody tr:nth-child(even) {
+                background: #f3f7f3;
+            }
+
+            .adjustment-page .table-adjustment .form-control {
+                min-width: 85px;
+                height: 36px;
+                font-size: 12px;
+            }
+
+            .adjustment-page .table-adjustment .product-select {
+                min-width: 180px;
+            }
+
+        .adjustment-page .btn-remove {
+            background: #a83232;
+            border: 0;
+            color: white;
+            border-radius: 6px;
+            padding: 7px 11px;
+        }
+
+        /* BUTTONS */
+
+        .adjustment-page .btn {
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 17px;
+        }
+
+        .adjustment-page .btn-gold {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: #173523;
+        }
+
+            .adjustment-page .btn-gold:hover {
+                background: var(--rv-gold-light);
+                color: #092619;
+            }
+
+        .adjustment-page .btn-green {
+            background: var(--rv-green-2);
+            border-color: var(--rv-green-2);
+            color: white;
+        }
+
+            .adjustment-page .btn-green:hover {
+                background: var(--rv-green-dark);
+                color: white;
+            }
+
+        .adjustment-page .btn-danger {
+            background: #a83232;
+            border-color: #a83232;
+        }
+
+        /* SUMMARY */
+
+        .adjustment-page .total-box {
+            background: #f3f7f3;
+            border: 1px solid var(--rv-border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .adjustment-page .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            font-size: 13px;
+            color: #34443a;
+        }
+
+        .adjustment-page .grand-total {
+            border-top: 2px solid var(--rv-gold);
+            margin-top: 8px;
+            padding-top: 13px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--rv-green);
+        }
+
+        .adjustment-page .required {
+            color: #b83232;
+        }
+
+        .adjustment-page .increase {
+            color: #16834c;
+            font-weight: 700;
+        }
+
+        .adjustment-page .decrease {
+            color: #b83232;
+            font-weight: 700;
+        }
+
+        .adjustment-page .stock-info {
+            background: #f3f7f3;
+            border: 1px solid var(--rv-border);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+            .adjustment-page .stock-info strong {
+                display: block;
+                font-size: 19px;
+                color: var(--rv-green);
+                margin-top: 5px;
+            }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+        .adjustment-page {
+            padding: 15px 8px;
+        }
+
+            .adjustment-page .page-title {
+                font-size: 21px;
+            }
+
+            .adjustment-page .card-body {
+                padding: 14px;
+            }
+    }
+
+    @media print {
+        .adjustment-page {
+            background: white;
+        }
+
+            .adjustment-page .no-print {
+                display: none !important;
+            }
+    }
+</style>
+
+
+<section ng-controller="StockAdjustmentController">
+
+    <div class="container-fluid adjustment-page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="row align-items-center mb-4">
+
+            <div class="col-md-8">
+
+                <h3 class="page-title">
+                    <i class="fa fa-balance-scale"></i>
+                    Stock Adjustment Entry
+                </h3>
+
+                <div class="heading-subtitle">
+                    Adjust warehouse inventory for excess, shortage, damage and stock corrections
+                </div>
+
+            </div>
+
+            <!--<div class="col-md-4 text-end">
+                <button class="btn btn-gold"
+                        ng-click="GoToAdjustmentReport()">
+                    <i class="fa fa-list"></i>
+                    Adjustment History
+                </button>
+            </div>-->
+
+        </div>
+
+
+        <!-- ADJUSTMENT DETAILS -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <i class="fa fa-file-text"></i>
+                Adjustment Information
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Adjustment Number</label>
+
+                        {{AdjustmentNo}}
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Adjustment Date <span class="required">*</span></label>
+
+                        {{AdjustmentDate | date:'dd-MMM-yyyy'}}
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Warehouse <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="txtFCode"
+                                ng-options="w.Fcode as w.fname for w in WHList" ng-change="GetStock()">
+
+                            <option value="">Select Warehouse</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Product <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="txtSKU"
+                                ng-options="w.Pid as w.PName for w in PrdList" ng-change="GetStock()">
+
+                            <option value="">Select Product</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Adjustment Type <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="txtAdjType" ng-change="GetStock()">
+
+                            <option value="">Select Type</option>
+                            <option value="Increase">Stock Increase</option>
+                            <option value="Decrease">Stock Decrease</option>
+                            <!--<option value="Correction">Stock Correction</option>-->
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Current Stock</label>
+
+                        {{CurrentStock}}
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Adjustment Quantity</label>
+
+                        <input type="number"
+                               class="form-control"
+                               ng-model="txtAdjQty"
+                               placeholder="Enter Quantity">
+
+                    </div>
+
+
+                    <!--<div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Adjustment Reason <span class="required">*</span></label>
+
+                        <select class="form-select"
+                                ng-model="Adjustment.Reason">
+
+                            <option value="">Select Reason</option>
+                            <option value="Physical Verification">Physical Verification</option>
+                            <option value="Excess Stock">Excess Stock</option>
+                            <option value="Shortage">Stock Shortage</option>
+                            <option value="Damaged">Damaged Products</option>
+                            <option value="Expired">Expired Products</option>
+                            <option value="Missing">Missing Products</option>
+                            <option value="System Correction">System Correction</option>
+                            <option value="Others">Others</option>
+
+                        </select>
+
+                    </div>-->
+
+
+                    <!--<div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Reference Number</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="Adjustment.ReferenceNo"
+                               placeholder="Enter reference number">
+
+                    </div>-->
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="row mb-4 no-print">
+
+            <div class="col-12 text-end">
+
+                <button class="btn btn-secondary"
+                        ng-click="Reset()">
+
+                    <i class="fa fa-refresh"></i>
+                    Reset
+
+                </button>
+
+
+                <button class="btn btn-gold"
+                        ng-click="SaveAdjustment()"
+                        ng-disabled="saving">
+
+                    <i class="fa fa-save"></i>
+
+                    {{saving ? 'Saving...' : 'Save Adjustment'}}
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

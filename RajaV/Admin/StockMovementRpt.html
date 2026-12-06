@@ -1,0 +1,1090 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU - STOCK MOVEMENT REPORTS
+       PREMIUM GREEN & GOLD THEME
+    ========================================= */
+
+    .stock-report-page {
+        --rv-green: #123e2c;
+        --rv-green-dark: #092619;
+        --rv-green-2: #174a34;
+        --rv-gold: #d6b76d;
+        --rv-gold-light: #ead8a5;
+        --rv-cream: #fffdf5;
+        --rv-border: #dce5dc;
+        min-height: 100vh;
+        padding: 25px 15px;
+        background: var(--rv-green);
+        font-family: var(--rv-serif, 'Poppins', Arial, sans-serif);
+    }
+
+        .stock-report-page .page-title {
+            color: var(--rv-cream);
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+            .stock-report-page .page-title i {
+                color: var(--rv-gold);
+                margin-right: 10px;
+            }
+
+        .stock-report-page .heading-subtitle {
+            color: #c8d8cc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+
+        .stock-report-page .card {
+            border: 1px solid rgba(214,183,109,.25);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,.13);
+        }
+
+        .stock-report-page .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--rv-gold);
+        }
+
+        .stock-report-page .card-body {
+            padding: 20px;
+        }
+
+        /* TABS */
+
+        .stock-report-page .report-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 2px solid var(--rv-gold);
+            padding: 0 0 12px;
+            margin-bottom: 20px;
+        }
+
+        .stock-report-page .report-tab {
+            border: 1px solid rgba(214,183,109,.6);
+            background: #ffffff;
+            color: var(--rv-green);
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .stock-report-page .report-tab:hover {
+                background: var(--rv-gold-light);
+            }
+
+            .stock-report-page .report-tab.active {
+                background: var(--rv-gold);
+                color: var(--rv-green-dark);
+                border-color: var(--rv-gold);
+                box-shadow: 0 3px 8px rgba(0,0,0,.15);
+            }
+
+            .stock-report-page .report-tab i {
+                margin-right: 7px;
+            }
+
+        /* FILTERS */
+
+        .stock-report-page label {
+            display: block;
+            color: var(--rv-green);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .stock-report-page .form-control,
+        .stock-report-page .form-select {
+            width: 100%;
+            height: 41px;
+            border: 1px solid var(--rv-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: #26372d;
+            padding: 8px 10px;
+        }
+
+            .stock-report-page .form-control:focus,
+            .stock-report-page .form-select:focus {
+                border-color: var(--rv-gold);
+                box-shadow: 0 0 0 3px rgba(214,183,109,.2);
+            }
+
+        .stock-report-page .form-group {
+            margin-bottom: 15px;
+        }
+
+        /* TABLE */
+
+        .stock-report-page .table-responsive {
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .stock-report-page .table-report {
+            width: 100%;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+
+            .stock-report-page .table-report thead th {
+                background: var(--rv-green-2);
+                color: #ffffff;
+                font-size: 12px;
+                padding: 12px 10px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .stock-report-page .table-report tbody td {
+                padding: 10px 9px;
+                font-size: 12px;
+                vertical-align: middle;
+                color: #34443a;
+            }
+
+            .stock-report-page .table-report tbody tr:nth-child(even) {
+                background: #f3f7f3;
+            }
+
+            .stock-report-page .table-report tbody tr:hover {
+                background: #fff8e7;
+            }
+
+        /* SUMMARY */
+
+        .stock-report-page .summary-card {
+            background: #ffffff;
+            border: 1px solid rgba(214,183,109,.4);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 90px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.10);
+            margin-bottom: 18px;
+        }
+
+        .stock-report-page .summary-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            border-radius: 9px;
+            background: var(--rv-green-2);
+            color: var(--rv-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stock-report-page .summary-info small {
+            display: block;
+            color: #758278;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stock-report-page .summary-info strong {
+            display: block;
+            color: var(--rv-green);
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: 3px;
+        }
+
+        /* BADGES */
+
+        .stock-report-page .badge-in {
+            background: #d9f2e2;
+            color: #16834c;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .stock-report-page .badge-out {
+            background: #fbe0e0;
+            color: #b83232;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .stock-report-page .badge-adjust {
+            background: #fff0c9;
+            color: #8a6416;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .stock-report-page .increase {
+            color: #16834c;
+            font-weight: 700;
+        }
+
+        .stock-report-page .decrease {
+            color: #b83232;
+            font-weight: 700;
+        }
+
+        /* BUTTONS */
+
+        .stock-report-page .btn {
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 17px;
+        }
+
+        .stock-report-page .btn-gold {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: #173523;
+        }
+
+            .stock-report-page .btn-gold:hover {
+                background: var(--rv-gold-light);
+                color: #092619;
+            }
+
+        .stock-report-page .btn-green {
+            background: var(--rv-green-2);
+            border-color: var(--rv-green-2);
+            color: white;
+        }
+
+            .stock-report-page .btn-green:hover {
+                background: var(--rv-green-dark);
+                color: white;
+            }
+
+        .stock-report-page .btn-reset {
+            background: #6c757d;
+            border-color: #6c757d;
+            color: #ffffff;
+        }
+
+        .stock-report-page .required {
+            color: #b83232;
+        }
+
+        .stock-report-page .empty-message {
+            text-align: center;
+            padding: 25px !important;
+            color: #7b897f !important;
+        }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+        .stock-report-page {
+            padding: 15px 8px;
+        }
+
+            .stock-report-page .page-title {
+                font-size: 21px;
+            }
+
+            .stock-report-page .card-body {
+                padding: 14px;
+            }
+
+            .stock-report-page .report-tab {
+                flex: 1 1 100%;
+                text-align: left;
+            }
+    }
+
+    @media print {
+        .stock-report-page {
+            background: white;
+        }
+
+            .stock-report-page .no-print {
+                display: none !important;
+            }
+
+            .stock-report-page .card {
+                box-shadow: none;
+            }
+    }
+</style>
+
+
+<section ng-controller="StockMovementReportController">
+
+    <div class="container-fluid stock-report-page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="row align-items-center mb-4">
+
+            <div class="col-md-8">
+
+                <h3 class="page-title">
+                    <i class="fa fa-bar-chart"></i>
+                    Stock Movement Reports
+                </h3>
+
+                <div class="heading-subtitle">
+                    View warehouse stock inward, outward and adjustment transaction history
+                </div>
+
+            </div>
+
+            <!--<div class="col-md-4 text-end no-print">
+
+                <button class="btn btn-gold"
+                        ng-click="PrintReport()">
+
+                    <i class="fa fa-print"></i>
+                    Print Report
+
+                </button>
+
+            </div>-->
+
+        </div>
+
+
+        <!-- REPORT TABS -->
+
+        <div class="report-tabs no-print">
+
+            <button type="button"
+                    class="report-tab"
+                    ng-class="{'active': activeTab == 'INWARD'}"
+                    ng-click="ChangeTab('INWARD')">
+
+                <i class="fa fa-arrow-circle-down"></i>
+                Stock Inward Report
+
+            </button>
+
+            <button type="button"
+                    class="report-tab"
+                    ng-class="{'active': activeTab == 'OUTWARD'}"
+                    ng-click="ChangeTab('OUTWARD')">
+
+                <i class="fa fa-arrow-circle-up"></i>
+                Stock Outward Report
+
+            </button>
+
+            <button type="button"
+                    class="report-tab"
+                    ng-class="{'active': activeTab == 'ADJUSTMENT'}"
+                    ng-click="ChangeTab('ADJUSTMENT')">
+
+                <i class="fa fa-balance-scale"></i>
+                Stock Adjustment Report
+
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             STOCK INWARD REPORT
+        ====================================== -->
+
+        <div ng-show="activeTab == 'INWARD'">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa fa-arrow-circle-down"></i>
+                    Stock Inward Report
+                </div>
+
+                <div class="card-body">
+
+                    <!-- FILTERS -->
+
+                    <div class="row">
+
+                        <div class="col-lg-2 col-md-4 form-group">
+                            <label>From Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="InwardFilter.FromDate">
+                        </div>
+
+                        <div class="col-lg-2 col-md-4 form-group">
+                            <label>To Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="InwardFilter.ToDate">
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 form-group">
+                            <label>Warehouse</label>
+                            <select class="form-select"
+                                    ng-model="InwardFilter.FCode"
+                                    ng-options="w.FCode as w.FName for w in WHList">
+                                <option value="">All Warehouses</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 form-group">
+                            <label>Product</label>
+                            <select class="form-select"
+                                    ng-model="InwardFilter.SKU"
+                                    ng-options="p.SKU as p.PName for p in PrdList">
+                                <option value="">All Products</option>
+                            </select>
+                        </div>
+
+                        <!--<div class="col-lg-2 col-md-6 form-group">
+                            <label>Search</label>
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="InwardFilter.Search"
+                                   placeholder="Inward No / SKU">
+                        </div>-->
+
+                    </div>
+
+
+                    <div class="row mb-3 no-print">
+
+                        <div class="col-12 text-end">
+
+                            <button class="btn btn-secondary"
+                                    ng-click="ResetFilter('INWARD')">
+
+                                <i class="fa fa-refresh"></i>
+                                Reset
+
+                            </button>
+
+                            <button class="btn btn-green"
+                                    ng-click="GetInwardReport()">
+
+                                <i class="fa fa-search"></i>
+                                Search
+
+                            </button>
+
+                            <button class="btn btn-gold"
+                                    ng-click="ExportReport('INWARD')">
+
+                                <i class="fa fa-file-excel-o"></i>
+                                Export Excel
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUMMARY -->
+
+                    <!--<div class="row">
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+
+                                <div class="summary-icon">
+                                    <i class="fa fa-file-text"></i>
+                                </div>
+
+                                <div class="summary-info">
+                                    <small>Total Inward Entries</small>
+                                    <strong>{{InwardSummary.TotalEntries || 0}}</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+
+                                <div class="summary-icon">
+                                    <i class="fa fa-cubes"></i>
+                                </div>
+
+                                <div class="summary-info">
+                                    <small>Total Products</small>
+                                    <strong>{{InwardSummary.TotalProducts || 0}}</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+
+                                <div class="summary-icon">
+                                    <i class="fa fa-plus-circle"></i>
+                                </div>
+
+                                <div class="summary-info">
+                                    <small>Total Inward Quantity</small>
+                                    <strong>{{InwardSummary.TotalQty || 0}}</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+
+                                <div class="summary-icon">
+                                    <i class="fa fa-rupee"></i>
+                                </div>
+
+                                <div class="summary-info">
+                                    <small>Total Inward Value</small>
+                                    <strong>₹ {{InwardSummary.TotalValue || 0 | number:2}}</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>-->
+
+
+                    <!-- INWARD TABLE -->
+
+                    <div class="table-responsive">
+
+                        <table class="table table-report table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Inward No</th>
+                                    <th>Date</th>
+                                    <th>Warehouse</th>
+                                    <!--<th>Supplier</th>-->
+                                    <th>SKU</th>
+                                    <th>Product Name</th>
+                                    <th>Qty</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr ng-repeat="item in InwardList | filter:InwardFilter.Search track by $index">
+
+                                    <td class="text-center">{{$index + 1}}</td>
+                                    <td>{{item.RefNo}}</td>
+                                    <td>{{item.Dated | date:'dd-MMM-yyyy'}}</td>
+                                    <td>{{item.FName}}</td>
+                                    <!--<td>{{item.SupplierName}}</td>-->
+                                    <td>{{item.SKU}}</td>
+                                    <td>{{item.PName}}</td>
+                                    <td class="text-end">{{item.Qty}}</td>
+                                    <td class="text-end">{{item.UnitPrice | number:2}}</td>
+                                    <td class="text-end">{{item.TotalAmount | number:2}}</td>
+                                    <td class="text-center">
+                                        <span class="badge-in">{{item.Status || 'Received'}}</span>
+                                    </td>
+
+                                </tr>
+
+                                <tr ng-if="!InwardList.length">
+                                    <td colspan="11" class="empty-message">
+                                        No stock inward records found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             STOCK OUTWARD REPORT
+        ====================================== -->
+
+        <div ng-show="activeTab == 'OUTWARD'">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa fa-arrow-circle-up"></i>
+                    Stock Outward Report
+                </div>
+
+                <div class="card-body">
+
+                    <!-- FILTERS -->
+
+                    <div class="row">
+
+                        <div class="col-lg-2 col-md-4 form-group">
+                            <label>From Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="OutwardFilter.FromDate">
+                        </div>
+
+                        <div class="col-lg-2 col-md-4 form-group">
+                            <label>To Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="OutwardFilter.ToDate">
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 form-group">
+                            <label>Warehouse</label>
+                            <select class="form-select"
+                                    ng-model="OutwardFilter.FCode"
+                                    ng-options="w.FCode as w.FName for w in WHList">
+                                <option value="">All Warehouses</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 form-group">
+                            <label>Product</label>
+                            <select class="form-select"
+                                    ng-model="OutwardFilter.SKU"
+                                    ng-options="p.SKU as p.PName for p in PrdList">
+                                <option value="">All Products</option>
+                            </select>
+                        </div>
+
+                        <!--<div class="col-lg-2 col-md-6 form-group">
+                            <label>Search</label>
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="OutwardFilter.Search"
+                                   placeholder="Outward No / SKU">
+                        </div>-->
+
+                    </div>
+
+
+                    <div class="row mb-3 no-print">
+
+                        <div class="col-12 text-end">
+
+                            <button class="btn btn-secondary"
+                                    ng-click="ResetFilter('OUTWARD')">
+
+                                <i class="fa fa-refresh"></i>
+                                Reset
+
+                            </button>
+
+                            <button class="btn btn-green"
+                                    ng-click="GetOutwardReport()">
+
+                                <i class="fa fa-search"></i>
+                                Search
+
+                            </button>
+
+                            <button class="btn btn-gold"
+                                    ng-click="ExportReport('OUTWARD')">
+
+                                <i class="fa fa-file-excel-o"></i>
+                                Export Excel
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUMMARY -->
+
+                    <!--<div class="row">
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-file-text"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Outward Entries</small>
+                                    <strong>{{OutwardSummary.TotalEntries || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-cubes"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Products</small>
+                                    <strong>{{OutwardSummary.TotalProducts || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-minus-circle"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Outward Quantity</small>
+                                    <strong>{{OutwardSummary.TotalQty || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-rupee"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Outward Value</small>
+                                    <strong>₹ {{OutwardSummary.TotalValue || 0 | number:2}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>-->
+
+
+                    <!-- OUTWARD TABLE -->
+
+                    <div class="table-responsive">
+
+                        <table class="table table-report table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Outward No</th>
+                                    <th>Date</th>
+                                    <th>Warehouse</th>
+                                    <th>Issued To</th>
+                                    <th>SKU</th>
+                                    <th>Product Name</th>
+                                    <th>Qty</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr ng-repeat="item in OutwardList | filter:OutwardFilter.Search track by $index">
+
+                                    <td class="text-center">{{$index + 1}}</td>
+                                    <td>{{item.RefNo}}</td>
+                                    <td>{{item.Dated | date:'dd-MMM-yyyy'}}</td>
+                                    <td>{{item.FName}}</td>
+                                    <td>{{item.IssuedTo}}</td>
+                                    <td>{{item.SKU}}</td>
+                                    <td>{{item.PName}}</td>
+                                    <td class="text-end">{{item.Qty}}</td>
+                                    <td class="text-end">{{item.UnitPrice | number:2}}</td>
+                                    <td class="text-end">{{item.TotalAmount | number:2}}</td>
+                                    <td class="text-center">
+                                        <span class="badge-out">{{item.Status || 'Issued'}}</span>
+                                    </td>
+
+                                </tr>
+
+                                <tr ng-if="!OutwardList.length">
+                                    <td colspan="11" class="empty-message">
+                                        No stock outward records found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             STOCK ADJUSTMENT REPORT
+        ====================================== -->
+
+        <div ng-show="activeTab == 'ADJUSTMENT'">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <i class="fa fa-balance-scale"></i>
+                    Stock Adjustment Report
+                </div>
+
+                <div class="card-body">
+
+                    <!-- FILTERS -->
+
+                    <div class="row">
+
+                        <div class="col-lg-2 col-md-4 form-group">
+                            <label>From Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="AdjustmentFilter.FromDate">
+                        </div>
+
+                        <div class="col-lg-2 col-md-4 form-group">
+                            <label>To Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="AdjustmentFilter.ToDate">
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 form-group">
+                            <label>Warehouse</label>
+                            <select class="form-select"
+                                    ng-model="AdjustmentFilter.FCode"
+                                    ng-options="w.FCode as w.FName for w in WHList">
+                                <option value="">All Warehouses</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-2 col-md-6 form-group">
+                            <label>Adjustment Type</label>
+                            <select class="form-select"
+                                    ng-model="AdjustmentFilter.AdjType">
+                                <option value="">All Types</option>
+                                <option value="Increase">Increase</option>
+                                <option value="Decrease">Decrease</option>
+                            </select>
+                        </div>
+
+                        <!--<div class="col-lg-3 col-md-6 form-group">
+                            <label>Search</label>
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="AdjustmentFilter.Search"
+                                   placeholder="Adjustment No / SKU">
+                        </div>-->
+
+                    </div>
+
+
+                    <div class="row mb-3 no-print">
+
+                        <div class="col-12 text-end">
+
+                            <button class="btn btn-secondary"
+                                    ng-click="ResetFilter('ADJUSTMENT')">
+
+                                <i class="fa fa-refresh"></i>
+                                Reset
+
+                            </button>
+
+                            <button class="btn btn-green"
+                                    ng-click="GetAdjustmentReport()">
+
+                                <i class="fa fa-search"></i>
+                                Search
+
+                            </button>
+
+                            <button class="btn btn-gold"
+                                    ng-click="ExportReport('ADJUSTMENT')">
+
+                                <i class="fa fa-file-excel-o"></i>
+                                Export Excel
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUMMARY -->
+
+                    <!--<div class="row">
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-file-text"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Adjustments</small>
+                                    <strong>{{AdjustmentSummary.TotalEntries || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-plus-circle"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Increased Qty</small>
+                                    <strong>{{AdjustmentSummary.IncreaseQty || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-minus-circle"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Total Decreased Qty</small>
+                                    <strong>{{AdjustmentSummary.DecreaseQty || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fa fa-balance-scale"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <small>Net Adjustment</small>
+                                    <strong>{{AdjustmentSummary.NetQty || 0}}</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>-->
+
+
+                    <!-- ADJUSTMENT TABLE -->
+
+                    <div class="table-responsive">
+
+                        <table class="table table-report table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Adjustment No</th>
+                                    <th>Date</th>
+                                    <th>Warehouse</th>
+                                    <th>SKU</th>
+                                    <th>Product Name</th>
+                                    <th>Adjustment Type</th>
+                                    <!--<th>Current Stock</th>
+                                    <th>Adjustment Qty</th>
+                                    <th>Final Stock</th>
+                                    <th>Reference No</th>-->
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr ng-repeat="item in AdjustmentList | filter:AdjustmentFilter.Search track by $index">
+
+                                    <td class="text-center">{{$index + 1}}</td>
+                                    <td>{{item.RefNo}}</td>
+                                    <td>{{item.Dated | date:'dd-MMM-yyyy'}}</td>
+                                    <td>{{item.FName}}</td>
+                                    <td>{{item.SKU}}</td>
+                                    <td>{{item.PName}}</td>
+
+                                    <td class="text-center">
+
+                                        <span ng-class="item.AdjType == 'Increase' ? 'badge-in' : 'badge-out'">
+                                            {{item.AdjType}}
+                                        </span>
+
+                                    </td>
+
+                                    <!--<td class="text-end">{{item.CurrentStock}}</td>
+
+                                    <td class="text-end"
+                                        ng-class="item.AdjType == 'Increase' ? 'increase' : 'decrease'">
+
+                                        {{item.AdjType == 'Increase' ? '+' : '-'}}{{item.AdjQty}}
+
+                                    </td>
+
+                                    <td class="text-end">{{item.FinalStock}}</td>
+                                    <td>{{item.ReferenceNo}}</td>-->
+
+                                </tr>
+
+                                <tr ng-if="!AdjustmentList.length">
+                                    <td colspan="11" class="empty-message">
+                                        No stock adjustment records found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

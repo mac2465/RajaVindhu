@@ -1,0 +1,482 @@
+﻿<style>
+        /*==================================================
+        RAJAVINDHU SALES REPORT
+    ==================================================*/
+
+        body {
+            background: var(--rv-green);
+            font-family: var(--rv-serif);
+        }
+
+        /*=========================================
+        PAGE TITLE
+    =========================================*/
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--rv-cream);
+            margin-bottom: 0;
+        }
+
+            .page-title i {
+                color: var(--rv-gold-2);
+                margin-right: 8px;
+            }
+
+        /*=========================================
+        CARD
+    =========================================*/
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-weight: 600;
+            font-size: 16px;
+            padding: 12px 18px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /*=========================================
+        SUMMARY CARDS
+    =========================================*/
+
+        .summary-card {
+            color: var(--rv-cream);
+            border-radius: 10px;
+            transition: .3s;
+            overflow: hidden;
+        }
+
+            .summary-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 18px rgba(0,0,0,.18);
+            }
+
+            .summary-card .card-body {
+                padding: 25px;
+            }
+
+            .summary-card .title {
+                font-size: 14px;
+                text-transform: uppercase;
+                opacity: .9;
+                margin-bottom: 8px;
+            }
+
+            .summary-card .count {
+                font-size: 32px;
+                font-weight: bold;
+            }
+
+        .bg-orders {
+            background: linear-gradient(145deg, #0c2b1a, #06190f);border:1px solid var(--rv-line-strong);
+        }
+
+        .bg-customers {
+            background: linear-gradient(145deg, #0c2b1a, #06190f);border:1px solid var(--rv-line-strong);
+        }
+
+        .bg-qty {
+            background: linear-gradient(145deg, #0c2b1a, #06190f);border:1px solid var(--rv-line-strong);
+        }
+
+        .bg-amount {
+            background: linear-gradient(145deg, #0c2b1a, #06190f);border:1px solid var(--rv-line-strong);
+        }
+
+        /*=========================================
+        FILTERS
+    =========================================*/
+
+        label {
+            font-weight: 600;
+            color: var(--rv-cream);
+            margin-bottom: 6px;
+        }
+
+
+
+        label {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            border: 1px solid var(--rv-line);
+            height: 42px;
+            font-size: 14px;
+        }
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: var(--rv-gold);
+                box-shadow: 0 0 0 .2rem rgba(201,163,58,.35);
+            }
+
+        /*=========================================
+        BUTTONS
+    =========================================*/
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-success {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+        }
+
+            .btn-success:hover {
+                background: var(--rv-gold);
+            }
+
+        .btn-danger:hover {
+            background: var(--rv-danger-bg);
+        }
+
+        .btn-secondary:hover {
+            background: var(--rv-surface-2);
+        }
+
+        /*=========================================
+        TABLE
+    =========================================*/
+
+        .table-report {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+
+            .table-report thead {
+                background: var(--rv-green-2);
+                color: var(--rv-cream);
+            }
+
+                .table-report thead th {
+                    text-align: center;
+                    vertical-align: middle;
+                    font-size: 14px;
+                    padding: 12px;
+                }
+
+            .table-report tbody td {
+                vertical-align: middle;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .table-report tbody tr:nth-child(even) {
+                background: var(--rv-surface);
+            }
+
+            .table-report tbody tr:hover {
+                background: var(--rv-surface);
+            }
+
+            .table-report tfoot {
+                background: var(--rv-gold-tint);
+                font-weight: bold;
+            }
+
+                .table-report tfoot th {
+                    padding: 12px;
+                }
+
+        /*=========================================
+        BADGES
+    =========================================*/
+
+        .badge {
+            padding: 7px 12px;
+            font-size: 12px;
+            border-radius: 20px;
+        }
+
+        .bg-success {
+            background: var(--rv-gold) !important;
+        }
+
+        .bg-warning {
+            color: var(--rv-cream) !important;
+        }
+
+        .bg-danger {
+            background: var(--rv-danger-bg) !important;
+        }
+
+        /*=========================================
+        TEXT
+    =========================================*/
+
+        .text-success {
+            font-weight: bold;
+        }
+
+        .text-end {
+            text-align: right !important;
+        }
+
+        /*=========================================
+        EXPORT BUTTONS
+    =========================================*/
+
+        .export-btn {
+            min-width: 140px;
+        }
+
+        /*=========================================
+        RESPONSIVE
+    =========================================*/
+
+        @media(max-width:992px) {
+
+            .page-title {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .summary-card {
+                margin-bottom: 15px;
+            }
+
+            .table-report {
+                font-size: 13px;
+            }
+
+            .btn {
+                margin-top: 8px;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .card-body {
+                padding: 15px;
+            }
+
+            .summary-card .count {
+                font-size: 24px;
+            }
+
+            .table-responsive {
+                border-radius: 10px;
+            }
+
+            .page-title {
+                text-align: center;
+            }
+        }
+
+        /*=========================================
+        SCROLLBAR
+    =========================================*/
+
+        .table-responsive::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: var(--rv-gold);
+            border-radius: 10px;
+        }
+
+        .table-responsive::-webkit-scrollbar-track {
+            background: var(--rv-surface);
+        }
+</style>
+<section ng-app="AdminApp">
+    <section ng-controller="ProductsController">
+        <div class="container-fluid">
+
+            <!-- Page Heading -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <h3 class="page-title">
+                        <i class="fa fa-bar-chart"></i>
+                        Products Report
+                    </h3>
+                </div>
+
+                
+
+            </div>
+
+            <!-- Summary -->
+
+            
+
+            <!-- Filters -->
+
+            
+
+            <!-- Report -->
+
+            <div class="card shadow-sm">
+
+                <!--<div class="card-header">
+
+                    Sales Details
+
+                </div>-->
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover table-report">
+
+                        <thead>
+                            <tr>
+
+                                <th colspan="11">Sales Details</th>
+                            </tr>
+
+                            <tr>
+
+                                <th>S.No</th>
+
+                                <th>Invoice</th>
+
+                                <th>Date</th>
+
+                                <th>Customer</th>
+
+                                <th>Mobile</th>
+
+                                <th>Email</th>
+
+                                <th>Pincode</th>
+
+                                <th>Payment</th>
+
+                                <th>Status</th>
+
+                                <th class="text-end">Qty</th>
+
+                                <th class="text-end">Amount</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr ng-repeat="item in PrdcList">
+
+                                <td>{{$index+1}}</td>
+
+                                <td>{{item.BillNo}}</td>
+
+                                <td>{{item.BillDate}}</td>
+
+                                <td>{{item.Name}}</td>
+
+                                <td>{{item.Mobile}}</td>
+
+                                <td>{{item.Email}}</td>
+
+                                <td>{{item.PinCode}}</td>
+
+                                <td>{{item.MOP}}</td>
+
+                                <td>
+
+                                    <span class="badge bg-success"
+                                          ng-if="item.Status=='Delivered'">
+
+                                        Delivered
+
+                                    </span>
+
+                                    <span class="badge bg-warning text-dark"
+                                          ng-if="item.Status=='Pending'">
+
+                                        Pending
+
+                                    </span>
+
+                                    <span class="badge bg-danger"
+                                          ng-if="item.Status=='Cancelled'">
+
+                                        Cancelled
+
+                                    </span>
+
+                                </td>
+
+                                <td class="text-end">
+
+                                    {{item.TotQty}}
+
+                                </td>
+
+                                <td class="text-end fw-bold text-success">
+
+                                    ₹ {{item.TotValue | number:2}}
+
+                                </td>
+
+                            </tr>
+
+                            <tr ng-if="SalesReport.length==0">
+
+                                <td colspan="11"
+                                    class="text-center text-danger">
+
+                                    No Records Found
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                        <tfoot>
+
+                            <tr class="table-success">
+
+                                <th colspan="9" class="text-end">
+
+                                    Grand Total
+
+                                </th>
+
+                                <th class="text-end">
+
+                                    {{Summary[0].TotalQty}}
+
+                                </th>
+
+                                <th class="text-end">
+
+                                    ₹ {{Summary[0].TotalAmount | number:2}}
+
+                                </th>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+</section>

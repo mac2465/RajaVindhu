@@ -1,0 +1,629 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU - STOCK LEVEL REPORT
+       PREMIUM GREEN & GOLD THEME
+    ========================================= */
+
+    .adjustment-page {
+        --rv-green: #123e2c;
+        --rv-green-dark: #092619;
+        --rv-green-2: #174a34;
+        --rv-gold: #d6b76d;
+        --rv-gold-light: #ead8a5;
+        --rv-cream: #fffdf5;
+        --rv-border: #dce5dc;
+        min-height: 100vh;
+        padding: 25px 15px;
+        background: var(--rv-green);
+        font-family: var(--rv-serif, 'Poppins', Arial, sans-serif);
+    }
+
+        /* PAGE HEADING */
+
+        .adjustment-page .page-title {
+            color: var(--rv-cream);
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+            .adjustment-page .page-title i {
+                color: var(--rv-gold);
+                margin-right: 10px;
+            }
+
+        .adjustment-page .heading-subtitle {
+            color: #c8d8cc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+
+        .adjustment-page .card {
+            border: 1px solid rgba(214,183,109,.25);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,.13);
+        }
+
+        .adjustment-page .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--rv-gold);
+        }
+
+        .adjustment-page .card-body {
+            padding: 20px;
+        }
+
+        /* FORM */
+
+        .adjustment-page label {
+            display: block;
+            color: var(--rv-green);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .adjustment-page .form-control,
+        .adjustment-page .form-select {
+            width: 100%;
+            height: 41px;
+            border: 1px solid var(--rv-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: #26372d;
+            padding: 8px 10px;
+        }
+
+            .adjustment-page .form-control:focus,
+            .adjustment-page .form-select:focus {
+                border-color: var(--rv-gold);
+                box-shadow: 0 0 0 3px rgba(214,183,109,.2);
+            }
+
+        .adjustment-page .form-group {
+            margin-bottom: 17px;
+        }
+
+        /* TABLE */
+
+        .adjustment-page .table-responsive {
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .adjustment-page .table-adjustment {
+            width: 100%;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+
+            .adjustment-page .table-adjustment thead th {
+                background: var(--rv-green-2);
+                color: #ffffff;
+                font-size: 12px;
+                padding: 12px 10px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .adjustment-page .table-adjustment tbody td {
+                padding: 11px 9px;
+                font-size: 12px;
+                vertical-align: middle;
+                color: #34443a;
+            }
+
+            .adjustment-page .table-adjustment tbody tr:nth-child(even) {
+                background: #f3f7f3;
+            }
+
+        /* STATUS */
+
+        .adjustment-page .stock-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .adjustment-page .stock-in {
+            background: #e2f4e8;
+            color: #16834c;
+        }
+
+        .adjustment-page .stock-low {
+            background: #fff2d5;
+            color: #a56a00;
+        }
+
+        .adjustment-page .stock-out {
+            background: #fde6e6;
+            color: #b83232;
+        }
+
+        /* SUMMARY */
+
+        .adjustment-page .summary-box {
+            background: #f3f7f3;
+            border: 1px solid var(--rv-border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+            .adjustment-page .summary-box small {
+                display: block;
+                color: #65796a;
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+
+            .adjustment-page .summary-box strong {
+                font-size: 23px;
+                color: var(--rv-green);
+                font-weight: 800;
+            }
+
+            .adjustment-page .summary-box i {
+                color: var(--rv-gold);
+                margin-right: 6px;
+            }
+
+        /* BUTTONS */
+
+        .adjustment-page .btn {
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 17px;
+        }
+
+        .adjustment-page .btn-gold {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: #173523;
+        }
+
+            .adjustment-page .btn-gold:hover {
+                background: var(--rv-gold-light);
+                color: #092619;
+            }
+
+        .adjustment-page .btn-green {
+            background: var(--rv-green-2);
+            border-color: var(--rv-green-2);
+            color: white;
+        }
+
+            .adjustment-page .btn-green:hover {
+                background: var(--rv-green-dark);
+                color: white;
+            }
+
+        .adjustment-page .required {
+            color: #b83232;
+        }
+
+        .adjustment-page .stock-qty {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--rv-green);
+        }
+
+        .adjustment-page .no-stock {
+            color: #b83232;
+        }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+        .adjustment-page {
+            padding: 15px 8px;
+        }
+
+            .adjustment-page .page-title {
+                font-size: 21px;
+            }
+
+            .adjustment-page .card-body {
+                padding: 14px;
+            }
+    }
+
+    @media print {
+        .adjustment-page {
+            background: white;
+        }
+
+            .adjustment-page .no-print {
+                display: none !important;
+            }
+
+            .adjustment-page .card {
+                box-shadow: none;
+            }
+    }
+</style>
+
+
+<section ng-controller="StockLevelController">
+
+    <div class="container-fluid adjustment-page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="row align-items-center mb-4">
+
+            <div class="col-md-8">
+
+                <h3 class="page-title">
+                    <i class="fa fa-cubes"></i>
+                    Stock Level Report
+                </h3>
+
+                <div class="heading-subtitle">
+                    Monitor warehouse inventory, available stock and minimum stock levels
+                </div>
+
+            </div>
+
+            <!--<div class="col-md-4 text-end no-print">
+
+                <button class="btn btn-gold"
+                        ng-click="PrintReport()">
+
+                    <i class="fa fa-print"></i>
+                    Print
+
+                </button>
+
+                <button class="btn btn-green"
+                        ng-click="ExportExcel()">
+
+                    <i class="fa fa-file-excel-o"></i>
+                    Excel
+
+                </button>
+
+            </div>-->
+
+        </div>
+
+
+        <!-- FILTER INFORMATION -->
+
+        <!--<div class="card">
+
+            <div class="card-header">
+
+                <i class="fa fa-filter"></i>
+                Stock Level Filters
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Warehouse</label>
+
+                        <select class="form-select"
+                                ng-model="txtFCode"
+                                ng-options="w.Fcode as w.fname for w in WHList"
+                                ng-change="GetStockLevel()">
+
+                            <option value="">All Warehouses</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Product</label>
+
+                        <select class="form-select"
+                                ng-model="txtSKU"
+                                ng-options="p.Pid as p.PName for p in PrdList"
+                                ng-change="GetStockLevel()">
+
+                            <option value="">All Products</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Stock Status</label>
+
+                        <select class="form-select"
+                                ng-model="txtStatus">
+
+                            <option value="">All Status</option>
+                            <option value="In Stock">In Stock</option>
+                            <option value="Low Stock">Low Stock</option>
+                            <option value="Out of Stock">Out of Stock</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6 form-group">
+
+                        <label>Search SKU / Product</label>
+
+                        <input type="text"
+                               class="form-control"
+                               ng-model="txtSearch"
+                               placeholder="Search product...">
+
+                    </div>
+
+                </div>
+
+
+                <div class="row no-print">
+
+                    <div class="col-12 text-end">
+
+                        <button class="btn btn-secondary"
+                                ng-click="ResetFilter()">
+
+                            <i class="fa fa-refresh"></i>
+                            Reset
+
+                        </button>
+
+                        <button class="btn btn-gold"
+                                ng-click="GetStockLevel()">
+
+                            <i class="fa fa-search"></i>
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>-->
+
+
+        <!-- STOCK SUMMARY -->
+
+        <!--<div class="row">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="summary-box">
+
+                    <small>
+                        <i class="fa fa-cubes"></i>
+                        Total Products
+                    </small>
+
+                    <strong>{{FilteredStock.length}}</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="summary-box">
+
+                    <small>
+                        <i class="fa fa-check-circle"></i>
+                        In Stock
+                    </small>
+
+                    <strong>{{GetStatusCount('In Stock')}}</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="summary-box">
+
+                    <small>
+                        <i class="fa fa-exclamation-triangle"></i>
+                        Low Stock
+                    </small>
+
+                    <strong>{{GetStatusCount('Low Stock')}}</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="summary-box">
+
+                    <small>
+                        <i class="fa fa-times-circle"></i>
+                        Out of Stock
+                    </small>
+
+                    <strong>{{GetStatusCount('Out of Stock')}}</strong>
+
+                </div>
+
+            </div>
+
+        </div>-->
+
+
+        <!-- STOCK LEVEL DETAILS -->
+
+        <div class="card">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+
+                <span>
+                    <i class="fa fa-list"></i>
+                    Warehouse Stock Details
+                </span>
+
+                <span>
+                    <small>
+                        Products: {{FilteredStock.length}}
+                    </small>
+                </span>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-adjustment"
+                           id="StockLevelTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>S.No</th>
+                                <th>Warehouse</th>
+                                <th>Product Name</th>
+                                <th>SKU / Code</th>
+                                <!--<th>Category</th>-->
+                                <!--<th>Opening Stock</th>-->
+                                <th>Stock Inward</th>
+                                <th>Stock Outward</th>
+                                <th>Adjusted Stock In</th>
+                                <th>Adjusted Stock Out</th>
+                                <th>Available Stock</th>
+                                <!--<th>Min. Stock</th>
+                                <th>Max. Stock</th>-->
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr ng-repeat="item in StockList |
+                                filter:txtSearch |
+                                filter:{Status:txtStatus} as FilteredStock track by $index">
+
+                                <td class="text-center">
+                                    {{$index+1}}
+                                </td>
+
+                                <td>{{item.FName}}</td>
+
+                                <td>{{item.PName}}</td>
+
+                                <td>{{item.SKU}}</td>
+
+                                <!--<td>{{item.Category}}</td>-->
+
+                                <!--<td class="text-end">
+                                    {{item.OpeningStock}}
+                                </td>-->
+
+                                <td class="text-end">
+                                    {{item.Inward}}
+                                </td>
+
+                                <td class="text-end">
+                                    {{item.Outward}}
+                                </td>
+
+                                <td class="text-end">
+                                    {{item.AdjIn}}
+                                </td>
+
+                                <td class="text-end">
+                                    {{item.AdjOut}}
+                                </td>
+
+                                <td class="text-end">
+
+                                    <strong class="stock-qty"
+                                            ng-class="item.Balance<=0 ?
+                                            'no-stock':''">
+
+                                        {{item.Balance}}
+
+                                    </strong>
+
+                                </td>
+
+                                <!--<td class="text-end">
+                                    {{item.MinStock}}
+                                </td>
+
+                                <td class="text-end">
+                                    {{item.MaxStock}}
+                                </td>-->
+
+                                <td class="text-center">
+
+                                    <span class="stock-badge"
+                                          ng-class="{
+                                            'stock-in':item.Status=='In Stock',
+                                            'stock-low':item.Status=='Low Stock',
+                                            'stock-out':item.Status=='Out of Stock'
+                                          }">
+
+                                        {{GetStockStatus(item)}}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr ng-if="FilteredStock.length==0">
+
+                                <td colspan="13" class="text-center">
+
+                                    No stock records found
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

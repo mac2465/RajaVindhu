@@ -1,0 +1,913 @@
+﻿
+<style>
+    /* =========================================
+       RAJAVINDHU SALES REPORT - PREMIUM THEME
+    ========================================= */
+
+    .sales-report {
+        --rv-green: #123e2c;
+        --rv-green-dark: #092619;
+        --rv-green-2: #174a34;
+        --rv-gold: #d6b76d;
+        --rv-gold-light: #ead8a5;
+        --rv-cream: #fffdf5;
+        --rv-surface: #f7f9f6;
+        --rv-border: #dce5dc;
+        --rv-danger: #b83232;
+        min-height: 100vh;
+        padding: 25px 15px;
+        background: var(--rv-green);
+        font-family: var(--rv-serif, 'Poppins', Arial, sans-serif);
+    }
+
+        /* =========================================
+       PAGE HEADING
+    ========================================= */
+
+        .sales-report .page-title {
+            color: var(--rv-cream);
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 0;
+            letter-spacing: .4px;
+        }
+
+            .sales-report .page-title i {
+                color: var(--rv-gold);
+                margin-right: 10px;
+            }
+
+        .sales-report .heading-subtitle {
+            color: #c8d8cc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* =========================================
+       COMMON CARDS
+    ========================================= */
+
+        .sales-report .card {
+            border: 1px solid rgba(214,183,109,.25);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,.13);
+        }
+
+        .sales-report .card-header {
+            background: var(--rv-green-2);
+            color: var(--rv-cream);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px 20px;
+            border-bottom: 2px solid var(--rv-gold);
+            letter-spacing: .3px;
+        }
+
+        .sales-report .card-body {
+            padding: 20px;
+        }
+
+        /* =========================================
+       SUMMARY CARDS
+    ========================================= */
+
+        .sales-report .summary-card {
+            color: var(--rv-cream);
+            border: 1px solid rgba(214,183,109,.5);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all .3s ease;
+            position: relative;
+            min-height: 125px;
+        }
+
+            .sales-report .summary-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 24px rgba(0,0,0,.25);
+                border-color: var(--rv-gold);
+            }
+
+            .sales-report .summary-card .card-body {
+                padding: 23px 18px;
+            }
+
+            .sales-report .summary-card .title {
+                font-size: 13px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--rv-gold-light);
+                margin-bottom: 10px;
+            }
+
+            .sales-report .summary-card .count {
+                font-size: 30px;
+                font-weight: 700;
+                color: #ffffff;
+                line-height: 1.3;
+                overflow-wrap: anywhere;
+            }
+
+            .sales-report .summary-card .summary-icon {
+                font-size: 28px;
+                color: var(--rv-gold);
+                opacity: .75;
+                margin-bottom: 8px;
+            }
+
+        .sales-report .bg-orders,
+        .sales-report .bg-customers,
+        .sales-report .bg-qty,
+        .sales-report .bg-amount {
+            background: linear-gradient(145deg, #174a34, #06190f);
+        }
+
+        /* =========================================
+       FILTER SECTION
+    ========================================= */
+
+        .sales-report .filter-body {
+            background: #ffffff;
+        }
+
+        .sales-report .filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .sales-report .filter-item {
+            flex: 1 1 135px;
+            min-width: 120px;
+        }
+
+            .sales-report .filter-item label {
+                display: block;
+                color: var(--rv-green);
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 7px;
+            }
+
+        .sales-report .form-control,
+        .sales-report .form-select {
+            width: 100%;
+            height: 41px;
+            border: 1px solid var(--rv-border);
+            border-radius: 7px;
+            font-size: 13px;
+            color: #26372d;
+            background-color: #ffffff;
+            padding: 8px 10px;
+            transition: all .2s ease;
+        }
+
+            .sales-report .form-control:focus,
+            .sales-report .form-select:focus {
+                border-color: var(--rv-gold);
+                box-shadow: 0 0 0 3px rgba(214,183,109,.2);
+                outline: none;
+            }
+
+        .sales-report .filter-actions {
+            display: flex;
+            gap: 8px;
+            flex: 0 0 auto;
+            padding-bottom: 1px;
+        }
+
+        /* =========================================
+       BUTTONS
+    ========================================= */
+
+        .sales-report .btn {
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 17px;
+            transition: all .2s ease;
+        }
+
+        .sales-report .btn-success {
+            background: var(--rv-gold);
+            border-color: var(--rv-gold);
+            color: #173523;
+        }
+
+            .sales-report .btn-success:hover {
+                background: var(--rv-gold-light);
+                border-color: var(--rv-gold-light);
+                color: #092619;
+                transform: translateY(-1px);
+            }
+
+        .sales-report .btn-danger {
+            background: #a83232;
+            border-color: #a83232;
+            color: #ffffff;
+        }
+
+            .sales-report .btn-danger:hover {
+                background: #862626;
+                border-color: #862626;
+            }
+
+        .sales-report .btn-secondary {
+            background: #65736a;
+            border-color: #65736a;
+            color: #ffffff;
+        }
+
+            .sales-report .btn-secondary:hover {
+                background: #4e5c53;
+                border-color: #4e5c53;
+            }
+
+        .sales-report .export-btn {
+            min-width: 140px;
+            margin-left: 5px;
+        }
+
+        /* =========================================
+       REPORT TABLE
+    ========================================= */
+
+        .sales-report .table-responsive {
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .sales-report .table-report {
+            width: 100%;
+            margin-bottom: 0;
+            white-space: nowrap;
+            border-collapse: collapse;
+        }
+
+            .sales-report .table-report thead {
+                background: var(--rv-green-2);
+                color: #ffffff;
+            }
+
+                .sales-report .table-report thead th {
+                    background: var(--rv-green-2);
+                    color: #ffffff;
+                    text-align: center;
+                    vertical-align: middle;
+                    font-size: 12px;
+                    font-weight: 700;
+                    padding: 13px 11px;
+                    border-color: rgba(255,255,255,.15);
+                }
+
+                .sales-report .table-report thead tr:first-child th {
+                    background: var(--rv-green-dark);
+                    color: var(--rv-gold-light);
+                    font-size: 15px;
+                    letter-spacing: .7px;
+                    padding: 14px;
+                    border-bottom: 2px solid var(--rv-gold);
+                }
+
+            .sales-report .table-report tbody td {
+                color: #34443a;
+                vertical-align: middle;
+                padding: 11px 10px;
+                font-size: 12px;
+                border-color: #e6ece6;
+            }
+
+            .sales-report .table-report tbody tr:nth-child(even) {
+                background: #f3f7f3;
+            }
+
+            .sales-report .table-report tbody tr:nth-child(odd) {
+                background: #ffffff;
+            }
+
+            .sales-report .table-report tbody tr:hover {
+                background: #edf3e9;
+            }
+
+            .sales-report .table-report tfoot th {
+                background: #e9dfc4;
+                color: #173523;
+                font-size: 13px;
+                font-weight: 800;
+                padding: 14px 10px;
+                border-color: #d6c69d;
+            }
+
+        /* =========================================
+       STATUS BADGES
+    ========================================= */
+
+        .sales-report .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: .2px;
+        }
+
+        .sales-report .bg-success {
+            background: #d6b76d !important;
+            color: #173523 !important;
+        }
+
+        .sales-report .bg-warning {
+            background: #f2d68c !important;
+            color: #604716 !important;
+        }
+
+        .sales-report .bg-danger {
+            background: #f5d7d7 !important;
+            color: #a12626 !important;
+        }
+
+        /* =========================================
+       TEXT HELPERS
+    ========================================= */
+
+        .sales-report .text-success {
+            color: #17623b !important;
+            font-weight: 700;
+        }
+
+        .sales-report .text-end {
+            text-align: right !important;
+        }
+
+        .sales-report .no-records {
+            padding: 25px !important;
+            color: #a83232 !important;
+            font-size: 14px !important;
+            font-weight: 600;
+        }
+
+        /* =========================================
+       SCROLLBAR
+    ========================================= */
+
+        .sales-report .table-responsive::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .sales-report .table-responsive::-webkit-scrollbar-thumb {
+            background: var(--rv-gold);
+            border-radius: 10px;
+        }
+
+        .sales-report .table-responsive::-webkit-scrollbar-track {
+            background: #edf1ed;
+        }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (max-width: 992px) {
+        .sales-report .page-title {
+            font-size: 23px;
+        }
+
+        .sales-report .summary-card {
+            margin-bottom: 12px;
+        }
+
+        .sales-report .filter-item {
+            flex: 1 1 150px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sales-report {
+            padding: 15px 8px;
+        }
+
+            .sales-report .page-title {
+                font-size: 21px;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+
+            .sales-report .heading-subtitle {
+                text-align: center;
+            }
+
+            .sales-report .export-area {
+                text-align: center !important;
+            }
+
+            .sales-report .export-btn {
+                min-width: 125px;
+                margin: 4px;
+            }
+
+            .sales-report .card-body {
+                padding: 14px;
+            }
+
+            .sales-report .summary-card .count {
+                font-size: 24px;
+            }
+
+            .sales-report .summary-card {
+                min-height: 105px;
+            }
+
+            .sales-report .filter-item {
+                flex: 1 1 calc(50% - 14px);
+            }
+
+            .sales-report .filter-actions {
+                width: 100%;
+            }
+
+                .sales-report .filter-actions .btn {
+                    flex: 1;
+                }
+
+            .sales-report .table-report thead th,
+            .sales-report .table-report tbody td {
+                font-size: 11px;
+                padding: 9px 8px;
+            }
+    }
+
+    @media (max-width: 480px) {
+        .sales-report .filter-item {
+            flex: 1 1 100%;
+        }
+
+        .sales-report .export-btn {
+            width: 100%;
+            margin: 4px 0;
+        }
+    }
+
+    /* =========================================
+       PRINT
+    ========================================= */
+
+    @media print {
+        .sales-report {
+            background: #ffffff;
+            padding: 0;
+        }
+
+            .sales-report .page-title {
+                color: #123e2c;
+            }
+
+            .sales-report .export-area,
+            .sales-report .filter-card {
+                display: none !important;
+            }
+
+            .sales-report .card {
+                box-shadow: none;
+                border: 1px solid #cccccc;
+            }
+    }
+</style>
+
+<section ng-app="AdminApp">
+    <section ng-controller="SalesReportController">
+
+        <div class="container-fluid sales-report">
+
+            <!-- PAGE HEADING -->
+
+            <div class="row align-items-center mb-4">
+
+                <div class="col-md-6">
+
+                    <h3 class="page-title">
+                        <i class="fa fa-bar-chart"></i>
+                        Sales Report
+                    </h3>
+
+                    <div class="heading-subtitle">
+                        View and manage your sales transactions
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 text-end export-area">
+
+                    <button class="btn btn-success export-btn"
+                            ng-click="ExportExcel()">
+
+                        <i class="fa fa-file-excel-o"></i>
+                        Export Excel
+
+                    </button>
+
+                    <button class="btn btn-danger export-btn"
+                            ng-click="ExportPDF()">
+
+                        <i class="fa fa-file-pdf-o"></i>
+                        Export PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="row mb-4">
+
+                <div class="col-lg-3 col-md-6 col-6">
+
+                    <div class="card summary-card bg-orders">
+
+                        <div class="card-body text-center">
+
+                            <div class="summary-icon">
+                                <i class="fa fa-shopping-cart"></i>
+                            </div>
+
+                            <div class="title">Total Orders</div>
+
+                            <div class="count">
+                                {{Summary[0].TotalOrders}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 col-6">
+
+                    <div class="card summary-card bg-customers">
+
+                        <div class="card-body text-center">
+
+                            <div class="summary-icon">
+                                <i class="fa fa-users"></i>
+                            </div>
+
+                            <div class="title">Customers</div>
+
+                            <div class="count">
+                                {{Summary[0].TotalCustomers}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 col-6">
+
+                    <div class="card summary-card bg-qty">
+
+                        <div class="card-body text-center">
+
+                            <div class="summary-icon">
+                                <i class="fa fa-cubes"></i>
+                            </div>
+
+                            <div class="title">Total Quantity</div>
+
+                            <div class="count">
+                                {{Summary[0].TotalQty}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 col-6">
+
+                    <div class="card summary-card bg-amount">
+
+                        <div class="card-body text-center">
+
+                            <div class="summary-icon">
+                                <i class="fa fa-inr"></i>
+                            </div>
+
+                            <div class="title">Total Sales</div>
+
+                            <div class="count">
+                                ₹ {{Summary[0].TotalAmount | number:2}}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH FILTERS -->
+
+            <div class="card mb-4 filter-card">
+
+                <div class="card-header">
+                    <i class="fa fa-filter"></i>
+                    Search Filters
+                </div>
+
+                <div class="card-body filter-body">
+
+                    <div class="filter-grid">
+
+                        <div class="filter-item">
+
+                            <label>From Date</label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="txtFromDate">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>To Date</label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   ng-model="txtToDate">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Invoice No</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="txtInvoiceNo"
+                                   placeholder="Invoice number">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Customer Name</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="txtName"
+                                   placeholder="Customer name">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Mobile</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   maxlength="10"
+                                   ng-model="txtMobile"
+                                   placeholder="Mobile number">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Email</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="txtEmail"
+                                   placeholder="Email address">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Pincode</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   maxlength="6"
+                                   ng-model="txtPinCode"
+                                   placeholder="Pincode">
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Payment</label>
+
+                            <select class="form-select"
+                                    ng-model="txtMOP">
+
+                                <option value="">All Payments</option>
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Card</option>
+                                <option>Net Banking</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="filter-item">
+
+                            <label>Status</label>
+
+                            <select class="form-select"
+                                    ng-model="txtStatus">
+
+                                <option value="">All Status</option>
+                                <option>Pending</option>
+                                <option>Delivered</option>
+                                <option>Cancelled</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="filter-actions">
+
+                            <button class="btn btn-success"
+                                    ng-click="fSearch()">
+
+                                <i class="fa fa-search"></i>
+                                Search
+
+                            </button>
+
+                            <button class="btn btn-secondary"
+                                    ng-click="Reset()">
+
+                                <i class="fa fa-refresh"></i>
+                                Reset
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALES REPORT TABLE -->
+
+            <div class="card shadow-sm">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover table-report">
+
+                        <thead>
+
+                            <tr>
+                                <th colspan="11">
+                                    <i class="fa fa-list-alt"></i>
+                                    Sales Details
+                                </th>
+                            </tr>
+
+                            <tr>
+
+                                <th>S.No</th>
+                                <th>Invoice</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                                <th>Pincode</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th class="text-end">Qty</th>
+                                <th class="text-end">Amount (₹)</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr ng-repeat="item in SalesReport">
+
+                                <td>{{$index+1}}</td>
+
+                                <td>
+                                    <strong>{{item.BillNo}}</strong>
+                                </td>
+
+                                <td>{{item.BillDate}}</td>
+
+                                <td>{{item.Name}}</td>
+
+                                <td>{{item.Mobile}}</td>
+
+                                <td>{{item.Email}}</td>
+
+                                <td>{{item.PinCode}}</td>
+
+                                <td>{{item.MOP}}</td>
+
+                                <td>
+
+                                    <span class="badge bg-success"
+                                          ng-if="item.Status=='Delivered'">
+                                        Delivered
+                                    </span>
+
+                                    <span class="badge bg-warning"
+                                          ng-if="item.Status=='Pending'">
+                                        Pending
+                                    </span>
+
+                                    <span class="badge bg-danger"
+                                          ng-if="item.Status=='Cancelled'">
+                                        Cancelled
+                                    </span>
+
+                                </td>
+
+                                <td class="text-end">
+                                    {{item.TotQty}}
+                                </td>
+
+                                <td class="text-end text-success">
+                                    ₹ {{item.TotValue | number:2}}
+                                </td>
+
+                            </tr>
+
+
+                            <tr ng-if="SalesReport.length==0">
+
+                                <td colspan="11" class="text-center no-records">
+
+                                    <i class="fa fa-exclamation-circle"></i>
+                                    No Records Found
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+
+                        <tfoot>
+
+                            <tr>
+
+                                <th colspan="9" class="text-end">
+                                    Grand Total
+                                </th>
+
+                                <th class="text-end">
+                                    {{Summary[0].TotalQty}}
+                                </th>
+
+                                <th class="text-end">
+                                    ₹ {{Summary[0].TotalAmount | number:2}}
+                                </th>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+</section>

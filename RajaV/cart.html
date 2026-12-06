@@ -1,0 +1,724 @@
+﻿<!DOCTYPE html>
+<html lang="en" ng-app="BravisshApp">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>Shopping Cart — Rajavindhu</title>
+
+    <meta name="description"
+          content="Review your Rajavindhu products and proceed to delivery and payment." />
+
+    <meta name="robots"
+          content="index, follow" />
+
+    <meta name="author"
+          content="Rajavindhu" />
+
+    <meta name="theme-color"
+          content="#556B2F" />
+
+    <link rel="canonical"
+          href="https://www.rajavindhu.com/cart.html" />
+
+
+    <!-- Open Graph -->
+
+    <meta property="og:type"
+          content="website" />
+
+    <meta property="og:site_name"
+          content="Rajavindhu" />
+
+    <meta property="og:title"
+          content="Shopping Cart — Rajavindhu" />
+
+    <meta property="og:description"
+          content="Review your Rajavindhu products before checkout." />
+
+    <meta property="og:locale"
+          content="en_IN" />
+
+
+    <!-- Fonts -->
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous" />
+
+
+    <!-- Rajavindhu CSS -->
+
+    <link rel="stylesheet"
+          href="css/bravissh.css" />
+
+    <link rel="stylesheet" href="assets/css/rajavindhu-theme.css">
+</head>
+
+
+<body ng-controller="ProductController">
+
+
+    <!-- =========================================================
+         TOP BAR
+         ========================================================= -->
+
+    <div class="bv-ticker">
+
+        <div class="container-xl
+                    d-flex
+                    flex-wrap
+                    justify-content-between
+                    gap-2">
+
+            <div class="d-flex flex-wrap gap-4">
+
+                <span>
+                    Rajavindhu Products
+                </span>
+
+                <span>
+                    <strong class="gold">
+                        Quality Products
+                    </strong>
+                </span>
+
+            </div>
+
+            <span class="muted">
+                Secure &middot; Easy Checkout
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="bv-header">
+
+        <div class="container-xl
+                    py-3
+                    d-flex
+                    flex-wrap
+                    justify-content-between
+                    align-items-center
+                    gap-2">
+
+
+            <a class="navbar-brand
+                      d-flex
+                      align-items-baseline
+                      gap-2
+                      m-0"
+               href="index.html">
+
+                <span class="wordmark">
+                    Rajavindhu
+                </span>
+
+                <span class="tagline d-none d-sm-inline">
+                    Online Shopping
+                </span>
+
+            </a>
+
+
+            <a class="mono-label"
+               href="products.html">
+
+                &larr; Back to products
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================================
+         CHECKOUT STEPS
+         ========================================================= -->
+
+    <div class="bv-steps">
+
+        <div class="container-xl d-flex">
+
+            <span class="bv-step active"
+                  aria-current="step">
+
+                <span class="n">
+                    01
+                </span>
+
+                <span class="t">
+                    Cart
+                </span>
+
+            </span>
+
+
+            <span class="bv-step">
+
+                <span class="n">
+                    02
+                </span>
+
+                <span class="t">
+                    Delivery
+                </span>
+
+            </span>
+
+
+            <span class="bv-step">
+
+                <span class="n">
+                    03
+                </span>
+
+                <span class="t">
+                    Payment
+                </span>
+
+            </span>
+
+
+            <span class="bv-step">
+
+                <span class="n">
+                    04
+                </span>
+
+                <span class="t">
+                    Confirm
+                </span>
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+         MAIN
+         ========================================================= -->
+
+    <main id="main"
+          class="bv-section">
+
+
+        <div class="container-xl">
+
+
+            <div class="row g-5">
+
+
+                <!-- =================================================
+                     CART ITEMS
+                     ================================================= -->
+
+                <div class="col-lg-8">
+
+
+                    <div class="bag-head
+                                d-flex
+                                flex-wrap
+                                justify-content-between
+                                align-items-baseline
+                                gap-3">
+
+
+                        <div>
+
+                            <p class="eyebrow mb-1">
+                                Step 01 of 04
+                            </p>
+
+                            <h1 class="mb-0">
+                                Shopping Cart
+                            </h1>
+
+                        </div>
+
+
+                        <span class="hold-badge">
+
+                            <span class="dot"></span>
+
+                            Order hold
+
+                            <span data-hold>
+                                15:00
+                            </span>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- Cart Items -->
+
+                    <div id="bagLines"></div>
+
+
+
+                    <!-- Empty Cart -->
+
+                    <p class="mt-4 mb-0 muted"
+                       data-empty
+                       hidden>
+
+                        Your shopping cart is empty.
+
+                        <a href="products.html">
+                            Browse Products
+                        </a>
+
+                    </p>
+
+
+
+                    <!-- Cart Buttons -->
+
+                    <div class="d-flex
+                                flex-wrap
+                                justify-content-between
+                                align-items-center
+                                gap-3
+                                mt-4
+                                pt-2">
+
+
+                        <a class="btn btn-ghost"
+                           href="products.html">
+
+                            &larr; Continue Shopping
+
+                        </a>
+
+
+                        <a class="btn btn-gold"
+                           
+                           onclick="continueToDelivery()"
+                           data-next>
+
+                            Continue to Delivery
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ORDER SUMMARY
+                     ================================================= -->
+
+                <div class="col-lg-4">
+
+
+                    <aside class="summary-card">
+
+
+                        <p class="mono-label mb-3"
+                           style="color:var(--bv-gold-soft)">
+
+                            Order Summary
+
+                        </p>
+
+
+
+                        <!-- Product Lines -->
+
+                        <div data-order-lines></div>
+
+
+
+                        <div class="hr-line"></div>
+
+
+
+                        <!-- Subtotal -->
+
+                        <div class="summary-row">
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <span class="v"
+                                  data-subtotal>
+
+                                —
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- GST -->
+
+                        <div class="summary-row">
+
+                            <span data-gst-label>
+                                GST (3%)
+                            </span>
+
+                            <span class="v"
+                                  data-gst>
+
+                                —
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Delivery -->
+
+                        <div class="summary-row accent">
+
+                            <span>
+                                Delivery
+                            </span>
+
+                            <span class="v">
+                                Free
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="hr-line"></div>
+
+
+
+                        <!-- Total -->
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-baseline
+                                    gap-3">
+
+
+                            <span class="mono-label">
+                                Total
+                            </span>
+
+
+                            <span class="total-amount"
+                                  data-total>
+
+                                —
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             PAYMENT INFORMATION
+                             ================================================= -->
+
+                        <div class="mt-4
+                                    pt-3"
+                             style="border-top:1px solid var(--bv-line-2)">
+
+
+                            <p class="mono-label mb-2"
+                               style="color:var(--bv-gold-soft)">
+
+                                Secure Checkout
+
+                            </p>
+
+
+                            <p class="mb-0"
+                               style="font-size:.92rem;
+                                      line-height:1.62;
+                                      color:var(--bv-muted)">
+
+                                Review your products and total amount
+                                before continuing to delivery and payment.
+
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Trust -->
+
+                        <div class="trust">
+
+                            <span>
+                                Quality Products
+                            </span>
+
+                            <span>
+                                Secure Payment
+                            </span>
+
+                            <span>
+                                Easy Delivery
+                            </span>
+
+                        </div>
+
+
+                    </aside>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="bv-footer">
+
+
+        <div class="container-xl">
+
+
+            <div class="row g-5 pt-5 pb-4">
+
+
+                <!-- Company -->
+
+                <div class="col-lg-4">
+
+                    <span class="wordmark d-block mb-3">
+                        Rajavindhu
+                    </span>
+
+
+                    <address class="mb-0">
+
+                        Rajavindhu<br />
+
+                        Quality Products &amp; Services<br />
+
+                        Online Shopping &amp; Delivery<br />
+
+                        India
+
+                    </address>
+
+                </div>
+
+
+
+                <!-- Shop -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Shop
+                    </h2>
+
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="products.html">
+                                All Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                Featured Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                New Products
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- Customer -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Customer
+                    </h2>
+
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="delivery.html">
+                                Delivery
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="payment.html">
+                                Payment
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- Company -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h2 class="foot-h">
+                        Company
+                    </h2>
+
+
+                    <ul class="list-unstyled foot-list">
+
+                        <li>
+                            <a href="about.html">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Support
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Footer Bar -->
+
+            <div class="foot-bar
+                        d-flex
+                        flex-wrap
+                        justify-content-between
+                        gap-2">
+
+                <span>
+                    &copy; 2026 Rajavindhu
+                </span>
+
+                <span>
+                    Privacy &middot;
+                    Terms &middot;
+                    Shipping
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous">
+    </script>
+
+   
+
+    <!-- Your order.js dynamically loads AngularJS -->
+
+    <script src="js/order.js"></script>
+
+
+    <!-- Cart page -->
+
+    <script src="js/page-bag.js"></script>
+
+    <script>
+        function getCartTotal() {
+            var bag = JSON.parse(sessionStorage.getItem("BV_BAG") || "[]");
+
+            var subtotal = 0;
+
+            bag.forEach(function (item) {
+                var rate = parseFloat(item.rate || 0);
+                var qty = parseInt(item.qty || 1);
+
+                subtotal += rate * qty;
+            });
+
+            return subtotal;
+        }
+        function continueToDelivery() {
+
+            var total = getCartTotal();
+
+            sessionStorage.setItem("BV_CART_TOTAL", total);
+
+            window.location.href = "delivery.html";
+        }
+    </script>
+</body>
+
+</html>
